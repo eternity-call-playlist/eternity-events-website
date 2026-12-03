@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only 315-service SEO audit. Run: python3 scripts/audit_services_seo.py"""
+"""Read-only service SEO audit. Run: python3 scripts/audit_services_seo.py"""
 from __future__ import annotations
 import json, re, sys
 from difflib import SequenceMatcher
@@ -80,7 +80,8 @@ def report():
     introductions = []
     service_summaries = []
     checks = 0
-    if len(files) != 315: issues.append(f"Expected 315 service files; found {len(files)}")
+    expected_count = 323  # 315 original services plus 8 confirmed additions (2026-12-03)
+    if len(files) != expected_count: issues.append(f"Expected {expected_count} service files; found {len(files)}")
     for f in files:
         ident = int(NAME_RE.search(f.name).group(1)); ids.append(ident)
         html = f.read_text(encoding="utf-8")
@@ -165,14 +166,14 @@ def report():
     editorial_flags = sorted(set(w for w in warnings if any(term in w for term in (
         "Duplicate", "Near-duplicate", "generic visible", "catalogue-focused", "irrelevant"))))
     result = {
-        "scope": "technical and automated editorial checks of the current 315 service HTML files",
+        "scope": f"technical and automated editorial checks of the current {expected_count} service HTML files",
         "editorial_flags": editorial_flags,
         "editorial_flag_count": len(editorial_flags),
-        "automated_uniqueness_pass": checks == 315 and not editorial_flags,
-        "files_checked": checks, "files_expected": 315,
+        "automated_uniqueness_pass": checks == expected_count and not editorial_flags,
+        "files_checked": checks, "files_expected": expected_count,
         "issues": sorted(set(issues)), "warnings": sorted(set(warnings)),
         "issue_count": len(set(issues)), "warning_count": len(set(warnings)),
-        "technical_pass": checks == 315 and not issues,
+        "technical_pass": checks == expected_count and not issues,
         "note": "Automated uniqueness checks flag possible repetition; human review is still required for factual accuracy, originality, search usefulness and Google's indexing or rankings."
     }
     REPORT.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
