@@ -226,5 +226,21 @@ rel="noopener noreferrer">Enquire on WhatsApp</a>
 © Eternity Events · India-wide event enquiries ·
 <a href="https://eternity-call-playlist.github.io/eternity-events-website/">Website</a>
 </footer>
+<script id="ee-274-whatsapp-ga4">
+(function () {
+  "use strict";
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    var link = target && target.closest ? target.closest("a[href]") : null;
+    if (!link || window.__eeEnquiryClicksInstalled || typeof window.gtag !== "function") return;
+    if (!/^https?:\/\/(?:wa\.me|api\.whatsapp\.com)\//i.test(link.getAttribute("href") || "")) return;
+    window.gtag("event", "whatsapp_click", {
+      contact_method: "whatsapp",
+      service_id: "EE-274",
+      page_path: window.location.pathname
+    });
+  }, false);
+}());
+</script>
 </body>
 </html>
