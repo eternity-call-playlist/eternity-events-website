@@ -49,8 +49,7 @@ h1,h2{color:#e2c473;line-height:1.3}
 <link rel="stylesheet" href="../photo-booth-enquiry.css">
 <script defer src="../photo-booth-enquiry.js?v=2"></script>
 
-<link rel="stylesheet" href="../get-free-quote.css">
-<script defer src="../get-free-quote.js"></script>
+<link rel="stylesheet" href="../hosted-quote.css">
 </head>
 <body>
 <header class="booth-header">
@@ -73,14 +72,14 @@ h1,h2{color:#e2c473;line-height:1.3}
       <div class="booth-rate"><strong>₹16,020</strong> <del>₹18,000</del> <span>3 hours</span></div>
       <span class="price-note">3-hour package with unlimited photo strip prints during the booked session. Final quotation depends on city, date and setup requirements.</span>
     </div>
-    <div class="ee-enquiry" id="get-free-quote">
-  <h2 id="booth-check">Get Free Quote</h2>
-  <form id="quote-form" method="post" data-hs-do-not-collect="true" data-hs-ignore="true" data-service="Strip Photo Booth Rental" data-code="EE-274" aria-labelledby="booth-check">
-    <div class="booth-fields">
-      <label class="q-name">Your name<input id="customer-name" type="text" autocomplete="name" maxlength="80" placeholder="Full name" required></label>
-      <label class="q-phone">Mobile number <span class="q-prefix">(+91)</span><input id="mobile" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="22" placeholder="10-digit number" required></label>
-      
-      <label class="q-full">Event location<select id="area" required>
+    <div class="ee-quote" id="get-free-quote">
+      <a class="ee-quote-link" href="https://42o6y3.share-na2.hsforms.com/2jJB0g597RLKKkX1z7vOSjA?required_service=Strip%20Photo%20Booth%20Rental" target="_blank" rel="noopener noreferrer" aria-describedby="quote-note">Get Free Quote<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
+      <p class="ee-quote-note" id="quote-note">Opens our enquiry form on HubSpot in a new tab.</p>
+    </div>
+    <details class="ee-quote-options">
+      <summary>Add event details to WhatsApp</summary>
+      <div class="booth-fields">
+        <label>Event location<select id="area">
           <option value="">Select city or state</option>
           <option>Hyderabad</option>
           <option>Bengaluru (Bangalore)</option>
@@ -94,18 +93,12 @@ h1,h2{color:#e2c473;line-height:1.3}
           <option>Vijayawada</option>
           <option>Visakhapatnam (Vizag)</option>
           <option value="another location">Other location</option>
-      </select></label>
-      <label class="q-full" id="other-city-row" hidden>City or town<input id="other-city" type="text" maxlength="80" autocomplete="off" disabled></label>
-      <label>Event date<input id="day" type="date" required></label>
-      <label>Guests <span class="q-prefix">(optional)</span><input id="guests" type="number" min="1" max="1000000" step="1" inputmode="numeric" placeholder="Approx. count"></label>
-    </div>
-    <label class="q-trap" aria-hidden="true">Leave this field empty<input id="q-extra" tabindex="-1" autocomplete="off"></label>
-    <label class="q-terms"><input id="consent" type="checkbox" required><span id="consent-text">I agree that Eternity Events may store my details in HubSpot and contact me about this quote.</span></label>
-    <button type="submit" id="send-quote" disabled>Request my free quote <span aria-hidden="true">→</span></button>
-    <p id="quote-status" role="status" aria-live="polite" tabindex="-1"></p>
-    <p class="q-backup" id="quote-backup"><a href="https://42o6y3.share-na2.hsforms.com/2jJB0g597RLKKkX1z7vOSjA" target="_blank" rel="noopener noreferrer">Open the enquiry form in HubSpot ↗</a></p>
-  </form>
-</div>
+        </select></label>
+        <label>Event date<input id="day" type="date"></label>
+        <label>Guests<input id="guests" type="number" min="1" step="1" inputmode="numeric" placeholder="Approx. count"></label>
+      </div>
+      <p class="booth-hint">Tap WhatsApp to review your message before sending it.</p>
+    </details>
   </div>
   <figure class="booth-visual"><img class="photo"
 src="https://res.cloudinary.com/km5wahqu/image/upload/Strip_Photo_Booth.webp"

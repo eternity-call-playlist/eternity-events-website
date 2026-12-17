@@ -1,0 +1,20 @@
+/* Hosted quote link for the catalogue and four Photo Booth pages. */
+.ee-quote { scroll-margin-top: 24px; margin: 0 0 16px; }
+#quote { max-width: 580px; margin: 16px 0; }
+#quote, #quote .ee-quote { scroll-margin-top: 200px; }
+.ee-quote a.ee-quote-link {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 50px; padding: 12px 18px; box-sizing: border-box; border-radius: 9px;
+  background: #efcf87; color: #211a0b; text-decoration: none;
+  font: 700 16px/1.4 system-ui,sans-serif;
+}
+.ee-quote a.ee-quote-link:hover { background: #ffdfa0; }
+.ee-quote svg { flex: none; width: 18px; height: 18px; }
+.ee-quote .ee-quote-note { margin: 7px 0 0; font: 13px/1.5 system-ui,sans-serif; color: #d2cbbf; }
+.ee-quote a:focus-visible, .ee-quote-options summary:focus-visible {
+  outline: 3px solid #ffe0a4; outline-offset: 4px;
+}
+details.ee-quote-options { padding: 0; border-bottom: 0; }
+.ee-quote-options > summary {
+  color: #efd396; cursor: pointer; padding: 12px 0; font: 600 14px/1.5 system-ui,sans-serif;
+}
