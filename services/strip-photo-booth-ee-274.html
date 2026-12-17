@@ -278,29 +278,6 @@ rel="noopener noreferrer">Enquire on WhatsApp</a>
   <a id="wa" href="https://wa.me/919666744397?text=Hi%20Eternity%20Events%2C%20could%20you%20check%20availability%20and%20share%20a%20quote%20for%20a%203-hour%20Strip%20Photo%20Booth%20Rental%20%28EE-274%29%3F" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17A10 10 0 1 1 8 21l-6 1.5Z"/><path d="M8 7c-3 2 4 10 8 10l1-2-3-2-1 1q-2-1-3-3l1-1-2-3Z"/></svg>WhatsApp</a>
 </div>
 
-<script id="ee-274-whatsapp-ga4">
-(function () {
-  "use strict";
-  document.addEventListener("click", function (event) {
-    var target = event.target;
-    var link = target && target.closest ? target.closest("a[href]") : null;
-    if (!link || window.__eeEnquiryClicksInstalled || typeof window.gtag !== "function") return;
-    if (/^tel:/i.test(link.getAttribute("href") || "")) {
-      window.gtag("event", "contact_click", {
-        contact_method: "phone",
-        service_id: "EE-274",
-        page_path: window.location.pathname
-      });
-      return;
-    }
-    if (!/^https?:\/\/(?:wa\.me|api\.whatsapp\.com)\//i.test(link.getAttribute("href") || "")) return;
-    window.gtag("event", "whatsapp_click", {
-      contact_method: "whatsapp",
-      service_id: "EE-274",
-      page_path: window.location.pathname
-    });
-  }, false);
-}());
-</script>
+<script defer data-clicks-only src="../enquiry-click-tracking.js?v=3"></script>
 </body>
 </html>
