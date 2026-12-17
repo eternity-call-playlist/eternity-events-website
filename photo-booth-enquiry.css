@@ -150,3 +150,18 @@ main { padding-top: 0; }
   .booth-tabs a { font-size: 13px; }
   .booth-rate strong { font-size: 22px; }
 }
+
+.booth-fields input[type=time] { font-size: 14px }
+.booth-fields label span { color:#c3bcae }
+.booth-hero .ee-demo { display:inline-flex; align-items:center; min-height:44px; font-size:15px; color:#f4d691; text-underline-offset:4px }
+.ee-local { border-block:1px solid #ffffff28; padding-block:1.3rem; margin:1.4rem 0 }
+.ee-local h2 { font:normal clamp(24px,4vw,32px)/1.2 Georgia,serif; color:#ffdf98; margin:0 0 .6rem }
+.ee-local p { margin:.6rem 0; max-width:75ch }
+.ee-local details { border:0; padding:5px 0; line-height:1.9 }
+.ee-local summary { color:#f4d691 }
+.ee-local .ee-local-nav { display:flex; flex-wrap:wrap; gap:0 24px; margin-bottom:0 }
+.ee-local-nav a,.ee-review a { padding:9px 0; text-underline-offset:4px }
+.ee-review { border-top:1px solid #ffffff24; padding:15px 0; margin-bottom:0 }
+@media(max-width:540px){.booth-fields .ee-venue {grid-column:1/-1}}
+.ee-related{display:flex;flex-wrap:wrap;gap:5px 20px;margin:12px 0}.ee-related a,.ee-dest a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;color:#f4d691;font:600 .96rem system-ui,sans-serif}
+.ee-dest{display:flex;flex-wrap:wrap;gap:0 18px}.ee-extra{color:#f8d99c;font-weight:650}.ee-prep{margin:24px 0;border-block:1px solid #ffffff28;padding:1rem 0}.ee-prep p{font-size:1.04rem}.ee-prep [lang=te]{line-height:1.9}.ee-prep a{color:#f4d691}
