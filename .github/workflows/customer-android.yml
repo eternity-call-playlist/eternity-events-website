@@ -26,3 +26,38 @@ jobs:
           java -version
           gradle --version
           test -c /dev/kvm && echo "Hardware acceleration available" || true
+      - name: Select Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+          cache-disabled: true
+      - name: Compile standalone preview and unsigned Play bundle
+        working-directory: android
+        run: |
+          gradle --no-daemon :app:assemblePreview :app:bundleRelease
+          mkdir -p dist
+          cp app/build/outputs/apk/preview/app-preview.apk dist/Eternity-Events-Preview.apk
+          cp app/build/outputs/bundle/release/app-release.aab dist/Eternity-Events-Unsigned.aab
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs dist/*.apk
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging dist/*.apk | head -25
+          unzip -tq dist/*.aab
+          (cd dist && sha256sum *.apk *.aab > SHA256SUMS && cat SHA256SUMS)
+      - name: Save Android builds
+        uses: actions/upload-artifact@v4
+        with:
+          name: Eternity-Events-Android
+          path: android/dist/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Exercise the app on an Android emulator
+        working-directory: android
+        timeout-minutes: 9
+        run: bash qa/emulator.sh
+      - name: Save Android screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android-test-screens
+          path: android/shots/
+          if-no-files-found: warn
+          retention-days: 7
