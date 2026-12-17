@@ -1,6 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Instant Photo Booth Rental in India | Eternity Events</title><meta name="description" content="Rent an instant photo booth with on-site photo prints for weddings, birthdays and corporate events across India. Ask Eternity Events for city availability."><meta name="keywords" content="instant photo booth for events, instant photo booth India, photo &amp; video experiences, Eternity Events"><link rel="canonical" href="https://eternity-call-playlist.github.io/eternity-events-website/services/instant-photo-booth-ee-142.html"><meta property="og:type" content="website"><meta property="og:title" content="Instant Photo Booth Rental in India | Eternity Events"><meta property="og:description" content="Rent an instant photo booth with on-site photo prints for weddings, birthdays and corporate events across India. Ask Eternity Events for city availability."><meta property="og:url" content="https://eternity-call-playlist.github.io/eternity-events-website/services/instant-photo-booth-ee-142.html"><meta property="og:image" content="https://res.cloudinary.com/km5wahqu/image/upload/Instant_Photo_booth.jpg"><style>body{margin:0;background:#101010;color:#eee;font:16px/1.65 system-ui,Arial}header,footer{background:#181818;padding:18px 6%}main{max-width:960px;margin:auto;padding:30px 6%}a{color:#d9b96a}h1,h2{color:#e2c473;line-height:1.3}.btn{display:inline-block;background:#c9a44d;color:#111;padding:12px 20px;border-radius:7px;text-decoration:none;font-weight:700}.photo{max-width:100%;max-height:480px;object-fit:contain;border-radius:12px}.muted{color:#bbb}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.item{border:1px solid #65542e;padding:12px;border-radius:8px}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Instant Photo booth","description":"Offer guests on-site printed photo keepsakes during the event with Eternity Events. Suited to weddings, corporate events, brand activations and celebrations. Share your booth format, space, guest flow and output requirements to request availability and a tailored quotation. Enquiries welcome from Hyderabad and other cities across India; deployment and charges depend on the location.","provider":{"@type":"Organization","name":"Eternity Events","url":"https://eternity-call-playlist.github.io/eternity-events-website/"},"areaServed":{"@type":"Country","name":"India"},"url":"https://eternity-call-playlist.github.io/eternity-events-website/services/instant-photo-booth-ee-142.html"}</script><style>.service-price{margin:12px 0;color:#e2c473;font-size:1.2rem;font-weight:700}.service-price del{color:#aaa;font-size:1rem;margin-right:10px}.price-note{display:block;color:#bbb;font-size:.82rem;font-weight:400}.details-link{display:inline-block;margin:10px 18px 10px 0;color:#e2c473;font-weight:700}</style><style>#service-details{margin-top:32px}#service-details h2{margin-top:32px}#service-details h3{font-size:1.05rem;color:#e2c473}#service-details .item{text-decoration:none}details{border-bottom:1px solid #65542e;padding:14px 0}summary{cursor:pointer;font-weight:600}summary:focus-visible,a:focus-visible{outline:3px solid #e2c473;outline-offset:4px}</style><script>if(!document.querySelector('script[src*="gtag/js?id=G-VNYZL2VEH7"]')){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-VNYZL2VEH7');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-VNYZL2VEH7';document.head.appendChild(s)}</script>
 <link rel="stylesheet" href="../photo-booth-enquiry.css">
-<script defer src="../photo-booth-enquiry.js"></script>
+<script defer src="../photo-booth-enquiry.js?v=2"></script>
+
+<link rel="stylesheet" href="../get-free-quote.css">
+<script defer src="../get-free-quote.js"></script>
 </head><body>
 <header class="booth-header">
   <a class="booth-brand" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="6" width="24" height="19" rx="5"/><path d="M8 6l2-3h8l2 3M21 11h1"/><circle cx="14" cy="16" r="5"/></svg>Eternity Events</a>
@@ -22,10 +25,14 @@
       <div class="booth-rate"><strong>₹13,350</strong> <del>₹15,000</del> <span>3 hours</span></div>
       <span class="price-note">Indicative service price. Final quote depends on city, date, duration and setup.</span>
     </div>
-    <div class="booth-enquiry" role="group" aria-labelledby="booth-check">
-      <h2 id="booth-check">Check your event date</h2>
-      <div class="booth-fields">
-        <label>Event location<select id="area">
+    <div class="ee-enquiry" id="get-free-quote">
+  <h2 id="booth-check">Get Free Quote</h2>
+  <form id="quote-form" method="post" data-hs-do-not-collect="true" data-hs-ignore="true" data-service="Instant Photo Booth Rental" data-code="EE-142" aria-labelledby="booth-check">
+    <div class="booth-fields">
+      <label class="q-name">Your name<input id="customer-name" type="text" autocomplete="name" maxlength="80" placeholder="Full name" required></label>
+      <label class="q-phone">Mobile number <span class="q-prefix">(+91)</span><input id="mobile" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="22" placeholder="10-digit number" required></label>
+      
+      <label class="q-full">Event location<select id="area" required>
           <option value="">Select city or state</option>
           <option>Hyderabad</option>
           <option>Bengaluru (Bangalore)</option>
@@ -39,12 +46,18 @@
           <option>Vijayawada</option>
           <option>Visakhapatnam (Vizag)</option>
           <option value="another location">Other location</option>
-        </select></label>
-        <label>Event date<input id="day" type="date"></label>
-        <label>Guests<input id="guests" type="number" min="1" step="1" inputmode="numeric" placeholder="Approx. count"></label>
-      </div>
-      <p class="booth-hint">Event details are optional. Review your WhatsApp draft before sending, or call 9666744397.</p>
+      </select></label>
+      <label class="q-full" id="other-city-row" hidden>City or town<input id="other-city" type="text" maxlength="80" autocomplete="off" disabled></label>
+      <label>Event date<input id="day" type="date" required></label>
+      <label>Guests <span class="q-prefix">(optional)</span><input id="guests" type="number" min="1" max="1000000" step="1" inputmode="numeric" placeholder="Approx. count"></label>
     </div>
+    <label class="q-trap" aria-hidden="true">Leave this field empty<input id="q-extra" tabindex="-1" autocomplete="off"></label>
+    <label class="q-terms"><input id="consent" type="checkbox" required><span id="consent-text">I agree that Eternity Events may store my details in HubSpot and contact me about this quote.</span></label>
+    <button type="submit" id="send-quote" disabled>Request my free quote <span aria-hidden="true">→</span></button>
+    <p id="quote-status" role="status" aria-live="polite" tabindex="-1"></p>
+    <p class="q-backup" id="quote-backup"><a href="https://42o6y3.share-na2.hsforms.com/2jJB0g597RLKKkX1z7vOSjA" target="_blank" rel="noopener noreferrer">Open the enquiry form in HubSpot ↗</a></p>
+  </form>
+</div>
   </div>
   <figure class="booth-visual"><img class="photo" src="https://res.cloudinary.com/km5wahqu/image/upload/Instant_Photo_booth.jpg" alt="Instant Photo booth event service by Eternity Events" loading="eager" fetchpriority="high"><figcaption>Photo &amp; video experiences · EE-142</figcaption></figure>
 </section>

@@ -55,7 +55,7 @@
   fields.addEventListener("change", draft);
   links.forEach(link => link.addEventListener("click", event => {
     draft();
-    if (!day.reportValidity() || !guests.reportValidity()) {
+    if (((day.value || day.validity.badInput) && !day.reportValidity()) || !guests.reportValidity()) {
       event.preventDefault();
       event.stopPropagation();
     }

@@ -222,6 +222,9 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   body { height: 0 !important; overflow: hidden !important; }
 }
 </style>
+
+<link rel="stylesheet" href="get-free-quote.css">
+<script defer src="get-free-quote.js"></script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#home" aria-label="Eternity Events home"><img src="logo-banner-optimized.webp" alt="Eternity Events" width="1844" height="831" fetchpriority="high" decoding="async"></a><nav aria-label="Main navigation" class="navlinks"><a href="#searchInput">All Services</a><a href="#why-us">Why Us</a><a href="#contact">Contact</a><a class="btn" href="#contact">Get a Quote</a></nav></div></header>
@@ -264,7 +267,43 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 </script>
-  <p class="catalogue-action"><a aria-label="Open full 315 services and prices catalogue" class="btn" href="https://eternity-call-playlist.github.io/eternity-events-website/catalogue/">View All 315 Services &amp; Prices ↗</a></p>
+  <details class="ee-home-quote" id="quote">
+  <summary>Get Free Quote</summary>
+  <div class="ee-enquiry" id="get-free-quote">
+  <h2 id="booth-check">Tell us about your event</h2>
+  <form id="quote-form" method="post" data-hs-do-not-collect="true" data-hs-ignore="true" data-service="" data-code="catalogue" aria-labelledby="booth-check">
+    <div class="booth-fields">
+      <label class="q-name">Your name<input id="customer-name" type="text" autocomplete="name" maxlength="80" placeholder="Full name" required></label>
+      <label class="q-phone">Mobile number <span class="q-prefix">(+91)</span><input id="mobile" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="22" placeholder="10-digit number" required></label>
+      <label class="q-full">Service needed<input id="quote-service" type="text" maxlength="90" placeholder="e.g. Instant Photo Booth" required></label>
+      <label class="q-full">Event location<select id="area" required>
+          <option value="">Select city or state</option>
+          <option>Hyderabad</option>
+          <option>Bengaluru (Bangalore)</option>
+          <option>Mumbai</option>
+          <option>Thane</option>
+          <option>Navi Mumbai</option>
+          <option>Chennai</option>
+          <option>Pune</option>
+          <option>Goa</option>
+          <option>Kerala</option>
+          <option>Vijayawada</option>
+          <option>Visakhapatnam (Vizag)</option>
+          <option value="another location">Other location</option>
+      </select></label>
+      <label class="q-full" id="other-city-row" hidden>City or town<input id="other-city" type="text" maxlength="80" autocomplete="off" disabled></label>
+      <label>Event date<input id="day" type="date" required></label>
+      <label>Guests <span class="q-prefix">(optional)</span><input id="guests" type="number" min="1" max="1000000" step="1" inputmode="numeric" placeholder="Approx. count"></label>
+    </div>
+    <label class="q-trap" aria-hidden="true">Leave this field empty<input id="q-extra" tabindex="-1" autocomplete="off"></label>
+    <label class="q-terms"><input id="consent" type="checkbox" required><span id="consent-text">I agree that Eternity Events may store my details in HubSpot and contact me about this quote.</span></label>
+    <button type="submit" id="send-quote" disabled>Request my free quote <span aria-hidden="true">→</span></button>
+    <p id="quote-status" role="status" aria-live="polite" tabindex="-1"></p>
+    <p class="q-backup" id="quote-backup"><a href="https://42o6y3.share-na2.hsforms.com/2jJB0g597RLKKkX1z7vOSjA" target="_blank" rel="noopener noreferrer">Open the enquiry form in HubSpot ↗</a></p>
+  </form>
+</div>
+</details>
+<p class="catalogue-action"><a aria-label="Open full 315 services and prices catalogue" class="btn" href="https://eternity-call-playlist.github.io/eternity-events-website/catalogue/">View All 315 Services &amp; Prices ↗</a></p>
 <div class="toolbar"><input aria-label="Search services" id="searchInput" placeholder="Search services (e.g. photobooth, robot, tent)" type="search"/></div>
 <div class="view-toggle" role="group" aria-label="Catalogue view">
   <button type="button" id="gridView" class="active" aria-pressed="true">▦ Grid</button>

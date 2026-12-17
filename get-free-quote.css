@@ -1,0 +1,60 @@
+/* Quotes on the catalogue and individual photo booth pages. */
+.ee-enquiry, .ee-home-quote { scroll-margin-top: 20px; }
+.ee-home-quote, .ee-home-quote .ee-enquiry { scroll-margin-top: 200px; }
+.ee-home-quote { max-width: 580px; margin: 16px 0; }
+.ee-home-quote summary {
+  background: #efd396; color: #211a0e; font: 700 16px/1.35 system-ui, sans-serif;
+  list-style: none; cursor: pointer; border-radius: 9px; padding: 14px 19px;
+  display: flex; gap: 24px; align-items: center; justify-content: space-between;
+}
+.ee-home-quote summary::-webkit-details-marker { display: none; }
+.ee-home-quote summary::after { content: "+"; font: 23px/1 system-ui; }
+.ee-home-quote[open] summary::after { content: "−"; }
+.ee-home-quote[open] summary { border-radius: 9px 9px 0 0; }
+.ee-home-quote .ee-enquiry {
+  border: 1px solid #66532e; border-top: 0; padding: clamp(15px, 4vw, 26px);
+  background: #171612; border-radius: 0 0 9px 9px;
+}
+.ee-enquiry { color-scheme: dark; line-height: 1.4; }
+.ee-enquiry *, .ee-enquiry *::before, .ee-enquiry *::after { box-sizing: border-box; }
+.ee-enquiry [hidden] { display: none !important; }
+.ee-enquiry #booth-check { font: 670 21px/1.3 system-ui,sans-serif; letter-spacing: -.4px; margin: 0 0 14px; color: #faf6ee; }
+#quote-form { margin: 0; position: relative; }
+#quote-form .booth-fields { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0,1fr)); }
+#quote-form .booth-fields label { display: block; grid-column: auto; min-width: 0; color: #f3ecdf; font: 500 14px/1.4 system-ui,sans-serif; }
+#quote-form .booth-fields .q-full { grid-column: 1/-1; }
+#quote-form .q-prefix { color: #c6bdad; font-size: 12px; font-weight: 400; }
+#quote-form .booth-fields input, #quote-form .booth-fields select {
+  display: block; width: 100%; min-width: 0; height: 46px; margin: 5px 0 0;
+  padding: 0 10px; border: 1px solid #6f6759; border-radius: 8px;
+  font: 16px/1.3 system-ui, sans-serif; color: #fff; background: #1f1f1e;
+}
+#quote-form .booth-fields input[type="date"] { font-size: 14px; }
+#quote-form .booth-fields input::placeholder { color: #b8b7b2; opacity: 1; }
+#quote-form .q-trap { position: absolute; height: 1px; width: 1px; clip-path: inset(100%); overflow: hidden; }
+#quote-form .q-terms { display: flex; align-items: flex-start; gap: 10px; margin: 15px 0; cursor: pointer; font: 13px/1.45 system-ui,sans-serif; color: #ddd8cf; }
+#quote-form .q-terms input { flex: none; margin: 1px 0 0; width: 19px; height: 19px; accent-color: #f5d695; }
+#send-quote {
+  width: 100%; min-height: 49px; padding: 11px; border: 0; border-radius: 9px;
+  background: #efcf87; color: #211a0b; font: 700 16px/1.4 system-ui,sans-serif;
+  display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer;
+}
+#send-quote span { font-size: 22px; line-height: 1; }
+#send-quote:hover { background: #ffdfa0; }
+#send-quote:disabled { opacity: .72; cursor: default; }
+#quote-form :focus-visible, .ee-home-quote summary:focus-visible { outline: 3px solid #ffd36f; outline-offset: 3px; }
+#quote-status, #quote-form .q-backup { margin: 12px 0 0; font: 14px/1.5 system-ui,sans-serif; color: #f2dfb5; }
+#quote-status:empty { display: none; }
+#quote-status[data-state="error"] { color: #ffbdab; }
+#quote-status[data-state="success"] { color: #cff1c3; background: #1e3023; border-radius: 8px; padding: 14px; }
+#quote-form .q-backup a { color: #ffe0a0; text-underline-offset: 3px; }
+@media(max-width:520px){
+  #quote-form .booth-fields .q-name, #quote-form .booth-fields .q-phone { grid-column: 1 / -1; }
+}
+@media(max-width:363px){
+  #quote-form .booth-fields { grid-template-columns: minmax(0,1fr); }
+}
+.ee-home-quote #quote-status, .ee-home-quote #send-quote, .ee-home-quote .q-backup {
+  scroll-margin-bottom: 96px;
+}
+.ee-home-quote input, .ee-home-quote select { scroll-margin-block: 210px 84px; }
