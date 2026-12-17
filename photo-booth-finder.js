@@ -1,142 +1,97 @@
-// Supplement site search with direct, public links. Never put the query in a URL.
+// Only link to curated pages. The customer's search text stays on this device.
 (() => {
- 'use strict';
- const box = document.getElementById('ee-destinations');
- if (!box) return;
- const field = document.getElementById('searchInput') || document.getElementById('search');
- const base = box.dataset.root;
- const cities = [
-  [
-    "navi-mumbai",
-    "Navi Mumbai",
-    "navi mumbai|navimumbai|నవీ ముంబై|నవి ముంబై|నవీముంబై|నవిముంబై"
-  ],
-  [
-    "hyderabad",
-    "Hyderabad",
-    "hyderabad|hyd|secunderabad|హైదరాబాద్|హైదరాబాదు|హైదరాబాద|సికింద్రాబాద్|భాగ్యనగరం"
-  ],
-  [
-    "bengaluru",
-    "Bengaluru",
-    "bengaluru|bangalore|blr|బెంగళూరు|బెంగుళూరు|బెంగళూర్|బెంగుళూర్|బెంగలూరు|బెంగలూర్|బ్యాంగ్లోర్"
-  ],
-  [
-    "chennai",
-    "Chennai",
-    "chennai|చెన్నై"
-  ],
-  [
-    "goa",
-    "Goa",
-    "goa|గోవా"
-  ],
-  [
-    "pune",
-    "Pune",
-    "pune|పూణే|పుణే|పూణె|పుణె"
-  ],
-  [
-    "mumbai",
-    "Mumbai",
-    "mumbai|bombay|ముంబై"
-  ],
-  [
-    "thane",
-    "Thane",
-    "thane|థానే|ఠాణే|థాణే|తానే"
-  ],
-  [
-    "vijayawada",
-    "Vijayawada",
-    "vijayawada|విజయవాడ"
-  ],
-  [
-    "visakhapatnam",
-    "Visakhapatnam",
-    "vizag|visakhapatnam|వైజాగ్|విశాఖ|విశాఖపట్నం"
-  ],
-  [
-    "kerala",
-    "Kerala",
-    "kerala|kochi|కేరళ|కేరళా|కొచ్చి"
-  ]
-];
- const service = {
-  "142": [
-    "Instant Photo Booth",
-    "instant-photo-booth",
-    "services/instant-photo-booth-ee-142.html"
-  ],
-  "211": [
-    "Magnet Photo Booth",
-    "magnet-photo-booth",
-    "services/photo-magnet-stall-ee-211.html"
-  ],
-  "274": [
-    "Strip Photo Booth",
-    "strip-photo-booth",
-    "services/strip-photo-booth-ee-274.html"
-  ],
-  "001": [
-    "360° Video Booth",
-    "360-video-booth",
-    "services/360-video-booth-ee-001.html"
-  ]
-};
- const events = {
-  "rental-prices": [
-    "photo-booths/rental-prices-hyderabad.html",
-    "Prices & extra charges"
-  ],
-  "weddings": [
-    "photo-booths/weddings-hyderabad.html",
-    "Weddings"
-  ],
-  "birthdays": [
-    "photo-booths/birthdays-hyderabad.html",
-    "Birthdays"
-  ],
-  "corporate-events": [
-    "photo-booths/corporate-events-hyderabad.html",
-    "Corporate events"
-  ]
-};
- function add(url, label) {
-   const link = document.createElement('a');
-   link.textContent = label + ' →';
-   link.href = base + url;
-   box.append(link);
- }
- function update() {
-   box.replaceChildren();
-   box.hidden = true;
-   const q = field.value.normalize('NFC').toLowerCase().replace(/[\u200b-\u200d\ufeff]/g,'')
-     .replace(/[౦-౯]/g,t=>String(t.charCodeAt(0)-0xc66)).replace(/[^\p{L}\p{N}\p{M}]+/gu,' ').trim();
-   if (!q) return;
-   const spaced = ' ' + q.replace(/(లోని|లో|కు|కి)(?= |$)/gu,'') + ' ';
-   const city = cities.find(c => c[2].split('|').some(w => spaced.includes(' '+w+' ')));
-   const id = /\b360\b|\bee ?001\b/.test(q) ? '001'
-     : /\b(?:magnet|magnets|magnetic|fridge|ee ?211)\b|గ్నె|ఫ్రి(?:డ్జ్|జ్)/.test(q) ? '211'
-     : /\b(?:strip|strips|photostrips?|ee ?274)\b|స్ట్రిప్/.test(q) ? '274'
-     : /\b(?:instant|ee ?142)\b|ఇ(?:న్\s*|ం)స్ట/.test(q) ? '142' : '';
-   const intent = /wedding|marriage|reception|పెళ్లి|వివాహ/.test(q)?'weddings':
-     /birthday|బర్త్|పుట్టినరోజు/.test(q)?'birthdays':
-     /corporate|office|company|కార్పొరేట్/.test(q)?'corporate-events':
-     /cost|price|rates?|ధర|అద్దె|రేటు/.test(q)?'rental-prices':'';
-   if (!id && !/booth|బూ[త్]|బుత్/.test(q) && !(city && city[2].split('|').includes(q))) return;
-   if (city && id) {
-     const [title,slug,hyd] = service[id];
-     add(city[0]==='hyderabad' ? hyd+'#city-hyderabad' : 'photo-booths/'+city[0]+'/'+slug+'.html',title+' in '+city[1]);
-   } else if (city) {
-     add('photo-booth-locations.html#'+city[0], 'Photo booth rentals in '+city[1]);
-   } else add('photo-booth-locations.html','Find a booth near your venue');
-   if (intent && (!city || city[0]==='hyderabad')) add(events[intent][0], 'Hyderabad · '+events[intent][1]);
-   box.hidden=false;
- }
- document.getElementById('photoBoothFilter')?.addEventListener('click',()=>queueMicrotask(update));
- field.addEventListener('input',update);
- field.addEventListener('change',update);
- window.addEventListener('pageshow',update);
- update();
+  'use strict';
+  const box = document.getElementById('ee-destinations');
+  const field = document.getElementById('searchInput') || document.getElementById('search');
+  if (!box || !field) return;
+  const base = box.dataset.root || '';
+  // Check Navi Mumbai before Mumbai. Named cities take precedence over area hints.
+  const cities = [
+    ['navi-mumbai', 'Navi Mumbai', 'navi mumbai|navimumbai|నవీ ముంబై|నవి ముంబై|నవీముంబై|నవిముంబై'],
+    ['hyderabad', 'Hyderabad', 'hyderabad|hyd|secunderabad|హైదరాబాద్|హైదరాబాదు|హైదరాబాద|సికింద్రాబాద్|భాగ్యనగరం'],
+    ['bengaluru', 'Bengaluru', 'bengaluru|bangalore|blr|బెంగళూరు|బెంగుళూరు|బెంగళూర్|బెంగుళూర్|బెంగలూరు|బెంగలూర్|బ్యాంగ్లోర్'],
+    ['chennai', 'Chennai', 'chennai|చెన్నై'],
+    ['goa', 'Goa', 'goa|గోవా'],
+    ['pune', 'Pune', 'pune|పూణే|పుణే|పూణె|పుణె'],
+    ['mumbai', 'Mumbai', 'mumbai|bombay|ముంబై'],
+    ['thane', 'Thane', 'thane|థానే|ఠాణే|థాణే|తానే'],
+    ['vijayawada', 'Vijayawada', 'vijayawada|విజయవాడ'],
+    ['visakhapatnam', 'Visakhapatnam', 'vizag|visakhapatnam|vishakhapatnam|వైజాగ్|విశాఖ|విశాఖపట్నం'],
+    ['kerala', 'Kerala', 'kerala|kochi|cochin|కేరళ|కేరళా|కొచ్చి'],
+    ['hyderabad', 'Hyderabad', 'gachibowli|gachibouli|hitec city|hitech city|hi tech city|kukatpally|kukatpalli|madhapur|kondapur|jubilee hills|banjara hills|గచ్చిబౌలి|గచ్చిబౌలీ|హైటెక్ సిటీ|హైటెక్ సిటి|కూకట్ పల్లి|కూకట్పల్లి|మాదాపూర్|కొండాపూర్']
+  ].map(([slug, name, aliases]) => ({slug, name, terms: aliases.split('|')}));
+  const service = {
+    '142': ['Instant Photo Booth', 'instant-photo-booth', 'services/instant-photo-booth-ee-142.html'],
+    '211': ['Magnet Photo Booth', 'magnet-photo-booth', 'services/photo-magnet-stall-ee-211.html'],
+    '274': ['Strip Photo Booth', 'strip-photo-booth', 'services/strip-photo-booth-ee-274.html'],
+    '001': ['360° Video Booth', '360-video-booth', 'services/360-video-booth-ee-001.html']
+  };
+  const guides = {
+    wedding: ['weddings', 'Weddings'],
+    birthday: ['birthdays', 'Birthdays'],
+    corporate: ['corporate-events', 'Corporate events'],
+    'photo-booths': ['rental-prices', 'Prices & extra charges']
+  };
+  const displayed = new Set();
+  function add(url, label) {
+    if (displayed.has(url)) return;
+    displayed.add(url);
+    const link = document.createElement('a');
+    link.textContent = label + ' →';
+    link.href = base + url;
+    box.append(link);
+  }
+  function update() {
+    box.replaceChildren();
+    displayed.clear();
+    box.hidden = true;
+    const q = field.value.normalize('NFC').toLowerCase().replace(/[\u200b-\u200d\ufeff]/g, '')
+      .replace(/[౦-౯]/g, t => String(t.charCodeAt(0)-0xc66))
+      .replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ').trim();
+    if (!q) return;
+    const place = q.replace(/(?:లోని|లో|కు|కి)(?= |$)/gu, '').replace(/ +/g, ' ').trim();
+    const city = cities.find(c => c.terms.some(w => (' ' + place + ' ').includes(' ' + w + ' ')));
+    const hyd = city?.slug === 'hyderabad';
+    const comparison = /\b360\b/.test(q) && /\b(?:vs|versus|or|compare|comparison|difference)\b|లేదా|తేడా|పోల్చ/.test(q);
+    const gifts = /\b(?:return ?gifts?|photo keepsakes?)\b|రిటర్న్\s*గిఫ్ట్|జ్ఞాపిక/.test(q);
+    const id = /\bee ?001\b/.test(q) || (/\b360\b/.test(q) && !/selfie|సెల్ఫీ/.test(q)) ? '001'
+      : /\b(?:magnet|magnets|magnetic|fridge|refrigerator|ee ?211)\b|గ్నె|ఫ్రి(?:డ్జ్|జ్)/.test(q) ? '211'
+      : /\b(?:strip|strips|photostrips?|ee ?274)\b|స్ట్రిప్/.test(q) ? '274'
+      : /\b(?:instant|ee ?142)\b|ఇ(?:న్\s*|ం)స్ట[ాెే]?ంట్/.test(q) ? '142' : '';
+    const intent = /\b(?:weddings?|marriage|reception|sangeet)\b|పెళ్లి|పెళ్ళి|వివాహ|రిసెప్షన్/.test(q) ? 'wedding'
+      : /\bbirthdays?\b|బర్త్|పుట్టిన\s*రోజు/.test(q) ? 'birthday'
+      : /\b(?:corporate|office|company)\b|కార్పొరేట్|కార్పోరేట్|ఆఫీసు?/.test(q) ? 'corporate'
+      : /\b(?:costs?|prices?|pricing|rates?|charges?|how much)\b|ధర|అద్దె|రేటు|ఖర్చు|ప్రైస్|ఎంత/.test(q) ? 'photo-booths' : '';
+    const booth = /\b(?:photos?\s*)?booths?\b|బ[ూు]త్/.test(q);
+    if (!id && !booth && !gifts && !city?.terms.includes(place)) return;
+    // A photo magnet is different from a magnetic fishing game.
+    if (id === '211' && /\b(?:fish|fishing|game)\b/.test(q) && !booth) return;
+
+    const hub = hyd ? 'hyderabad.html' : city?.slug === 'mumbai' ? 'mumbai.html'
+      : city ? 'photo-booths/' + city.slug + '/' : '';
+    if (city && id && !comparison) {
+      const [title, slug, detail] = service[id];
+      add(hyd ? detail + '#city-hyderabad' : 'photo-booths/' + city.slug + '/' + slug + '.html', title + ' in ' + city.name);
+    } else if (city) {
+      add(hub + (hyd || city.slug === 'mumbai' ? '#photo-booths' : ''), 'Photo booth rentals in ' + city.name);
+    } else {
+      add('photo-booth-locations.html', 'Find a booth near your venue');
+    }
+    if (hyd || !city) {
+      if (comparison) add('photo-booths/360-vs-photo-booth-hyderabad.html', 'Hyderabad · 360° video or photo prints?');
+      if (gifts) add('photo-booths/photo-return-gifts-hyderabad.html', 'Hyderabad · Photo return gifts');
+      if (intent) add('photo-booths/' + guides[intent][0] + '-hyderabad.html', 'Hyderabad · ' + guides[intent][1]);
+      if (/[\u0C00-\u0C7F]/.test(q)) add('photo-booths/hyderabad-telugu.html', 'హైదరాబాద్ ఫోటో బూత్ వివరాలు తెలుగులో');
+    } else if (intent) {
+      add(hub + '#' + intent, city.name + ' · ' + (intent === 'photo-booths' ? 'Compare booths' : guides[intent][1]));
+    } else if (gifts && id && !comparison) {
+      add(hub + '#photo-booths', 'Compare booths in ' + city.name);
+    }
+    box.hidden = false;
+  }
+  document.getElementById('photoBoothFilter')?.addEventListener('click', () => queueMicrotask(update));
+  field.addEventListener('input', update);
+  field.addEventListener('change', update);
+  window.addEventListener('pageshow', update);
+  update();
 })();

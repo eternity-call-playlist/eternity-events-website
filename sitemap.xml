@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://eternity-call-playlist.github.io/eternity-events-website/</loc>
+    <loc>https://eternity-call-playlist.github.io/eternity-events-website/</loc><lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://eternity-call-playlist.github.io/eternity-events-website/about.html</loc>
@@ -10,7 +10,7 @@
     <loc>https://eternity-call-playlist.github.io/eternity-events-website/catalogue/</loc><lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://eternity-call-playlist.github.io/eternity-events-website/services/</loc>
+    <loc>https://eternity-call-playlist.github.io/eternity-events-website/services/</loc><lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://eternity-call-playlist.github.io/eternity-events-website/services/360-video-booth-ee-001.html</loc><lastmod>2026-12-18</lastmod>
@@ -962,16 +962,16 @@
     <loc>https://eternity-call-playlist.github.io/eternity-events-website/hyderabad.html</loc><lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://eternity-call-playlist.github.io/eternity-events-website/event-management-india.html</loc>
+    <loc>https://eternity-call-playlist.github.io/eternity-events-website/event-management-india.html</loc><lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://eternity-call-playlist.github.io/eternity-events-website/explore.html</loc>
+    <loc>https://eternity-call-playlist.github.io/eternity-events-website/explore.html</loc><lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://eternity-call-playlist.github.io/eternity-events-website/services/360-video-booth/</loc><lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://eternity-call-playlist.github.io/eternity-events-website/india-district-event-services.html</loc>
+    <loc>https://eternity-call-playlist.github.io/eternity-events-website/india-district-event-services.html</loc><lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://eternity-call-playlist.github.io/eternity-events-website/services/audio-guestbook-rental-ee-130.html</loc>
@@ -1134,5 +1134,41 @@
   </url>
   <url>
     <loc>https://eternity-call-playlist.github.io/eternity-events-website/photo-booths/corporate-events-hyderabad.html</loc><lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://eternity-call-playlist.github.io/eternity-events-website/photo-booths/360-vs-photo-booth-hyderabad.html</loc><lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://eternity-call-playlist.github.io/eternity-events-website/photo-booths/bengaluru/</loc><lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://eternity-call-playlist.github.io/eternity-events-website/photo-booths/chennai/</loc><lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://eternity-call-playlist.github.io/eternity-events-website/photo-booths/goa/</loc><lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://eternity-call-playlist.github.io/eternity-events-website/photo-booths/hyderabad-telugu.html</loc><lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://eternity-call-playlist.github.io/eternity-events-website/photo-booths/kerala/</loc><lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://eternity-call-playlist.github.io/eternity-events-website/photo-booths/navi-mumbai/</loc><lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://eternity-call-playlist.github.io/eternity-events-website/photo-booths/photo-return-gifts-hyderabad.html</loc><lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://eternity-call-playlist.github.io/eternity-events-website/photo-booths/pune/</loc><lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://eternity-call-playlist.github.io/eternity-events-website/photo-booths/thane/</loc><lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://eternity-call-playlist.github.io/eternity-events-website/photo-booths/vijayawada/</loc><lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://eternity-call-playlist.github.io/eternity-events-website/photo-booths/visakhapatnam/</loc><lastmod>2026-12-18</lastmod>
   </url>
 </urlset>

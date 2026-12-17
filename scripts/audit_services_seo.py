@@ -64,6 +64,64 @@ def local_file(href, current):
         return ROOT / p
     return current.parent / p
 
+def check_booth_routes(issues):
+    """Check the public navigation independently of the service catalogue count."""
+    from urllib.parse import urljoin, urldefrag
+
+    def locations(path):
+        return [el.text.strip() for el in ElementTree.parse(ROOT / path).findall(
+            "{*}url/{*}loc") if el.text]
+
+    primary = set(locations("sitemap.xml"))
+    services = locations("services-sitemap.xml")
+    expected = {url for url in primary if re.search(r"/services/[^/]+-ee-\d+\.html$", url)}
+    if set(services) != expected or len(services) != len(expected):
+        issues.append("Service sitemap differs from the canonical service set")
+
+    def read_links(path):
+        f = ROOT / (path + "index.html" if path.endswith("/") else path)
+        text = f.read_text(encoding="utf-8")
+        doc = Page()
+        doc.feed(text)
+        url = BASE + path
+        if url not in primary or doc.canonical != [url]:
+            issues.append(f"{path}: missing from sitemap or incorrect canonical")
+        if not doc.title or not doc.h1 or not doc.meta["description"]:
+            issues.append(f"{path}: missing title, H1 or description")
+        if "noindex" in ",".join(doc.meta["robots"]).lower():
+            issues.append(f"{path}: noindex on a published booth page")
+        return {urldefrag(urljoin(url, a))[0] for a in doc.links}
+
+    directory = read_links("photo-booth-locations.html")
+    areas = ("hyderabad", "bengaluru", "chennai", "goa", "pune", "mumbai", "thane",
+             "navi-mumbai", "vijayawada", "visakhapatnam", "kerala")
+    regional = ("instant-photo-booth", "magnet-photo-booth", "strip-photo-booth", "360-video-booth")
+    hyd = ("instant-photo-booth-ee-142", "photo-magnet-stall-ee-211",
+           "strip-photo-booth-ee-274", "360-video-booth-ee-001")
+    checked = 0
+    for area in areas:
+        hub = area + ".html" if area in ("hyderabad", "mumbai") else f"photo-booths/{area}/"
+        if BASE + hub not in directory:
+            issues.append(f"{area}: no direct comparison link in location finder")
+        links = read_links(hub)
+        for slug in hyd if area == "hyderabad" else regional:
+            item = ("services/" if area == "hyderabad" else f"photo-booths/{area}/") + slug + ".html"
+            if BASE + item not in links or BASE + item not in directory:
+                issues.append(f"{item}: missing location or comparison link")
+            if BASE + hub not in read_links(item):
+                issues.append(f"{item}: missing link to its local guide")
+            checked += 1
+    guides = sorted((ROOT / "photo-booths").glob("*.html"))
+    hub_links = read_links("hyderabad.html")
+    for p in guides:
+        path = p.relative_to(ROOT).as_posix()
+        if BASE + path not in hub_links:
+            issues.append(f"{path}: guide not linked from Hyderabad")
+        read_links(path)
+    return {"locations": len(areas), "packages": checked, "guides": len(guides),
+            "sitemap_urls": len(primary), "service_sitemap_urls": len(services)}
+
+
 def report():
     # EE-118 is a preserved noindex redirect to EE-119, not a catalogue service.
     legacy = SERVICES / "golf-game-ee-118.html"
@@ -165,7 +223,14 @@ def report():
     warnings.extend(near_duplicates)
     editorial_flags = sorted(set(w for w in warnings if any(term in w for term in (
         "Duplicate", "Near-duplicate", "generic visible", "catalogue-focused", "irrelevant"))))
+    try:
+        routes = check_booth_routes(issues)
+        print("Photo booth coverage:", routes)
+    except (OSError, ElementTree.ParseError, ValueError) as exc:
+        issues.append(f"Cannot check location pages: {exc}")
+        routes = {}
     result = {
+        "booth_routes": routes,
         "scope": f"technical and automated editorial checks of the current {expected_count} service HTML files",
         "editorial_flags": editorial_flags,
         "editorial_flag_count": len(editorial_flags),

@@ -4,9 +4,9 @@
   const aliases = {
     '001': '360 degree video videos clips rotating camera',
     '005': 'ai artificial intelligence themed portraits',
-    '142': 'instant print prints printing on site',
-    '211': 'magnet magnetic fridge refrigerator',
-    '274': 'strip photostrip prints printing'
+    '142': 'instant print prints printing on site keepsake',
+    '211': 'magnet magnetic fridge refrigerator stall keepsake',
+    '274': 'strip photostrip print prints printing keepsake'
   };
 
   // Telugu keyboards insert optional joiners. Split service words even in
@@ -18,7 +18,9 @@
       .replace(/మ(?:్యా|ా|ె|ే)గ్నె(?:ట్స్|ట్|టిక్)/g, ' magnet ')
       .replace(/ఫ్రి(?:డ్జ్|జ్)/g, ' fridge ')
       .replace(/ఇ(?:న్\s*|ం)స్ట[ాెే]?ంట్/g, ' instant ')
-      .replace(/ప్రింట్(?:స్)?/g, ' print ')
+      .replace(/ప్రింట్(?:స్|లు)?/g, ' print ')
+      .replace(/సెల్ఫీ/g, ' selfie ')
+      .replace(/రిటర్న్\s*గిఫ్ట్(?:స్|లు)?|జ్ఞాపిక(?:లు)?/g, ' return gift ')
       .replace(/స్ట్రిప్(?:స్)?/g, ' strip ')
       .replace(/వ[ీి]డియో/g, ' video ')
       .replace(/డిగ్రీ(?:లు|ల)?/g, ' degree ')
@@ -26,7 +28,9 @@
       .replace(/ఫ[ొో]ట[ొో](?:లు|ల)?/g, ' photo ')
       .replace(/ఏ\s*ఐ/g, ' ai ')
       .replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ')
-      .replace(/\bphoto\s*booths?\b/g, 'photo booth')
+      .replace(/\bphotos?\s*booths?\b/g, 'photo booth')
+      .replace(/\b(?:photo )?(?:return ?gifts?|keepsakes?)\b/g, 'keepsake')
+      .replace(/\bprints\b/g, 'print')
       .replace(/\b(photo)strips?\b/g, 'photo strip')
       .replace(/\b(magnet|strip|booth|degree|portrait|video|photo)s\b/g, '$1')
       .replace(/\bee\s*(\d{3})\b/g, 'ee$1')
@@ -40,7 +44,8 @@
     'బెంగళూరు', 'బెంగుళూరు', 'బెంగళూర్', 'బెంగుళూర్', 'బెంగలూరు', 'బెంగలూర్',
     'బ్యాంగ్లోర్', 'చెన్నై', 'గోవా', 'పూణే', 'పుణే', 'పూణె', 'పుణె', 'ముంబై', 'నవీముంబై',
     'నవిముంబై', 'థానే', 'ఠాణే', 'థాణే', 'తానే', 'విజయవాడ', 'వైజాగ్',
-    'విశాఖ', 'విశాఖపట్నం', 'కేరళ', 'కేరళా', 'కొచ్చి'
+    'విశాఖ', 'విశాఖపట్నం', 'కేరళ', 'కేరళా', 'కొచ్చి', 'గచ్చిబౌలి', 'గచ్చిబౌలీ',
+    'కూకట్పల్లి', 'హైటెక్సిటీ', 'హైటెక్సిటి', 'మాదాపూర్', 'కొండాపూర్'
   ]);
   const context = new Set([
     'లో', 'లోని', 'కి', 'కు', 'కోసం', 'దగ్గర', 'నా', 'నాకు', 'దగ్గర్లో',
@@ -58,16 +63,31 @@
   function entry(name, url, booth, description = '') {
     const id = (url.match(/-ee-(\d+)\.html/) || [])[1] || '';
     const terms = normalize([name, 'ee' + id, booth ? 'photo booth' : '', aliases[id] || ''].join(' '));
-    return { title: name.toLowerCase(), description, booth, terms: new Set(terms.split(' ')) };
+    return { id, title: name.toLowerCase(), description, booth, terms: new Set(terms.split(' ')) };
   }
 
   function query(value) {
     const raw = value.trim().toLowerCase();
     const normalized = normalize(raw);
-    const terms = normalized
+    // Only strip occasion words for booth requests. Queries for other event
+    // services (for example, wedding decor) still use the original terms.
+    const boothQuery = /\b(?:booth|360|instant|magnet|fridge|strip|keepsake|ee(?:001|142|211|274))\b/.test(normalized);
+    const compare = /\b360\b/.test(normalized) && /\b(?:vs|versus|or|compare|comparison|difference)\b|లేదా|తేడా|పోల్చ/.test(normalized);
+    let phrase = normalized
       .replace(/నవ[ీి] ముంబై/g, 'ముంబై')
-      .replace(/\b(how much(?: does| is| for)?|what is the (?:price|cost|rent) of|eternity events|near me|in|for|at|an?|on|the|rent|rentals?|hire|prices?|costs?|india|hyderabad|secunderabad|bangalore|bengaluru|navi mumbai|mumbai|thane|chennai|pune|goa|kerala|kochi|vijayawada|vizag|visakhapatnam)\b/g, ' ')
-      .split(/\s+/).filter(isSearchTerm);
+      .replace(/కూకట్ పల్లి/g, 'కూకట్పల్లి').replace(/హైటెక్ సిట/g, 'హైటెక్సిట')
+      .replace(/\b(?:how much(?: does| is| for)?|what is the (?:price|cost|rent) of|eternity events|near me|nearby|near|in|for|at|an?|on|the|rent|rentals?|hire|prices?|costs?|rates?|pricing|charges?|india)\b/g, ' ')
+      .replace(/\b(?:hyd|hyderabad|secunderabad|blr|bangalore|bengaluru|navi ?mumbai|mumbai|bombay|thane|chennai|pune|goa|kerala|kochi|cochin|vijayawada|vizag|vish?akhapatnam)\b/g, ' ')
+      .replace(/\b(?:gachibowli|gachibouli|hi ?tech? city|kukatpall[yi]|madhapur|kondapur|jubilee hills|banjara hills)\b/g, ' ');
+    if (boothQuery) {
+      phrase = phrase
+        .replace(/\b(?:weddings?|marriage|reception|sangeet|birthdays?|corporate|office|company|events?|party|parties|book|booking|vendor|supplier|provider|services?)\b/g, ' ')
+        .replace(/పెళ్లి|పెళ్ళి|వివాహం?|రిసెప్షన్|బర్త్\s*డే|పుట్టిన\s*రోజు|కార్పొరేట్|కార్పోరేట్|ఆఫీసు?|పార్టీ|ఈవెంట్(?:స్|లు)?/g, ' ');
+    }
+    const terms = phrase.split(/\s+/).filter(isSearchTerm);
+    if (compare && terms.every(t => /^(?:360|degree|video|photo|booth|instant|print|printing|magnet|strip|vs|versus|or|compare|comparison|difference|between|and|లేదా|తేడా|పోల్చండి)$/.test(t))) {
+      return item => ['001', '142', '211', '274'].includes(item.id);
+    }
     const boothOnly = terms.length === 2 && terms.includes('photo') && terms.includes('booth');
     return item => {
       if (boothOnly) return item.booth;
