@@ -32,6 +32,18 @@
     corporate: ['corporate-events', 'Corporate events'],
     'photo-booths': ['rental-prices', 'Prices & extra charges']
   };
+  const hindiCities = {
+    hyderabad: 'हैदराबाद', bengaluru: 'बेंगलुरु', chennai: 'चेन्नई', goa: 'गोवा',
+    pune: 'पुणे', mumbai: 'मुंबई', thane: 'ठाणे', 'navi-mumbai': 'नवी मुंबई',
+    vijayawada: 'विजयवाड़ा', visakhapatnam: 'विशाखापत्तनम', kerala: 'केरल'
+  };
+  const hindiBooths = {
+    '142': 'इंस्टेंट फोटो बूथ', '211': 'मैग्नेट फोटो बूथ',
+    '274': 'स्ट्रिप फोटो बूथ', '001': '360° वीडियो बूथ'
+  };
+  const hindiGuides = {
+    wedding: 'शादी', birthday: 'जन्मदिन', corporate: 'ऑफिस पार्टी', 'photo-booths': 'किराया और अतिरिक्त खर्च'
+  };
   const displayed = new Set();
   function add(url, label) {
     if (displayed.has(url)) return;
@@ -45,7 +57,9 @@
     box.replaceChildren();
     displayed.clear();
     box.hidden = true;
-    const q = field.value.normalize('NFC').toLowerCase().replace(/[\u200b-\u200d\ufeff]/g, '')
+    const hindi = /[\u0900-\u097f]/.test(field.value) || /^hi(?:-|$)/i.test(document.documentElement?.lang || '');
+    const input = window.EternitySearch?.hindiTerms?.(field.value) ?? field.value;
+    const q = input.normalize('NFC').toLowerCase().replace(/[\u200b-\u200d\ufeff]/g, '')
       .replace(/[౦-౯]/g, t => String(t.charCodeAt(0)-0xc66))
       .replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ').trim();
     if (!q) return;
@@ -69,6 +83,25 @@
 
     const hub = hyd ? 'hyderabad.html' : city?.slug === 'mumbai' ? 'mumbai.html'
       : city ? 'photo-booths/' + city.slug + '/' : '';
+    if (hindi) {
+      const guide = 'photo-booths/hyderabad-hindi.html';
+      const placeName = city && hindiCities[city.slug];
+      if (city && id && !comparison) {
+        const [, slug, detail] = service[id];
+        add((hyd ? detail : 'photo-booths/' + city.slug + '/' + slug + '.html') + '#hindi',
+            placeName + ' में ' + hindiBooths[id]);
+      }
+      if (!city) add('photo-booth-locations.html', 'अपने शहर में फोटो बूथ खोजें');
+      if (hyd || !city) {
+        add(guide + (intent ? '#' + intent : ''), 'हैदराबाद · ' + (hindiGuides[intent] || 'फोटो बूथ के दाम और बुकिंग'));
+        if (comparison) add('photo-booths/360-vs-photo-booth-hyderabad.html', '360° वीडियो और प्रिंट की तुलना (अंग्रेज़ी में)');
+        if (gifts) add('photo-booths/photo-return-gifts-hyderabad.html', 'रिटर्न गिफ्ट की गिनती (अंग्रेज़ी में)');
+      } else {
+        add(hub + '#hindi', placeName + ' में चारों फोटो बूथ की तुलना करें');
+      }
+      box.hidden = false;
+      return;
+    }
     if (city && id && !comparison) {
       const [title, slug, detail] = service[id];
       add(hyd ? detail + '#city-hyderabad' : 'photo-booths/' + city.slug + '/' + slug + '.html', title + ' in ' + city.name);
