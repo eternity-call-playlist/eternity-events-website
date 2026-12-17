@@ -131,7 +131,10 @@ public class MainActivity extends Activity {
         } else {
             ImageView logo=new ImageView(this);logo.setImageResource(R.drawable.brand);top.addView(logo,lp(d(44),d(44)));
         }
-        TextView brand=heading("Eternity Events",21);brand.setTextColor(GOLD);top.addView(brand,weight());
+        TextView brand=heading("Eternity Events",21);brand.setTextColor(GOLD);brand.setMaxLines(1);brand.setAutoSizeTextTypeUniformWithConfiguration(14,21,1,android.util.TypedValue.COMPLEX_UNIT_SP);top.addView(brand,weight());
+        TextView phone=link(T("Call","కాల్"),this::dial);
+        phone.setContentDescription(T("Call Eternity Events","ఎటర్నిటీ ఈవెంట్స్‌కు కాల్ చేయండి"));
+        top.addView(phone,lp(d(48),H));
         TextView lang=link(T("తెలుగు","English"),()->{te=!te;prefs.edit().putBoolean("telugu",te).apply();drawPage();});
         top.addView(lang,lp(d(69),H));root.addView(top,lp(W,H));divide();
         scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setVerticalScrollBarEnabled(false);
@@ -178,10 +181,10 @@ public class MainActivity extends Activity {
                 int i=k*2+j;
                 LinearLayout card=column();box(card,PANEL,17,LINE);card.setClipToOutline(true);card.setOnClickListener(v->open(i));card.setFocusable(true);
                 card.addView(art(i),lp(W,H));LinearLayout copy=column();pad(copy,11,10);
-                TextView label=text(title(i),16,IVORY,true);label.setMinLines(2);label.setGravity(Gravity.TOP);
+                TextView label=text(title(i),16,IVORY,true);label.setMinLines(te||getResources().getConfiguration().screenWidthDp<395?2:1);label.setGravity(Gravity.TOP);
                 copy.addView(label,lp(W,H));gap(copy,4);LinearLayout price=row();
                 price.addView(text(PRICE[i],18,GOLD,true),weight());price.addView(text("↗",17,LIGHT,false));copy.addView(price);card.addView(copy);
-                if(j>0)gap(pair,12);pair.addView(card,weight());
+                if(j>0)gap(pair,12);pair.addView(card,new LayoutParams(0,W,1));
             }
             append(pair);space(13);
         }
@@ -226,16 +229,16 @@ public class MainActivity extends Activity {
         LinearLayout rows=column();
         if(!onlySaved){
             EditText q=input(T("Search services","సేవలు వెతకండి"),query,false);
-            q.setContentDescription(T("Search services","సేవలు వెతకండి"));q.addTextChangedListener(new Watch(s->{query=s;fill(rows,count,false);}));
+            q.setContentDescription(T("Search services","సేవలు వెతకండి"));q.setSelection(query.length());q.addTextChangedListener(new Watch(s->{query=s;fill(rows,count,false);}));
             append(q);space(7);
         }
         append(count);space(6);append(rows);fill(rows,count,onlySaved);
     }
     void fill(LinearLayout rows,TextView count,boolean onlySaved){
-        rows.removeAllViews();ArrayList<Integer> result=new ArrayList<>();
+        rows.removeAllViews();ArrayList<Integer> result=new ArrayList<>();Search filter=new Search(query);
         for(int i=0;i<items.size();i++){
             Item x=items.get(i);
-            if(onlySaved?saved.contains(x.id):matches(query,x.terms))result.add(i);
+            if(onlySaved?saved.contains(x.id):filter.test(x.terms))result.add(i);
         }
         count.setText(result.size()+T(result.size()==1?" service":" services"," సేవలు"));
         if(result.isEmpty())line(rows,T("Try a different name, ‘magnet’ or a code like EE-142.","మరో పేరు, మ్యాగ్నెట్ లేదా EE-142 ప్రయత్నించండి."));
@@ -284,7 +287,7 @@ public class MainActivity extends Activity {
         append(dates);space(10);EditText area=input(T("Venue or area","వేదిక లేదా ప్రాంతం"),venue,false);area.addTextChangedListener(new Watch(s->venue=s));append(area);
         space(10);EditText number=input(T("Expected guests","అతిథుల సంఖ్య"),guests,true);number.addTextChangedListener(new Watch(s->guests=s));append(number);
         space(16);append(button(T("Review WhatsApp message","వాట్సాప్ సందేశం చూడండి"),true,()->review(false)));space(8);
-        line(body,T("You send the message yourself. A booking needs separate confirmation from Eternity Events.","సందేశాన్ని మీరే పంపాలి. బుకింగ్‌కు మా నుంచి ప్రత్యేక నిర్ధారణ కావాలి."));
+        line(body,T("Your draft opens in WhatsApp or your browser. You decide when to send. A booking needs separate confirmation.","మీ వివరాలు వాట్సాప్ లేదా బ్రౌజర్‌లో తెరుచుకుంటాయి. సందేశాన్ని మీరే పంపాలి. బుకింగ్‌కు ప్రత్యేక నిర్ధారణ కావాలి."));
         append(link(T("Clear event details","వివరాలు తీసివేయండి"),()->{venue=guests=when=clock="";date=null;drawPage();}));
         contacts();
     }

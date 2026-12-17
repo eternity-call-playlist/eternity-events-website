@@ -34,6 +34,8 @@ jobs:
       - name: Compile standalone preview and unsigned Play bundle
         working-directory: android
         run: |
+          javac -encoding UTF-8 -d /tmp/ee-search app/src/main/java/in/eternityevents/booths/Booths.java qa/SearchCheck.java
+          java -cp /tmp/ee-search in.eternityevents.booths.SearchCheck
           gradle --no-daemon :app:assemblePreview :app:bundleRelease
           mkdir -p dist
           cp app/build/outputs/apk/preview/app-preview.apk dist/Eternity-Events-Preview.apk

@@ -12,7 +12,7 @@ COMPONENT = PACKAGE + '/in.eternityevents.booths.MainActivity'
 SERIAL = os.environ['ANDROID_SERIAL']
 SHOTS = Path('shots')
 ALLOWED_TAPS = {'Instant Photo Booth', 'Plan this booth', 'Review WhatsApp message',
-                'Services', 'Search services'}
+                'Services', 'Search services', 'Magnet Photo Booth', '＋ Save', 'Saved', 'Explore', 'తెలుగు', 'English', 'Request a demo', 'Hyderabad  ▾', 'Navi Mumbai'}
 
 
 def adb(*args, timeout=20):
@@ -47,7 +47,7 @@ def centre(node):
     if len(bounds) != 4:
         return None
     l, t, r, b = bounds
-    if not (0 <= l < r <= 824 and 0 <= t < b <= 1784):
+    if not (0 <= l < r <= 1080 and 0 <= t < b <= 1920):
         return None
     return str((l + r) // 2), str((t + b) // 2)
 
@@ -86,7 +86,7 @@ def tap(name, node=None):
 
 def screenshot(name):
     png = adb('exec-out', 'screencap', '-p')
-    if not png.startswith(b'\x89PNG\r\n\x1a\n') or struct.unpack('>II', png[16:24]) != (824, 1784):
+    if not png.startswith(b'\x89PNG\r\n\x1a\n') or struct.unpack('>II', png[16:24]) != (1080, 1920):
         raise AssertionError('Unexpected screenshot format or screen size')
     (SHOTS / (name + '.png')).write_bytes(png)
     print('Captured', name)
@@ -117,7 +117,28 @@ def main():
     find('magnet')
     find('Magnet Photo Booth')
     screenshot('05-services')
-    print('PASS: home, booth detail, enquiry, message preview and catalogue search')
+    adb('shell', 'input', 'keyevent', 'KEYCODE_BACK')
+    time.sleep(0.5)
+    tap('Magnet Photo Booth')
+    tap('＋ Save')
+    tap('Request a demo')
+    find('Open WhatsApp')
+    assert any('demo video' in row.get('text','') and 'EE-211' in row.get('text','') for row in dump())
+    adb('shell','input','keyevent','KEYCODE_BACK')
+    time.sleep(0.45)
+    tap('Saved')
+    find('Magnet Photo Booth')
+    screenshot('06-saved')
+    tap('Explore')
+    tap('Hyderabad  ▾')
+    tap('Navi Mumbai')
+    find('Navi Mumbai  ▾')
+    tap('తెలుగు')
+    find('English')
+    find('మీ బూత్ ఎంచుకోండి')
+    screenshot('07-telugu')
+    print('PASS: home, detail, quote and demo previews, catalogue search, saved services, city and Telugu')
+
 
 
 if __name__ == '__main__':

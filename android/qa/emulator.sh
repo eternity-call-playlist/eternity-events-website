@@ -64,8 +64,8 @@ until [[ "$(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '
 done
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
-adb shell wm size 824x1784
-adb shell wm density 320
+adb shell wm size 1080x1920
+adb shell wm density 400
 for key in window_animation_scale transition_animation_scale animator_duration_scale; do
   adb shell settings put global "$key" 0
 done

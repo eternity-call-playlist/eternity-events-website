@@ -1,6 +1,6 @@
 package in.eternityevents.booths;
 
-import java.util.Locale;
+import java.util.*;
 
 final class Booths {
     static final String SITE = "https://eternity-call-playlist.github.io/eternity-events-website/";
@@ -31,20 +31,32 @@ final class Booths {
         for (int i=0;i<10;i++) q=q.replace((char)('౦'+i),(char)('0'+i));
         return q.replaceAll("[^\\p{L}\\p{M}\\p{N}]+","");
     }
-    static boolean matches(String q,String hay) {
-        String a=clean(q);
-        if (a.isEmpty()||hay.contains(a)) return true;
-        boolean useful=false;
-        for(String token:q.toLowerCase(Locale.ROOT).split("\\s+")){
-            String w=clean(token);
-            if(w.isEmpty()||w.equals("rental")||w.equals("price")||w.equals("in")||w.equals("అద్దె")||w.equals("ధర")||w.equals("ఎంత")) continue;
-            boolean city=false;
-            for(int i=0;i<CITIES.length;i++) if(w.equals(clean(SLUGS[i]))||w.startsWith(clean(LOCALS[i]))){city=true;break;}
-            if(city)continue;
-            useful=true;
-            if(!hay.contains(w))return false;
+    static final Set<String> OMIT = new HashSet<>(Arrays.asList(
+        "rental","rent","price","cost","rates","hire","in","అద్దె","ధర","ఎంత","రేటు","అద్దెకు",
+        "bangalore","vizag","hyd","నవీ","నవి","navi","ముంబైలో","బెంగుళూరు","బెంగుళూరులో","వైజాగ్","వైజాగ్లో"));
+    static {
+        for (int n=0;n<CITIES.length;n++) {
+            OMIT.add(clean(SLUGS[n]));
+            for(String part:LOCALS[n].split(" ")) {
+                OMIT.add(clean(part));OMIT.add(clean(part+"లో"));OMIT.add(clean(part+"లోని"));
+            }
         }
-        return useful;
+    }
+    static final class Search {
+        final String normalized;
+        final List<String> terms=new ArrayList<>();
+        Search(String q){
+            normalized=clean(q);
+            for(String token:q.split("\\s+")){
+                String w=clean(token);
+                if(!w.isEmpty()&&!OMIT.contains(w))terms.add(w);
+            }
+        }
+        boolean test(String hay){
+            if(normalized.isEmpty()||hay.contains(normalized))return true;
+            for(String word:terms)if(!hay.contains(word))return false;
+            return !terms.isEmpty();
+        }
     }
     private Booths(){}
 }
