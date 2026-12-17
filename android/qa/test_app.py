@@ -71,6 +71,7 @@ def find(name, scroll=False, timeout=32):
             attempts += 1
         time.sleep(0.45)
     seen = [(n.get('text') or n.get('content-desc') or '')[:65] for n in nodes]
+    screenshot("failed-check")
     raise AssertionError(f'{name!r} not visible in preview. Current labels {seen[:38]!r}')
 
 
@@ -117,8 +118,6 @@ def main():
     find('magnet')
     find('Magnet Photo Booth')
     screenshot('05-services')
-    adb('shell', 'input', 'keyevent', 'KEYCODE_BACK')
-    time.sleep(0.5)
     tap('Magnet Photo Booth')
     tap('＋ Save')
     tap('Request a demo')

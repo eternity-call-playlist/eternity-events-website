@@ -181,10 +181,10 @@ public class MainActivity extends Activity {
                 int i=k*2+j;
                 LinearLayout card=column();box(card,PANEL,17,LINE);card.setClipToOutline(true);card.setOnClickListener(v->open(i));card.setFocusable(true);
                 card.addView(art(i),lp(W,H));LinearLayout copy=column();pad(copy,11,10);
-                TextView label=text(title(i),16,IVORY,true);label.setMinLines(te||getResources().getConfiguration().screenWidthDp<395?2:1);label.setGravity(Gravity.TOP);
+                TextView label=text(title(i),16,IVORY,true);label.setMinLines(te||getResources().getConfiguration().screenWidthDp<415||getResources().getConfiguration().fontScale>1?2:1);label.setGravity(Gravity.TOP);
                 copy.addView(label,lp(W,H));gap(copy,4);LinearLayout price=row();
                 price.addView(text(PRICE[i],18,GOLD,true),weight());price.addView(text("↗",17,LIGHT,false));copy.addView(price);card.addView(copy);
-                if(j>0)gap(pair,12);pair.addView(card,new LayoutParams(0,W,1));
+                if(j>0)gap(pair,12);pair.addView(card,weight());
             }
             append(pair);space(13);
         }
