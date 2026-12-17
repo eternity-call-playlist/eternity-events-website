@@ -9,23 +9,48 @@
     '274': 'strip photostrip prints printing'
   };
 
+  // Telugu keyboards insert optional joiners. Split service words even in
+  // compounds such as ఫొటోబూత్ and keep unmatched words as search terms.
   function normalize(value) {
-    return value.toLowerCase()
-      .replace(/ఫోటో\s*బూత్/g, ' photo booth ')
-      .replace(/మాగ్నెట్స్|మాగ్నెట్/g, ' magnet ')
-      .replace(/ఇన్‌?స్టంట్/g, ' instant ')
-      .replace(/స్ట్రిప్/g, ' strip ')
-      .replace(/వీడియో/g, ' video ')
-      .replace(/బూత్/g, ' booth ')
-      .replace(/ఫోటో/g, ' photo ')
-      .replace(/ఏఐ/g, ' ai ')
-      .replace(/హైదరాబాద్/g, ' hyderabad ')
+    return value.normalize('NFC').toLowerCase()
+      .replace(/[\u200b-\u200d\ufeff]/g, '')
+      .replace(/[౦-౯]/g, digit => String(digit.charCodeAt(0) - 0x0c66))
+      .replace(/మ(?:్యా|ా|ె|ే)గ్నె(?:ట్స్|ట్|టిక్)/g, ' magnet ')
+      .replace(/ఫ్రి(?:డ్జ్|జ్)/g, ' fridge ')
+      .replace(/ఇ(?:న్\s*|ం)స్ట[ాెే]?ంట్/g, ' instant ')
+      .replace(/ప్రింట్(?:స్)?/g, ' print ')
+      .replace(/స్ట్రిప్(?:స్)?/g, ' strip ')
+      .replace(/వ[ీి]డియో/g, ' video ')
+      .replace(/డిగ్రీ(?:లు|ల)?/g, ' degree ')
+      .replace(/బ[ూు]త్(?:స్|లు|ల(?!ో))?/g, ' booth ')
+      .replace(/ఫ[ొో]ట[ొో](?:లు|ల)?/g, ' photo ')
+      .replace(/ఏ\s*ఐ/g, ' ai ')
       .replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ')
       .replace(/\bphoto\s*booths?\b/g, 'photo booth')
       .replace(/\b(photo)strips?\b/g, 'photo strip')
       .replace(/\b(magnet|strip|booth|degree|portrait|video|photo)s\b/g, '$1')
       .replace(/\bee\s*(\d{3})\b/g, 'ee$1')
       .trim();
+  }
+
+  // Telugu words do not have JavaScript \b boundaries. Check whole tokens
+  // and strip a locative ending only when the remaining word is a known city.
+  const cities = new Set([
+    'హైదరాబాద్', 'హైదరాబాదు', 'హైదరాబాద', 'సికింద్రాబాద్', 'భాగ్యనగరం',
+    'బెంగళూరు', 'బెంగుళూరు', 'బెంగళూర్', 'బెంగుళూర్', 'బెంగలూరు', 'బెంగలూర్',
+    'బ్యాంగ్లోర్', 'చెన్నై', 'గోవా', 'పూణే', 'పుణే', 'పూణె', 'పుణె', 'ముంబై', 'నవీముంబై',
+    'నవిముంబై', 'థానే', 'ఠాణే', 'థాణే', 'తానే', 'విజయవాడ', 'వైజాగ్',
+    'విశాఖ', 'విశాఖపట్నం', 'కేరళ', 'కేరళా', 'కొచ్చి'
+  ]);
+  const context = new Set([
+    'లో', 'లోని', 'కి', 'కు', 'కోసం', 'దగ్గర', 'నా', 'నాకు', 'దగ్గర్లో',
+    'ధర', 'ధరలు', 'ధరెంత', 'అద్దె', 'అద్దెకు', 'అద్దెకి', 'అద్దెపై',
+    'ఎంత', 'ఎంతకి', 'ఎంతకు', 'ఎంతవుతుంది', 'అవుతుంది', 'చార్జీలు',
+    'రేటు', 'రేట్', 'రెంటల్', 'రెంట్', 'ఖర్చు', 'ప్రైస్', 'కాస్ట్',
+    'వివరాలు', 'లభిస్తుంది', 'కావాలి', 'ఉందా', 'ఉంటుంది', 'పడుతుంది', 'బుకింగ్', 'చెప్పండి', 'ఎక్కడ', 'దొరుకుతుంది'
+  ]);
+  function isSearchTerm(word) {
+    return word && !context.has(word) && !cities.has(word.replace(/లోని$|లో$|కు$|కి$/, ''));
   }
 
   // Keep the original substring search. Match common booking phrases and service
@@ -40,8 +65,9 @@
     const raw = value.trim().toLowerCase();
     const normalized = normalize(raw);
     const terms = normalized
-      .replace(/\b(eternity events|near me|in|for|at|a|on|the|rent|rentals?|hire|price|cost|india|hyderabad|secunderabad|bangalore|bengaluru|mumbai|navi mumbai|thane|chennai|pune|goa|kerala|kochi|vijayawada|vizag|visakhapatnam)\b/g, ' ')
-      .trim().split(/\s+/).filter(Boolean);
+      .replace(/నవ[ీి] ముంబై/g, 'ముంబై')
+      .replace(/\b(how much(?: does| is| for)?|what is the (?:price|cost|rent) of|eternity events|near me|in|for|at|an?|on|the|rent|rentals?|hire|prices?|costs?|india|hyderabad|secunderabad|bangalore|bengaluru|navi mumbai|mumbai|thane|chennai|pune|goa|kerala|kochi|vijayawada|vizag|visakhapatnam)\b/g, ' ')
+      .split(/\s+/).filter(isSearchTerm);
     const boothOnly = terms.length === 2 && terms.includes('photo') && terms.includes('booth');
     return item => {
       if (boothOnly) return item.booth;
