@@ -1,0 +1,28 @@
+name: Customer Android app
+on:
+  push:
+    branches: ['android/customer-app']
+    paths:
+      - 'android/**'
+      - '.github/workflows/customer-android.yml'
+permissions:
+  contents: read
+concurrency:
+  group: customer-android-app
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify Android build environment
+        run: |
+          set -eu
+          ls "$ANDROID_HOME"/{build-tools,platforms}
+          test -f "$ANDROID_HOME/platforms/android-36/android.jar"
+          java -version
+          gradle --version
+          test -c /dev/kvm && echo "Hardware acceleration available" || true
