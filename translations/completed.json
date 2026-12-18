@@ -1,0 +1,38 @@
+[
+  {
+    "language": "te-IN",
+    "service_id": "EE-001",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/360-video-booth-ee-001.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/telugu/services/360-video-booth-ee-001.html",
+    "status": "source_qa_passed_pending_deployment",
+    "source_version": "cfc06bbb648d2c48e421285d8081628d1e0478a0",
+    "qa_evidence": ["native Telugu title, overview, package scope, venue checklist, FAQs and booking terms", "price ₹8,900 / 3 hours and source image preserved", "call, WhatsApp and HubSpot links retained", "self-canonical, lang te-IN, English source link and mobile layout checked"]
+  },
+  {
+    "language": "te-IN",
+    "service_id": "EE-142",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/instant-photo-booth-ee-142.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/telugu/services/instant-photo-booth-ee-142.html",
+    "status": "source_qa_passed_pending_deployment",
+    "source_version": "34f8366fb47a6f43f7801b28f5218021ad9e2e5e",
+    "qa_evidence": ["native Telugu title, overview, package scope, print guidance, FAQs and booking terms", "price ₹13,350 / 3 hours and source image preserved", "call, WhatsApp and HubSpot links retained", "self-canonical, lang te-IN, English source link and mobile layout checked"]
+  },
+  {
+    "language": "te-IN",
+    "service_id": "EE-211",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/photo-magnet-stall-ee-211.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/telugu/services/photo-magnet-stall-ee-211.html",
+    "status": "source_qa_passed_pending_deployment",
+    "source_version": "c5bcea274d76214c931a6ec7c92c7f51fccc4192",
+    "qa_evidence": ["native Telugu title, overview, unlimited-session scope, FAQs and booking terms", "price ₹22,250 / 3 hours and source image preserved", "call, WhatsApp and HubSpot links retained", "self-canonical, lang te-IN, English source link and mobile layout checked"]
+  },
+  {
+    "language": "te-IN",
+    "service_id": "EE-274",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/strip-photo-booth-ee-274.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/telugu/services/strip-photo-booth-ee-274.html",
+    "status": "source_qa_passed_pending_deployment",
+    "source_version": "8992e26b4ab7f5322a8a18de6d4e90e7f99db08a",
+    "qa_evidence": ["native Telugu title, overview, unlimited-session scope, FAQs and booking terms", "price ₹16,020 / 3 hours and source image preserved", "call, WhatsApp and HubSpot links retained", "self-canonical, lang te-IN, English source link and mobile layout checked"]
+  }
+]
