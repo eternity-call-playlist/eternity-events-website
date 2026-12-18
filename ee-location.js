@@ -70,6 +70,53 @@
     return;
   }
   if(!isHome)return;
+
+  // State-level language suggestions, not a claim of a visitor's preferred language.
+  const stateLangs={
+    "Andaman and Nicobar Islands":"hi","Andhra Pradesh":"te","Arunachal Pradesh":"hi","Assam":"as","Bihar":"hi","Chandigarh":"pa","Chhattisgarh":"hi","Dadra and Nagar Haveli and Daman and Diu":"gu","Delhi":"hi","Goa":"kok","Gujarat":"gu","Haryana":"hi","Himachal Pradesh":"hi","Jammu and Kashmir":"ur","Jharkhand":"hi","Karnataka":"kn","Kerala":"ml","Ladakh":"hi","Lakshadweep":"ml","Madhya Pradesh":"hi","Maharashtra":"mr","Manipur":"mni","Meghalaya":"kha","Mizoram":"lus","Nagaland":"en","Odisha":"or","Puducherry":"ta","Punjab":"pa","Rajasthan":"hi","Sikkim":"ne","Tamil Nadu":"ta","Telangana":"te","Tripura":"bn","Uttar Pradesh":"hi","Uttarakhand":"hi","West Bengal":"bn"
+  };
+  // Native language label, short welcome message and enquiry label. Catalogue remains in English.
+  const languageCopy={
+    en:["English","Photo booth rentals and event services","Get Free Quote"],
+    hi:["हिंदी","फोटो बूथ किराये और इवेंट सेवाएँ","मुफ़्त कोटेशन पाएं"],
+    te:["తెలుగు","ఫోటో బూత్ అద్దె మరియు ఈవెంట్ సేవలు","ఉచిత కోట్ పొందండి"],
+    kn:["ಕನ್ನಡ","ಫೋಟೋ ಬೂತ್ ಬಾಡಿಗೆ ಮತ್ತು ಕಾರ್ಯಕ್ರಮ ಸೇವೆಗಳು","ಉಚಿತ ದರಪಟ್ಟಿ ಪಡೆಯಿರಿ"],
+    ta:["தமிழ்","போட்டோ பூத் வாடகை மற்றும் நிகழ்ச்சி சேவைகள்","இலவச விலை விவரம் பெறுங்கள்"],
+    ml:["മലയാളം","ഫോട്ടോ ബൂത്ത് വാടകയും ഇവന്റ് സേവനങ്ങളും","സൗജന്യ ക്വോട്ട് നേടുക"],
+    mr:["मराठी","फोटो बूथ भाड्याने आणि कार्यक्रम सेवा","मोफत कोटेशन मिळवा"],
+    kok:["कोंकणी","फोटो बूथ भाड्यान आनी कार्यक्रम सेवा","मोफत दरपत्रक मागात"],
+    gu:["ગુજરાતી","ફોટો બૂથ ભાડે અને ઇવેન્ટ સેવાઓ","મફત ભાવપત્રક મેળવો"],
+    bn:["বাংলা","ফটো বুথ ভাড়া ও ইভেন্ট পরিষেবা","বিনামূল্যে কোটেশন নিন"],
+    or:["ଓଡ଼ିଆ","ଫଟୋ ବୁଥ୍ ଭଡ଼ା ଓ ଇଭେଣ୍ଟ ସେବା","ମାଗଣା ମୂଲ୍ୟ ପ୍ରସ୍ତାବ ପାଆନ୍ତୁ"],
+    pa:["ਪੰਜਾਬੀ","ਫੋਟੋ ਬੂਥ ਕਿਰਾਏ ਅਤੇ ਸਮਾਗਮ ਸੇਵਾਵਾਂ","ਮੁਫ਼ਤ ਕੋਟੇਸ਼ਨ ਲਵੋ"],
+    as:["অসমীয়া","ফটো বুথ ভাড়া আৰু অনুষ্ঠানৰ সেৱা","বিনামূলীয়া মূল্যৰ প্ৰস্তাৱ লওক"],
+    ne:["नेपाली","फोटो बुथ भाडा र कार्यक्रम सेवाहरू","नि:शुल्क मूल्य विवरण लिनुहोस्"],
+    ur:["اردو","فوٹو بوتھ کرایہ اور تقریبات کی خدمات","مفت قیمت معلوم کریں"],
+    mni:["ꯃꯤꯇꯩ ꯂꯣꯟ","Photo booth rental & event services (English assistance)","Get Free Quote"],
+    kha:["Khasi","Photo booth rental & event services (English assistance)","Get Free Quote"],
+    lus:["Mizo","Photo booth rental & event services (English assistance)","Get Free Quote"]
+  };
+  // The 36 region polygons are hosted on the same website, not sent to a geocoder.
+  let boundariesPromise;
+  function insideRing(x,y,ring){
+    let inside=false;
+    for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+      const [a,b]=ring[i],[c,d]=ring[j];
+      if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)inside=!inside;
+    }
+    return inside;
+  }
+  function stateAt(regions,latitude,longitude){
+    const found=regions.filter(([name,polygons])=>polygons.some(rings=>insideRing(longitude,latitude,rings[0])&&!rings.slice(1).some(r=>insideRing(longitude,latitude,r))));
+    return found.length===1?found[0][0]:null;
+  }
+  async function resolveState(coords,slug){
+    if(!Number.isFinite(coords.latitude)||!Number.isFinite(coords.longitude)||!Number.isFinite(coords.accuracy)||coords.accuracy>35000)return null;
+    if(!boundariesPromise)boundariesPromise=fetch(new URL("ee-india-regions-v1.json",root),typeof AbortSignal!=="undefined"&&AbortSignal.timeout?{signal:AbortSignal.timeout(7000)}:{}).then(r=>{if(!r.ok)throw Error("region data");return r.json();}).catch(()=>{boundariesPromise=null;return null;});
+    const data=await boundariesPromise;
+    return data?stateAt(data.regions,coords.latitude,coords.longitude):(cities[slug]?.[1]||null);
+  }
+
   const init=()=>{
     const status=document.getElementById("ee-current-area"),btn=document.getElementById("ee-use-location"),link=document.getElementById("ee-area-page");
     if(!status||!btn||!link)return;
@@ -87,12 +134,40 @@
       document.querySelectorAll('a[href]').forEach(a=>{const original=a.dataset.eeOriginalHref||a.getAttribute("href");for(const kind of Object.keys(slugs)){if(original===("services/"+slugs[kind]+".html")||original===("services/"+slugs[kind]+".html#city-hyderabad")){a.dataset.eeOriginalHref=original;a.href=new URL(page(slug,kind),root).href;break;}}});
     }
     function clearArea(){link.hidden=true;if(regional)regional.hidden=true;document.querySelectorAll("[data-ee-original-href]").forEach(a=>{a.setAttribute("href",a.dataset.eeOriginalHref);delete a.dataset.eeOriginalHref;});}
-    const HOUR=3600000, cacheKey="ee-service-area-hour-v1";
+    const HOUR=3600000, cacheKey="ee-service-area-hour-v1", stateKey="ee-india-language-hour-v1";
     let lastLocationCheck=0, inFlight=false;
     function cacheRead(){try{const value=JSON.parse(localStorage.getItem(cacheKey)||"null");return value&&Number.isFinite(value.at)&&value.at<=Date.now()&&Date.now()-value.at<HOUR?value:null;}catch{return null;}}
-    function cacheWrite(slug){try{localStorage.setItem(cacheKey,JSON.stringify({at:lastLocationCheck,slug:slug||null}));}catch{}}
+    function cacheWrite(slug,state){try{localStorage.setItem(cacheKey,JSON.stringify({at:lastLocationCheck,slug:slug||null}));localStorage.setItem(stateKey,JSON.stringify({at:lastLocationCheck,state:state||null}));}catch{}}
     function fallback(){if(adArea)apply(adArea);else clearArea();}
-    function showResult(slug){if(slug&&cities[slug])apply(slug);else fallback();}
+    function renderStateLanguage(state,slug){
+      if(!regional)return;
+      const code=stateLangs[state]||"en";
+      if(slug&&cities[slug]&&langs[slug]&&cities[slug][1]===state)return; // existing fully localized city introduction
+      if(code==="en"){regional.hidden=true;return;}
+      if(code==="hi"){regional.lang="hi";regional.textContent="हिंदी";regional.href=new URL("hindi/",root).href;regional.hidden=false;return;}
+      const copy=languageCopy[code]||languageCopy.en;
+      regional.lang=code;regional.textContent=copy[0];regional.href="#ee-regional-language";regional.hidden=false;
+      regional.onclick=(e)=>{
+        e.preventDefault();
+        let panel=document.getElementById("ee-regional-language");
+        if(!panel){
+          panel=document.createElement("section");panel.id="ee-regional-language";
+          panel.style.cssText="background:#19160e;color:#f7d987;border:1px solid #564831;border-radius:8px;padding:14px;margin:8px auto;max-width:900px;text-align:center";
+          document.querySelector(".ee-lang")?.after(panel);
+        }
+        panel.lang=["mni","kha","lus"].includes(code)?"en":code;panel.dir=code==="ur"?"rtl":"ltr";
+        const title=document.createElement("strong");title.textContent=copy[1];
+        const detail=document.createElement("p");detail.lang="en";detail.dir="ltr";detail.textContent="Instant • Magnet • Strip • 360° | Service catalogue in English";
+        const quote=document.createElement("a");quote.href="https://wa.me/919666744397?text="+encodeURIComponent("Hello Eternity Events, I would like a quote for my event.");quote.textContent=copy[2];quote.style.cssText="display:inline-block;color:#f7d987;padding:10px;text-decoration:underline";
+        const close=document.createElement("button");close.type="button";close.textContent="×";close.setAttribute("aria-label","Close regional introduction");close.style.cssText="margin-inline-start:12px;padding:8px";close.onclick=()=>{panel.remove();};
+        panel.replaceChildren(title,detail,quote,close);panel.scrollIntoView({block:"nearest"});
+      };
+    }
+    function showResult(slug,state){
+      if(regional)regional.onclick=null;
+      if(slug&&cities[slug])apply(slug);else fallback();
+      if(state)renderStateLanguage(state,slug);
+    }
     function locate(){
       if(inFlight)return;
       lastLocationCheck=Date.now();
@@ -100,10 +175,11 @@
       inFlight=true;
       status.textContent="Checking your current location…";
       try {
-        navigator.geolocation.getCurrentPosition(p=>{
-          inFlight=false;
+        navigator.geolocation.getCurrentPosition(async p=>{
           const slug=match(p.coords.latitude,p.coords.longitude,p.coords.accuracy);
-          cacheWrite(slug);showResult(slug);
+          let state=null;
+          try{state=await resolveState(p.coords,slug);}catch{}
+          inFlight=false;cacheWrite(slug,state);showResult(slug,state);
         },()=>{
           inFlight=false;cacheWrite(null);fallback();
         },{enableHighAccuracy:false,maximumAge:0,timeout:10000});
@@ -112,7 +188,7 @@
     function checkDue(){
       if(document.visibilityState==="hidden"||inFlight)return;
       const cached=cacheRead();
-      if(cached){lastLocationCheck=cached.at;showResult(cached.slug);return;}
+      if(cached){try{const state=JSON.parse(localStorage.getItem(stateKey)||"null");if(state&&state.at===cached.at){lastLocationCheck=cached.at;showResult(cached.slug,state.state);return;}}catch{}}
       if(Date.now()-lastLocationCheck>=HOUR)locate();
     }
     if(adArea)apply(adArea);
