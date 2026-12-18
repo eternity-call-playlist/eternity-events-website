@@ -19,16 +19,56 @@
   const hub=slug=>slug==="hyderabad"?"hyderabad.html#photo-booths":slug==="mumbai"?"mumbai.html":"photo-booths/"+slug+"/";
   function page(slug,kind){return slug==="hyderabad"?"services/"+slugs[kind]+".html":"photo-booths/"+slug+"/"+kind+".html";}
   function dist(a,b,x,y){const r=Math.PI/180;const d=Math.sin((x-a)*r/2)**2+Math.cos(a*r)*Math.cos(x*r)*Math.sin((y-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(Math.min(1,d)));}
-  function match(lat,lon,accuracy){if(!Number.isFinite(lat)||!Number.isFinite(lon)||accuracy>35000)return null;let best=null;for(const [slug,x,y,r] of points){const km=dist(lat,lon,x,y);if(km<=r&&(!best||km<best.km))best={slug,km};}return best?.slug||null;}
+  function match(lat,lon,accuracy){if(!Number.isFinite(lat)||!Number.isFinite(lon)||!Number.isFinite(accuracy)||accuracy>35000)return null;let best=null;for(const [slug,x,y,r] of points){const km=dist(lat,lon,x,y);if(km<=r&&(!best||km<best.km))best={slug,km};}return best?.slug||null;}
   function fromId(id){return Object.keys(cities).find(k=>cities[k][5]===id)||null;}
   const params=new URLSearchParams(location.search);
-  const adArea=fromId(params.get("ee_geo"))||fromId(params.get("ee_interest"));
-  if(service&&params.has("ee_geo")&&adArea&&adArea!=="hyderabad"){
-    const target=new URL(page(adArea,service),root);target.search=location.search;
-    if(target.pathname!==location.pathname)location.replace(target.href);
+  const adArea=fromId(params.get("ee_interest"))||fromId(params.get("ee_geo"));
+
+  // City-specific URLs and explicit visitor choices take priority over GPS.
+  if (service && Object.hasOwn(slugs, service)) {
+    const explicit = params.get("ee_city") || location.hash.match(/^#city-([a-z-]+)$/)?.[1];
+    const known = slug => Object.prototype.hasOwnProperty.call(cities, slug);
+    let stopped = false;
+    function route(slug) {
+      if (!known(slug) || stopped) return;
+      const target = new URL(page(slug,service), root);
+      if (target.pathname === location.pathname) return;
+      target.search = location.search;
+      target.hash = location.hash;
+      location.replace(target.href);
+    }
+    if (known(explicit)) { route(explicit); return; }
+    if (location.hash) return;
+    if (adArea) { route(adArea); return; }
+    // Do not move anyone who already started reading or filling the form.
+    for (const type of ["pointerdown","keydown","input","scroll","hashchange","pagehide"]) {
+      window.addEventListener(type, () => { stopped = true; }, {once:true, passive:true});
+    }
+    const key = "ee-service-area-hour-v1";
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      const age = saved && Date.now() - saved.at;
+      if (saved && age >= 0 && age < 3600000) { route(saved.slug); return; }
+    } catch {}
+    const remember = slug => {
+      try {localStorage.setItem(key, JSON.stringify({at:Date.now(),slug}));} catch {}
+    };
+    function detect() {
+      if (document.visibilityState === "hidden" || stopped || !navigator.geolocation) return;
+      document.removeEventListener("visibilitychange",detect);
+      try {
+        navigator.geolocation.getCurrentPosition(({coords}) => {
+          const slug = match(coords.latitude, coords.longitude, coords.accuracy);
+          remember(slug);
+          route(slug);
+        }, err => { if (err.code === 1) remember(null); },
+        {enableHighAccuracy:false, maximumAge:300000, timeout:8000});
+      } catch {}
+    }
+    if (document.visibilityState === "hidden") document.addEventListener("visibilitychange",detect);
+    else detect();
     return;
   }
-  if(service&&params.has("ee_geo")&&!adArea){const target=new URL("photo-booth-locations.html",root);target.search=location.search;target.hash="locations";location.replace(target.href);return;}
   if(!isHome)return;
   const init=()=>{
     const status=document.getElementById("ee-current-area"),btn=document.getElementById("ee-use-location"),link=document.getElementById("ee-area-page");
