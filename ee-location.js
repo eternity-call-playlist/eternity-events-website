@@ -49,6 +49,7 @@
     if(adArea)apply(adArea);else locate();
     window.addEventListener("pageshow",e=>{if(e.persisted&&!adArea)locate();});
     document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!adArea&&Date.now()-lastLocationCheck>15000)locate();});
+    window.setInterval(()=>{if(document.visibilityState==="visible"&&!adArea&&Date.now()-lastLocationCheck>=3600000)locate();},3600000);
   };
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
