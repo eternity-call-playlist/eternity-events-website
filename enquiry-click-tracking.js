@@ -54,6 +54,7 @@
       if (method === "quote_form") return;
     }
     window.gtag("event", "contact_click", {
+      send_to: "G-VNYZL2VEH7",
       contact_method: method,
       service_id: id || "general",
       page_path: window.location.pathname
@@ -62,6 +63,7 @@
     // This is a button click, not proof that a WhatsApp message was sent.
     if (method === "whatsapp") {
       window.gtag("event", "whatsapp_click", {
+        send_to: "G-VNYZL2VEH7",
         contact_method: "whatsapp",
         service_id: id || "general",
         page_path: window.location.pathname
@@ -85,3 +87,28 @@
   script.src = "https://js-na2.hs-scripts.com/246352683.js";
   document.body.appendChild(script);
 })();
+
+/* The Ads number callback is for calls only. Google supplies a forwarding
+   number on eligible visits. With no assignment the business link stays put. */
+(function () {
+  "use strict";
+  if (location.hostname !== "eternity-call-playlist.github.io" ||
+      !location.pathname.startsWith("/eternity-events-website/") ||
+      !document.querySelector("a.ee-quote-link") || typeof window.gtag !== "function" ||
+      window.__eeAdsPhone) return;
+  window.__eeAdsPhone = true;
+  window.gtag("config", "AW-11117254418");
+  window.gtag("config", "AW-11117254418/Ub1ZCK-1pc8dEJKuj7Up", {
+    phone_conversion_number: "+919666744397",
+    phone_conversion_callback: function (formatted, mobile) {
+      var dial = String(mobile || "").replace(/[\s().-]/g, "");
+      if (!/^\+?\d{10,15}$/.test(dial)) return;
+      if (/^91\d{10}$/.test(dial)) dial = "+" + dial;
+      document.querySelectorAll('a[href="tel:+919666744397"], a[data-ee-call-forwarded]').forEach(function (a) {
+        a.setAttribute("href", "tel:" + dial);
+        a.setAttribute("data-ee-call-forwarded", "");
+        if (a.classList.contains("call-now")) a.setAttribute("aria-label", "Call Eternity Events");
+      });
+    }
+  });
+}());
