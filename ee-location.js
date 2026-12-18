@@ -33,17 +33,22 @@
   const init=()=>{
     const status=document.getElementById("ee-current-area"),btn=document.getElementById("ee-use-location"),link=document.getElementById("ee-area-page");
     if(!status||!btn||!link)return;
+    const regional=document.getElementById("ee-regional-option");
+    const langs={hyderabad:["te","తెలుగు"],vijayawada:["te","తెలుగు"],visakhapatnam:["te","తెలుగు"],bengaluru:["kn","ಕನ್ನಡ"],chennai:["ta","தமிழ்"],goa:["kok","कोंकणी"],mumbai:["mr","मराठी"],pune:["mr","मराठी"],thane:["mr","मराठी"],"navi-mumbai":["mr","मराठी"],kerala:["ml","മലയാളം"]};
     function apply(slug){
       if(!cities[slug])return;
-      const [name,state]=cities[slug];status.textContent="Your service area: "+name;
+      const [name,state]=cities[slug];status.textContent="Your service area: "+name+(name===state?"":" · "+state);
+      if(regional&&langs[slug]){const [lang,label]=langs[slug];regional.lang=lang;regional.textContent=label;const u=new URL(hub(slug),root);u.hash="ee-regional-language";regional.href=u.href;regional.hidden=false;}
       link.href=new URL(hub(slug),root).href;link.hidden=false;
       document.querySelectorAll('a[href]').forEach(a=>{const original=a.dataset.eeOriginalHref||a.getAttribute("href");for(const kind of Object.keys(slugs)){if(original===("services/"+slugs[kind]+".html")||original===("services/"+slugs[kind]+".html#city-hyderabad")){a.dataset.eeOriginalHref=original;a.href=new URL(page(slug,kind),root).href;break;}}});
     }
-    function clearArea(){link.hidden=true;document.querySelectorAll("[data-ee-original-href]").forEach(a=>{a.setAttribute("href",a.dataset.eeOriginalHref);delete a.dataset.eeOriginalHref;});}
-    function locate(){if(!navigator.geolocation){clearArea();status.textContent="Choose your event location";return;}status.textContent="Checking your current location…";navigator.geolocation.getCurrentPosition(p=>{const slug=match(p.coords.latitude,p.coords.longitude,p.coords.accuracy);if(slug)apply(slug);else{clearArea();status.textContent="Choose your event location from the states above";}},()=>{clearArea();status.textContent="Choose your event location from the states above";},{enableHighAccuracy:false,maximumAge:0,timeout:10000});}
+    function clearArea(){link.hidden=true;if(regional)regional.hidden=true;document.querySelectorAll("[data-ee-original-href]").forEach(a=>{a.setAttribute("href",a.dataset.eeOriginalHref);delete a.dataset.eeOriginalHref;});}
+    let lastLocationCheck=0;
+    function locate(){lastLocationCheck=Date.now();if(!navigator.geolocation){clearArea();status.textContent="Choose your event location";return;}status.textContent="Checking your current location…";navigator.geolocation.getCurrentPosition(p=>{const slug=match(p.coords.latitude,p.coords.longitude,p.coords.accuracy);if(slug)apply(slug);else{clearArea();status.textContent="Choose your event location from the states above";}},()=>{clearArea();status.textContent="Choose your event location from the states above";},{enableHighAccuracy:false,maximumAge:0,timeout:10000});}
     btn.addEventListener("click",locate);
     if(adArea)apply(adArea);else locate();
     window.addEventListener("pageshow",e=>{if(e.persisted&&!adArea)locate();});
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!adArea&&Date.now()-lastLocationCheck>15000)locate();});
   };
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
