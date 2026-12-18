@@ -74,7 +74,7 @@ def check_booth_routes(issues):
 
     primary = set(locations("sitemap.xml"))
     services = locations("services-sitemap.xml")
-    expected = {url for url in primary if re.search(r"/services/[^/]+-ee-\d+\.html$", url)}
+    expected = {url for url in primary if re.search(r"/eternity-events-website/services/[^/]+-ee-\d+\.html$", url)}
     if set(services) != expected or len(services) != len(expected):
         issues.append("Service sitemap differs from the canonical service set")
 
@@ -199,7 +199,10 @@ def report():
             xml = ElementTree.parse(sitemap)
             urls = [x.text.strip() for x in xml.iter() if x.tag.endswith("loc") and x.text]
             if len(urls) != len(set(urls)): issues.append("Exact duplicate sitemap URLs")
-            page_urls = [x for x in urls if re.search(r"/services/.+-ee-\d+\.html$", x)]
+            # Only the canonical English source directory belongs to this 323-file
+            # audit. Localized equivalents such as /telugu/services/ are validated
+            # by audit_translation_pages.py instead.
+            page_urls = [x for x in urls if re.search(r"/eternity-events-website/services/[^/]+-ee-\d+\.html$", x)]
             expected_urls = {BASE + "services/" + f.name for f in files}
             for url in sorted(expected_urls - set(page_urls)): issues.append("Not in sitemap: " + url)
             for url in sorted(set(page_urls) - expected_urls): issues.append("Sitemap URL without service file: " + url)
