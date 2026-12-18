@@ -51,28 +51,29 @@ def main() -> None:
     if len(ids) != len(set(ids)):
         fail("homepage service IDs are not unique")
 
-    checked = 0
+    checked = {"te-IN": 0, "hi-IN": 0}
     for row in manifest["translations"]:
-        if row["language"] != "te-IN":
+        if row["language"] not in checked:
             continue
         path = urlparse(row["target_url"]).path.split("/eternity-events-website/", 1)[-1]
         page = ROOT / path
         if not page.is_file(): fail(f"missing target {path}")
         html = page.read_text(encoding="utf-8")
         parser = Signals(); parser.feed(html)
-        if parser.lang != "te-IN": fail(f"wrong lang on {path}")
+        if parser.lang != row["language"]: fail(f"wrong lang on {path}")
         if parser.canonical != row["target_url"]: fail(f"wrong canonical on {path}")
         price, image = EXPECTED[row["service_id"]]
         for value, label in [(row["service_id"], "service ID"), (price, "price"), (image, "image"), ("tel:+919666744397", "call link"), ("wa.me/919666744397", "WhatsApp"), ("hsforms.com", "HubSpot")]:
             if value not in html: fail(f"missing {label} on {path}")
         if image not in parser.images: fail(f"source image is not rendered on {path}")
         visible = " ".join(parser.text)
-        native_chars = len(re.findall(r"[\u0c00-\u0c7f]", visible))
-        if native_chars < 900: fail(f"insufficient full Telugu content on {path}: {native_chars} chars")
+        native_pattern = r"[\u0c00-\u0c7f]" if row["language"] == "te-IN" else r"[\u0900-\u097f]"
+        native_chars = len(re.findall(native_pattern, visible))
+        if native_chars < 900: fail(f"insufficient full native content on {path}: {native_chars} chars")
         if len(parser.hrefs) < 8: fail(f"too few functional links on {path}")
-        checked += 1
-    if checked != 4: fail(f"expected 4 Telugu pages in this batch, checked {checked}")
-    print(f"PASS: {checked} full Telugu pages; 315 unique homepage sources; required values and links retained")
+        checked[row["language"]] += 1
+    if checked != {"te-IN": 4, "hi-IN": 4}: fail(f"expected 4 Telugu and 4 Hindi pages, checked {checked}")
+    print("PASS: 4 full Telugu + 4 full Hindi pages; 315 unique homepage sources; required values and links retained")
 
 
 if __name__ == "__main__":
