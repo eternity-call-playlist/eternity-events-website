@@ -33,6 +33,10 @@
   const init=()=>{
     const status=document.getElementById("ee-current-area"),btn=document.getElementById("ee-use-location"),link=document.getElementById("ee-area-page");
     if(!status||!btn||!link)return;
+    // No footer interaction is required; leave the existing state navigation available.
+    btn.hidden=true; btn.style.display="none";
+    const areaPanel=status.closest(".ee-state-links");
+    if(areaPanel){areaPanel.hidden=true;areaPanel.style.display="none";}
     const regional=document.getElementById("ee-regional-option");
     const langs={hyderabad:["te","తెలుగు"],vijayawada:["te","తెలుగు"],visakhapatnam:["te","తెలుగు"],bengaluru:["kn","ಕನ್ನಡ"],chennai:["ta","தமிழ்"],goa:["kok","कोंकणी"],mumbai:["mr","मराठी"],pune:["mr","मराठी"],thane:["mr","मराठी"],"navi-mumbai":["mr","मराठी"],kerala:["ml","മലയാളം"]};
     function apply(slug){
@@ -43,13 +47,39 @@
       document.querySelectorAll('a[href]').forEach(a=>{const original=a.dataset.eeOriginalHref||a.getAttribute("href");for(const kind of Object.keys(slugs)){if(original===("services/"+slugs[kind]+".html")||original===("services/"+slugs[kind]+".html#city-hyderabad")){a.dataset.eeOriginalHref=original;a.href=new URL(page(slug,kind),root).href;break;}}});
     }
     function clearArea(){link.hidden=true;if(regional)regional.hidden=true;document.querySelectorAll("[data-ee-original-href]").forEach(a=>{a.setAttribute("href",a.dataset.eeOriginalHref);delete a.dataset.eeOriginalHref;});}
-    let lastLocationCheck=0;
-    function locate(){lastLocationCheck=Date.now();if(!navigator.geolocation){clearArea();status.textContent="Choose your event location";return;}status.textContent="Checking your current location…";navigator.geolocation.getCurrentPosition(p=>{const slug=match(p.coords.latitude,p.coords.longitude,p.coords.accuracy);if(slug)apply(slug);else{clearArea();status.textContent="Choose your event location from the states above";}},()=>{clearArea();status.textContent="Choose your event location from the states above";},{enableHighAccuracy:false,maximumAge:0,timeout:10000});}
-    btn.addEventListener("click",locate);
-    if(adArea)apply(adArea);else locate();
-    window.addEventListener("pageshow",e=>{if(e.persisted&&!adArea)locate();});
-    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!adArea&&Date.now()-lastLocationCheck>15000)locate();});
-    window.setInterval(()=>{if(document.visibilityState==="visible"&&!adArea&&Date.now()-lastLocationCheck>=3600000)locate();},3600000);
+    const HOUR=3600000, cacheKey="ee-service-area-hour-v1";
+    let lastLocationCheck=0, inFlight=false;
+    function cacheRead(){try{const value=JSON.parse(localStorage.getItem(cacheKey)||"null");return value&&Number.isFinite(value.at)&&value.at<=Date.now()&&Date.now()-value.at<HOUR?value:null;}catch{return null;}}
+    function cacheWrite(slug){try{localStorage.setItem(cacheKey,JSON.stringify({at:lastLocationCheck,slug:slug||null}));}catch{}}
+    function fallback(){if(adArea)apply(adArea);else clearArea();}
+    function showResult(slug){if(slug&&cities[slug])apply(slug);else fallback();}
+    function locate(){
+      if(inFlight)return;
+      lastLocationCheck=Date.now();
+      if(!navigator.geolocation){cacheWrite(null);fallback();return;}
+      inFlight=true;
+      status.textContent="Checking your current location…";
+      try {
+        navigator.geolocation.getCurrentPosition(p=>{
+          inFlight=false;
+          const slug=match(p.coords.latitude,p.coords.longitude,p.coords.accuracy);
+          cacheWrite(slug);showResult(slug);
+        },()=>{
+          inFlight=false;cacheWrite(null);fallback();
+        },{enableHighAccuracy:false,maximumAge:0,timeout:10000});
+      }catch{inFlight=false;cacheWrite(null);fallback();}
+    }
+    function checkDue(){
+      if(document.visibilityState==="hidden"||inFlight)return;
+      const cached=cacheRead();
+      if(cached){lastLocationCheck=cached.at;showResult(cached.slug);return;}
+      if(Date.now()-lastLocationCheck>=HOUR)locate();
+    }
+    if(adArea)apply(adArea);
+    checkDue();
+    window.addEventListener("pageshow",checkDue);
+    document.addEventListener("visibilitychange",checkDue);
+    window.setInterval(checkDue,60000);
   };
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
