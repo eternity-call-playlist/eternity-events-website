@@ -35,7 +35,7 @@
     if(!status||!btn||!link)return;
     function apply(slug){
       if(!cities[slug])return;
-      const [name,state]=cities[slug];status.textContent="Your service area: "+name+(name===state?"":" · "+state);
+      const [name,state]=cities[slug];status.textContent="Your service area: "+name;
       link.href=new URL(hub(slug),root).href;link.hidden=false;
       document.querySelectorAll('a[href]').forEach(a=>{const original=a.dataset.eeOriginalHref||a.getAttribute("href");for(const kind of Object.keys(slugs)){if(original===("services/"+slugs[kind]+".html")||original===("services/"+slugs[kind]+".html#city-hyderabad")){a.dataset.eeOriginalHref=original;a.href=new URL(page(slug,kind),root).href;break;}}});
     }
