@@ -142,6 +142,7 @@
     function renderStateLanguage(state,slug){
       if(!regional)return;
       const code=stateLangs[state]||"en";
+      if(code==="te"){regional.hidden=true;return;} // Telugu catalogue is already in the main language navigation.
       if(slug&&cities[slug]&&langs[slug]&&cities[slug][1]===state)return; // existing fully localized city introduction
       if(code==="en"){regional.hidden=true;return;}
       if(code==="hi"){regional.lang="hi";regional.textContent="हिंदी";regional.href=new URL("hindi/",root).href;regional.hidden=false;return;}
