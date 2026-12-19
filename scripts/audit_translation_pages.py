@@ -51,7 +51,19 @@ def main() -> None:
     if len(ids) != len(set(ids)):
         fail("homepage service IDs are not unique")
 
-    checked = {"te-IN": 0, "hi-IN": 0, "kn-IN": 0, "ta-IN": 0}
+    expected_languages = {
+        "te-IN": r"[\u0c00-\u0c7f]",
+        "hi-IN": r"[\u0900-\u097f]",
+        "kn-IN": r"[\u0c80-\u0cff]",
+        "ta-IN": r"[\u0b80-\u0bff]",
+        "ml-IN": r"[\u0d00-\u0d7f]",
+        "mr-IN": r"[\u0900-\u097f]",
+    }
+    expected_counts = {
+        language: manifest["totals"]["by_language"].get(language, 0)
+        for language in expected_languages
+    }
+    checked = {language: 0 for language in expected_languages}
     for row in manifest["translations"]:
         if row["language"] not in checked:
             continue
@@ -67,19 +79,15 @@ def main() -> None:
             if value not in html: fail(f"missing {label} on {path}")
         if image not in parser.images: fail(f"source image is not rendered on {path}")
         visible = " ".join(parser.text)
-        native_pattern = {
-            "te-IN": r"[\u0c00-\u0c7f]",
-            "hi-IN": r"[\u0900-\u097f]",
-            "kn-IN": r"[\u0c80-\u0cff]",
-            "ta-IN": r"[\u0b80-\u0bff]",
-        }[row["language"]]
+        native_pattern = expected_languages[row["language"]]
         native_chars = len(re.findall(native_pattern, visible))
         if native_chars < 900: fail(f"insufficient full native content on {path}: {native_chars} chars")
         if len(parser.hrefs) < 8: fail(f"too few functional links on {path}")
         checked[row["language"]] += 1
-    if checked != {"te-IN": 4, "hi-IN": 4, "kn-IN": 4, "ta-IN": 4}:
-        fail(f"expected 4 pages in each completed priority language, checked {checked}")
-    print("PASS: 4 full Telugu + 4 full Hindi + 4 full Kannada + 4 full Tamil pages; 315 unique homepage sources; required values and links retained")
+    if checked != expected_counts:
+        fail(f"verified manifest counts do not match audited pages: expected {expected_counts}, checked {checked}")
+    total = sum(checked.values())
+    print(f"PASS: {total} full localized pages across {sum(value > 0 for value in checked.values())} languages; 315 unique homepage sources; required values and links retained")
 
 
 if __name__ == "__main__":

@@ -25,23 +25,14 @@ def git(*args: str) -> str:
 
 def homepage_services() -> list[dict[str, str]]:
     raw = INDEX.read_bytes()
-    # The current homepage blob has a short non-HTML byte prefix before its
-    # document declaration.  Do not mutate that file from this translation
-    # workflow; read the actual HTML payload defensively so the 315-source
-    # snapshot still fails closed on missing or duplicate services.
-    start = raw.find(b"<!DOCTYPE html>")
-    if start < 0:
-        start = raw.find(b"<!doctype html>")
-    if start < 0:
-        raise SystemExit("Homepage HTML declaration not found; refusing to build a stale manifest")
-    payload = raw[start:]
     try:
-        html = payload.decode("utf-8")
+        html = raw.decode("utf-8")
     except UnicodeDecodeError as error:
-        # The verified 315-item JSON-LD block currently appears before the
-        # first undecodable byte.  Parse only that intact UTF-8 prefix and let
-        # the ItemList/count/path checks below reject an incomplete snapshot.
-        html = payload[:error.start].decode("utf-8")
+        raise SystemExit(f"Homepage is not valid UTF-8 at byte {error.start}; refusing to continue")
+    if not html.lower().startswith("<!doctype html>"):
+        raise SystemExit("Homepage does not start with <!doctype html>; refusing to continue")
+    if "\ufffd" in html or "\x00" in html:
+        raise SystemExit("Homepage contains replacement or NUL characters; refusing to continue")
     blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
     item_list = None
     for block in blocks:
