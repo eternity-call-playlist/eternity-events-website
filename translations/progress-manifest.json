@@ -1,6 +1,6 @@
 {
   "schema": "eternity-native-translation-progress/v1",
-  "generated_utc": "2026-12-19T06:38:15.218Z",
+  "generated_utc": "2026-12-19T07:36:22.511Z",
   "homepage_source": {
     "url": "https://eternity-call-playlist.github.io/eternity-events-website/",
     "index_blob": "bdf8984ab60f3a6c39f0d53739e6c1f337a3992d",
@@ -2656,6 +2656,62 @@
         "self-canonical, lang as-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA",
         "commit 628830715ea51ecdf2e183656690cae38c5ad096 deployed; target rendered live with as-IN, self-canonical, expected price, EE-274, six FAQs, loaded image, localized tracking scripts and contact markers on 2026-12-19 IST",
         "shared localized GA4 G-VNYZL2VEH7 template parity is covered by the controlled no-network whatsapp_click test recorded in commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a"
+      ]
+    },
+    {
+      "language": "kok-IN",
+      "service_id": "EE-001",
+      "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/360-video-booth-ee-001.html",
+      "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/konkani/services/360-video-booth-ee-001.html",
+      "status": "deployed_pending_live_verification",
+      "source_version": "da457c1b866f7a6402579e35d660c4cbf1a8067d",
+      "qa_evidence": [
+        "native Devanagari Konkani title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+        "price ₹8,900 / 3 hours and source image preserved",
+        "call, WhatsApp and HubSpot links retained",
+        "self-canonical, lang kok-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA"
+      ]
+    },
+    {
+      "language": "kok-IN",
+      "service_id": "EE-142",
+      "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/instant-photo-booth-ee-142.html",
+      "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/konkani/services/instant-photo-booth-ee-142.html",
+      "status": "deployed_pending_live_verification",
+      "source_version": "f067daff470e84fb6a3031c4c914e1d6f744beb6",
+      "qa_evidence": [
+        "native Devanagari Konkani title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+        "price ₹13,350 / 3 hours and source image preserved",
+        "call, WhatsApp and HubSpot links retained",
+        "self-canonical, lang kok-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA"
+      ]
+    },
+    {
+      "language": "kok-IN",
+      "service_id": "EE-211",
+      "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/photo-magnet-stall-ee-211.html",
+      "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/konkani/services/photo-magnet-stall-ee-211.html",
+      "status": "deployed_pending_live_verification",
+      "source_version": "5c8d0e4ced5505e6ea80ae58e35fe10aa16ff5da",
+      "qa_evidence": [
+        "native Devanagari Konkani title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+        "price ₹22,250 / 3 hours and source image preserved",
+        "call, WhatsApp and HubSpot links retained",
+        "self-canonical, lang kok-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA"
+      ]
+    },
+    {
+      "language": "kok-IN",
+      "service_id": "EE-274",
+      "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/strip-photo-booth-ee-274.html",
+      "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/konkani/services/strip-photo-booth-ee-274.html",
+      "status": "deployed_pending_live_verification",
+      "source_version": "acd50ab9df25488647f99642cd2d449141f9cbe6",
+      "qa_evidence": [
+        "native Devanagari Konkani title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+        "price ₹16,020 / 3 hours and source image preserved",
+        "call, WhatsApp and HubSpot links retained",
+        "self-canonical, lang kok-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA"
       ]
     }
   ],
