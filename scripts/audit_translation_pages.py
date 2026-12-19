@@ -51,7 +51,7 @@ def main() -> None:
     if len(ids) != len(set(ids)):
         fail("homepage service IDs are not unique")
 
-    checked = {"te-IN": 0, "hi-IN": 0, "kn-IN": 0}
+    checked = {"te-IN": 0, "hi-IN": 0, "kn-IN": 0, "ta-IN": 0}
     for row in manifest["translations"]:
         if row["language"] not in checked:
             continue
@@ -71,14 +71,15 @@ def main() -> None:
             "te-IN": r"[\u0c00-\u0c7f]",
             "hi-IN": r"[\u0900-\u097f]",
             "kn-IN": r"[\u0c80-\u0cff]",
+            "ta-IN": r"[\u0b80-\u0bff]",
         }[row["language"]]
         native_chars = len(re.findall(native_pattern, visible))
         if native_chars < 900: fail(f"insufficient full native content on {path}: {native_chars} chars")
         if len(parser.hrefs) < 8: fail(f"too few functional links on {path}")
         checked[row["language"]] += 1
-    if checked != {"te-IN": 4, "hi-IN": 4, "kn-IN": 4}:
+    if checked != {"te-IN": 4, "hi-IN": 4, "kn-IN": 4, "ta-IN": 4}:
         fail(f"expected 4 pages in each completed priority language, checked {checked}")
-    print("PASS: 4 full Telugu + 4 full Hindi + 4 full Kannada pages; 315 unique homepage sources; required values and links retained")
+    print("PASS: 4 full Telugu + 4 full Hindi + 4 full Kannada + 4 full Tamil pages; 315 unique homepage sources; required values and links retained")
 
 
 if __name__ == "__main__":
