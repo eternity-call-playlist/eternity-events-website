@@ -9,15 +9,20 @@ permissions:
   contents: write
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
       - name: Assemble and sign installable APK
         working-directory: android-call-playlist
         shell: bash
         run: |
           set -euo pipefail
-          sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME}}"
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT}}"
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
           tools="$sdk/build-tools/35.0.0"
           jar="$sdk/platforms/android-35/android.jar"
