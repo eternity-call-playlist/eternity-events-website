@@ -111,7 +111,15 @@ h1,h2{color:#e2c473;line-height:1.3}
 
 <link rel="stylesheet" href="../hosted-quote.css">
 <link rel="stylesheet" href="../hindi/hindi.css"><script defer src="../hindi/details.js"></script>
-<script src="../ee-location.js?v=booth-19" data-service="strip-photo-booth"></script><link rel="stylesheet" href="../booth-contact.css?v=19"></head>
+<script src="../ee-location.js?v=booth-19" data-service="strip-photo-booth"></script><link rel="stylesheet" href="../booth-contact.css?v=19"><style>
+.booth-tabs.booth-picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,1.4vw,8px);container-type:inline-size}
+.booth-picks a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border-radius:12px;line-height:1.25;font-weight:700}
+.booth-picks .booth-kind{font-size:clamp(13px,4.6cqi,16px)}
+.booth-picks .booth-type{font-size:clamp(10px,3.45cqi,13px);letter-spacing:-.2px;white-space:nowrap;font-weight:500}
+.booth-picks img{display:block;width:48px;height:48px;margin:4px auto 0;object-fit:cover;border-radius:7px}
+@container (max-width:266px){.booth-picks a{grid-column:span 2}}
+</style>
+</head>
 <body id="city-hyderabad">
 <header class="booth-header">
   <a class="booth-brand" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="6" width="24" height="19" rx="5"/><path d="M8 6l2-3h8l2 3M21 11h1"/><circle cx="14" cy="16" r="5"/></svg>Eternity Events</a>
@@ -121,11 +129,11 @@ h1,h2{color:#e2c473;line-height:1.3}
 <div id="ee-language-menu" style="max-width:1050px;margin:12px auto;padding:0 16px"><nav aria-label="Choose language" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span style="font-size:.85rem;color:#bbb">Language:</span><a data-ee-language="en" href="#ee-language-menu" lang="en" style="padding:6px 10px;border:1px solid #c9a44d;border-radius:6px;color:#e2c473;text-decoration:none">English</a><a data-ee-language="hi" href="#hindi" lang="hi" style="padding:6px 10px;border:1px solid #65542e;border-radius:6px;color:#e2c473;text-decoration:none">हिंदी</a><a data-ee-language="te" href="#ee-regional-language" lang="te" style="padding:6px 10px;border:1px solid #65542e;border-radius:6px;color:#e2c473;text-decoration:none">తెలుగు</a></nav><details id="ee-regional-language" lang="te" style="margin:10px 0;padding:12px;border:1px solid #65542e;border-radius:8px;color:#eee"><summary style="cursor:pointer;color:#e2c473;font-weight:600">తెలుగులో ధరలు, బుకింగ్ వివరాలు</summary><h2 style="font-size:1.2rem;line-height:1.5">హైదరాబాద్ · స్ట్రిప్ ఫోటో బూత్</h2><p><strong>3 గంటల సర్వీస్‌కు సూచనాత్మక ధర: ₹16,020</strong></p><p>ఫోటోలను స్ట్రిప్ రూపంలో ప్రింట్ చేసి అందిస్తాం.</p><p>తేదీ, వేదిక, అందుబాటును బట్టి తుది కోట్ మారుతుంది. రవాణా, సెటప్ ఖర్చులను వేరుగా అడగండి.</p><p><a href="tel:+919666744397" style="color:#e2c473">కాల్ చేయండి</a> · <a href="https://wa.me/919666744397?text=Hello%20Eternity%20Events%2C%20please%20confirm%20availability%20and%20send%20a%20venue-specific%20quote%20for%20Strip%20Photo%20Booth%20in%20Hyderabad." target="_blank" rel="noopener noreferrer" style="color:#e2c473">WhatsAppలో కోట్ అడగండి</a></p><p style="font-size:.85rem;color:#bbb">పూర్తి సేవా వివరాలు కింద Englishలో ఉన్నాయి.</p></details></div>
 <script>document.addEventListener('DOMContentLoaded',()=>{const local=document.getElementById('ee-regional-language'),hi=document.getElementById('hindi'),menu=document.getElementById('ee-language-menu');function sync(){const hash=location.hash;local.open=hash==='#ee-regional-language';if(hi&&(hash==='#hindi'||hash==='#ee-language-menu'||hash==='#ee-regional-language'))hi.open=hash==='#hindi';const active=hash==='#ee-regional-language'?'te':hash==='#hindi'?'hi':'en';menu.querySelectorAll('[data-ee-language]').forEach(a=>{if(a.dataset.eeLanguage===active)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}window.addEventListener('hashchange',sync);sync()});</script>
 
-<nav class="booth-tabs" aria-label="Choose a photo booth">
-  <a href="instant-photo-booth-ee-142.html" aria-label="Instant Photo Booth Rental">Instant</a>
-  <a href="photo-magnet-stall-ee-211.html" aria-label="Magnet Photo Booth Rental">Magnet</a>
-  <a href="strip-photo-booth-ee-274.html" aria-label="Strip Photo Booth Rental" aria-current="page">Strip</a>
-  <a href="360-video-booth-ee-001.html" aria-label="360° Video Booth Rental">360°</a>
+<nav class="booth-tabs booth-picks" aria-label="Choose a photo booth">
+  <a href="instant-photo-booth-ee-142.html" aria-label="Instant Photo Booth"><span class="booth-kind">Instant</span> <span class="booth-type">Photo Booth</span><img src="https://res.cloudinary.com/km5wahqu/image/upload/c_fill,g_auto,w_144,h_144,q_auto,f_auto/Instant_Photo_booth.jpg" width="48" height="48" alt="" decoding="async"></a>
+  <a href="photo-magnet-stall-ee-211.html" aria-label="Magnet Photo Booth"><span class="booth-kind">Magnet</span> <span class="booth-type">Photo Booth</span><img src="https://res.cloudinary.com/km5wahqu/image/upload/c_fill,g_auto,w_144,h_144,q_auto,f_auto/Photo_Magnet_Stall.webp" width="48" height="48" alt="" decoding="async"></a>
+  <a href="strip-photo-booth-ee-274.html" aria-label="Strip Photo Booth" aria-current="page"><span class="booth-kind">Strip</span> <span class="booth-type">Photo Booth</span><img src="https://res.cloudinary.com/km5wahqu/image/upload/c_fill,g_auto,w_144,h_144,q_auto,f_auto/Strip_Photo_Booth.webp" width="48" height="48" alt="" decoding="async"></a>
+  <a href="360-video-booth-ee-001.html" aria-label="360° Photo Booth"><span class="booth-kind">360°</span> <span class="booth-type">Photo Booth</span><img src="https://res.cloudinary.com/km5wahqu/image/upload/c_fill,g_auto,w_144,h_144,q_auto,f_auto/360_Video_booth.jpg" width="48" height="48" alt="" decoding="async"></a>
 </nav>
 <details id="hindi" class="ee-hi" lang="hi-IN" data-city="hyderabad"><summary>हिंदी में कीमत और जानकारी</summary>
 <h2>हैदराबाद में स्ट्रिप फोटो बूथ</h2>
