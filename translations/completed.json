@@ -6,7 +6,14 @@
     "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/telugu/services/360-video-booth-ee-001.html",
     "status": "published_verified",
     "source_version": "cfc06bbb648d2c48e421285d8081628d1e0478a0",
-    "qa_evidence": ["native Telugu title, overview, package scope, venue checklist, FAQs and booking terms", "price ₹8,900 / 3 hours and source image preserved", "call, WhatsApp and HubSpot links retained", "self-canonical, lang te-IN, English source link and mobile layout checked", "GitHub Pages deployment 50407854097 succeeded for commit 389c69e439237c82fef71d1c75af50bf08b47207", "target returned HTTP 200 with required live markers on 2026-12-19 IST"]
+    "qa_evidence": [
+      "native Telugu title, overview, package scope, venue checklist, FAQs and booking terms",
+      "price ₹8,900 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang te-IN, English source link and mobile layout checked",
+      "GitHub Pages deployment 50407854097 succeeded for commit 389c69e439237c82fef71d1c75af50bf08b47207",
+      "target returned HTTP 200 with required live markers on 2026-12-19 IST"
+    ]
   },
   {
     "language": "te-IN",
@@ -15,7 +22,14 @@
     "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/telugu/services/instant-photo-booth-ee-142.html",
     "status": "published_verified",
     "source_version": "34f8366fb47a6f43f7801b28f5218021ad9e2e5e",
-    "qa_evidence": ["native Telugu title, overview, package scope, print guidance, FAQs and booking terms", "price ₹13,350 / 3 hours and source image preserved", "call, WhatsApp and HubSpot links retained", "self-canonical, lang te-IN, English source link and mobile layout checked", "GitHub Pages deployment 50407854097 succeeded for commit 389c69e439237c82fef71d1c75af50bf08b47207", "target returned HTTP 200 with required live markers on 2026-12-19 IST"]
+    "qa_evidence": [
+      "native Telugu title, overview, package scope, print guidance, FAQs and booking terms",
+      "price ₹13,350 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang te-IN, English source link and mobile layout checked",
+      "GitHub Pages deployment 50407854097 succeeded for commit 389c69e439237c82fef71d1c75af50bf08b47207",
+      "target returned HTTP 200 with required live markers on 2026-12-19 IST"
+    ]
   },
   {
     "language": "te-IN",
@@ -24,7 +38,14 @@
     "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/telugu/services/photo-magnet-stall-ee-211.html",
     "status": "published_verified",
     "source_version": "c5bcea274d76214c931a6ec7c92c7f51fccc4192",
-    "qa_evidence": ["native Telugu title, overview, unlimited-session scope, FAQs and booking terms", "price ₹22,250 / 3 hours and source image preserved", "call, WhatsApp and HubSpot links retained", "self-canonical, lang te-IN, English source link and mobile layout checked", "GitHub Pages deployment 50407854097 succeeded for commit 389c69e439237c82fef71d1c75af50bf08b47207", "target returned HTTP 200 with required live markers on 2026-12-19 IST"]
+    "qa_evidence": [
+      "native Telugu title, overview, unlimited-session scope, FAQs and booking terms",
+      "price ₹22,250 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang te-IN, English source link and mobile layout checked",
+      "GitHub Pages deployment 50407854097 succeeded for commit 389c69e439237c82fef71d1c75af50bf08b47207",
+      "target returned HTTP 200 with required live markers on 2026-12-19 IST"
+    ]
   },
   {
     "language": "te-IN",
@@ -33,7 +54,14 @@
     "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/telugu/services/strip-photo-booth-ee-274.html",
     "status": "published_verified",
     "source_version": "8992e26b4ab7f5322a8a18de6d4e90e7f99db08a",
-    "qa_evidence": ["native Telugu title, overview, unlimited-session scope, FAQs and booking terms", "price ₹16,020 / 3 hours and source image preserved", "call, WhatsApp and HubSpot links retained", "self-canonical, lang te-IN, English source link and mobile layout checked", "GitHub Pages deployment 50407854097 succeeded for commit 389c69e439237c82fef71d1c75af50bf08b47207", "target returned HTTP 200 with required live markers on 2026-12-19 IST"]
+    "qa_evidence": [
+      "native Telugu title, overview, unlimited-session scope, FAQs and booking terms",
+      "price ₹16,020 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang te-IN, English source link and mobile layout checked",
+      "GitHub Pages deployment 50407854097 succeeded for commit 389c69e439237c82fef71d1c75af50bf08b47207",
+      "target returned HTTP 200 with required live markers on 2026-12-19 IST"
+    ]
   },
   {
     "language": "hi-IN",
@@ -42,7 +70,14 @@
     "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/hindi/services/360-video-booth-ee-001.html",
     "status": "published_verified",
     "source_version": "cfc06bbb648d2c48e421285d8081628d1e0478a0",
-    "qa_evidence": ["native Hindi title, overview, package scope, venue checklist, six FAQs and booking terms", "price ₹8,900 / 3 hours and source image preserved", "call, WhatsApp and HubSpot links retained", "self-canonical, lang hi-IN, English source link and mobile layout checked", "published from commit 7b931c856c11420ea0c1d2432d32eda9ad504c69", "target returned HTTP 200 with hi-IN and contact markers on 2026-12-19 IST"]
+    "qa_evidence": [
+      "native Hindi title, overview, package scope, venue checklist, six FAQs and booking terms",
+      "price ₹8,900 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang hi-IN, English source link and mobile layout checked",
+      "published from commit 7b931c856c11420ea0c1d2432d32eda9ad504c69",
+      "target returned HTTP 200 with hi-IN and contact markers on 2026-12-19 IST"
+    ]
   },
   {
     "language": "hi-IN",
@@ -51,7 +86,14 @@
     "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/hindi/services/instant-photo-booth-ee-142.html",
     "status": "published_verified",
     "source_version": "34f8366fb47a6f43f7801b28f5218021ad9e2e5e",
-    "qa_evidence": ["native Hindi title, overview, package scope, print guidance, six FAQs and booking terms", "price ₹13,350 / 3 hours and source image preserved", "call, WhatsApp and HubSpot links retained", "self-canonical, lang hi-IN, English source link and mobile layout checked", "published from commit 7b931c856c11420ea0c1d2432d32eda9ad504c69", "target returned HTTP 200 with hi-IN and contact markers on 2026-12-19 IST"]
+    "qa_evidence": [
+      "native Hindi title, overview, package scope, print guidance, six FAQs and booking terms",
+      "price ₹13,350 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang hi-IN, English source link and mobile layout checked",
+      "published from commit 7b931c856c11420ea0c1d2432d32eda9ad504c69",
+      "target returned HTTP 200 with hi-IN and contact markers on 2026-12-19 IST"
+    ]
   },
   {
     "language": "hi-IN",
@@ -60,7 +102,14 @@
     "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/hindi/services/photo-magnet-stall-ee-211.html",
     "status": "published_verified",
     "source_version": "c5bcea274d76214c931a6ec7c92c7f51fccc4192",
-    "qa_evidence": ["native Hindi title, overview, package scope, realistic capacity guidance, six FAQs and booking terms", "price ₹22,250 / 3 hours and source image preserved", "call, WhatsApp and HubSpot links retained", "self-canonical, lang hi-IN, English source link and mobile layout checked", "published from commit 7b931c856c11420ea0c1d2432d32eda9ad504c69", "target returned HTTP 200 with hi-IN and contact markers on 2026-12-19 IST"]
+    "qa_evidence": [
+      "native Hindi title, overview, package scope, realistic capacity guidance, six FAQs and booking terms",
+      "price ₹22,250 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang hi-IN, English source link and mobile layout checked",
+      "published from commit 7b931c856c11420ea0c1d2432d32eda9ad504c69",
+      "target returned HTTP 200 with hi-IN and contact markers on 2026-12-19 IST"
+    ]
   },
   {
     "language": "hi-IN",
@@ -69,7 +118,14 @@
     "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/hindi/services/strip-photo-booth-ee-274.html",
     "status": "published_verified",
     "source_version": "8992e26b4ab7f5322a8a18de6d4e90e7f99db08a",
-    "qa_evidence": ["native Hindi title, overview, package scope, strip-copy guidance, six FAQs and booking terms", "price ₹16,020 / 3 hours and source image preserved", "call, WhatsApp and HubSpot links retained", "self-canonical, lang hi-IN, English source link and mobile layout checked", "published from commit 7b931c856c11420ea0c1d2432d32eda9ad504c69", "target returned HTTP 200 with hi-IN and contact markers on 2026-12-19 IST"]
+    "qa_evidence": [
+      "native Hindi title, overview, package scope, strip-copy guidance, six FAQs and booking terms",
+      "price ₹16,020 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang hi-IN, English source link and mobile layout checked",
+      "published from commit 7b931c856c11420ea0c1d2432d32eda9ad504c69",
+      "target returned HTTP 200 with hi-IN and contact markers on 2026-12-19 IST"
+    ]
   },
   {
     "language": "kn-IN",
@@ -78,7 +134,14 @@
     "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/kannada/services/360-video-booth-ee-001.html",
     "status": "published_verified",
     "source_version": "cfc06bbb648d2c48e421285d8081628d1e0478a0",
-    "qa_evidence": ["native Kannada title, overview, package scope, venue checklist, six FAQs and booking terms", "price ₹8,900 / 3 hours and source image preserved", "call, WhatsApp and HubSpot links retained", "self-canonical, lang kn-IN, English source link and responsive layout checked locally", "published from commit 35280f13105c97b8f005708209b2eff1115c464d; SEO audit run 50412321595 succeeded", "target returned HTTP 200 with kn-IN, price and contact markers on 2026-12-19 IST"]
+    "qa_evidence": [
+      "native Kannada title, overview, package scope, venue checklist, six FAQs and booking terms",
+      "price ₹8,900 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang kn-IN, English source link and responsive layout checked locally",
+      "published from commit 35280f13105c97b8f005708209b2eff1115c464d; SEO audit run 50412321595 succeeded",
+      "target returned HTTP 200 with kn-IN, price and contact markers on 2026-12-19 IST"
+    ]
   },
   {
     "language": "kn-IN",
@@ -87,7 +150,14 @@
     "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/kannada/services/instant-photo-booth-ee-142.html",
     "status": "published_verified",
     "source_version": "34f8366fb47a6f43f7801b28f5218021ad9e2e5e",
-    "qa_evidence": ["native Kannada title, overview, package scope, print guidance, six FAQs and booking terms", "price ₹13,350 / 3 hours and source image preserved", "call, WhatsApp and HubSpot links retained", "self-canonical, lang kn-IN, English source link and responsive layout checked locally", "published from commit 35280f13105c97b8f005708209b2eff1115c464d; SEO audit run 50412321595 succeeded", "target returned HTTP 200 with kn-IN, price and contact markers on 2026-12-19 IST"]
+    "qa_evidence": [
+      "native Kannada title, overview, package scope, print guidance, six FAQs and booking terms",
+      "price ₹13,350 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang kn-IN, English source link and responsive layout checked locally",
+      "published from commit 35280f13105c97b8f005708209b2eff1115c464d; SEO audit run 50412321595 succeeded",
+      "target returned HTTP 200 with kn-IN, price and contact markers on 2026-12-19 IST"
+    ]
   },
   {
     "language": "kn-IN",
@@ -96,7 +166,14 @@
     "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/kannada/services/photo-magnet-stall-ee-211.html",
     "status": "published_verified",
     "source_version": "c5bcea274d76214c931a6ec7c92c7f51fccc4192",
-    "qa_evidence": ["native Kannada title, overview, package scope, realistic capacity guidance, six FAQs and booking terms", "price ₹22,250 / 3 hours and source image preserved", "call, WhatsApp and HubSpot links retained", "self-canonical, lang kn-IN, English source link and responsive layout checked locally", "published from commit 35280f13105c97b8f005708209b2eff1115c464d; SEO audit run 50412321595 succeeded", "target returned HTTP 200 with kn-IN, price and contact markers on 2026-12-19 IST"]
+    "qa_evidence": [
+      "native Kannada title, overview, package scope, realistic capacity guidance, six FAQs and booking terms",
+      "price ₹22,250 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang kn-IN, English source link and responsive layout checked locally",
+      "published from commit 35280f13105c97b8f005708209b2eff1115c464d; SEO audit run 50412321595 succeeded",
+      "target returned HTTP 200 with kn-IN, price and contact markers on 2026-12-19 IST"
+    ]
   },
   {
     "language": "kn-IN",
@@ -105,7 +182,14 @@
     "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/kannada/services/strip-photo-booth-ee-274.html",
     "status": "published_verified",
     "source_version": "8992e26b4ab7f5322a8a18de6d4e90e7f99db08a",
-    "qa_evidence": ["native Kannada title, overview, package scope, strip-copy guidance, six FAQs and booking terms", "price ₹16,020 / 3 hours and source image preserved", "call, WhatsApp and HubSpot links retained", "self-canonical, lang kn-IN, English source link and responsive layout checked locally", "published from commit 35280f13105c97b8f005708209b2eff1115c464d; SEO audit run 50412321595 succeeded", "target returned HTTP 200 with kn-IN, price and contact markers on 2026-12-19 IST"]
+    "qa_evidence": [
+      "native Kannada title, overview, package scope, strip-copy guidance, six FAQs and booking terms",
+      "price ₹16,020 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang kn-IN, English source link and responsive layout checked locally",
+      "published from commit 35280f13105c97b8f005708209b2eff1115c464d; SEO audit run 50412321595 succeeded",
+      "target returned HTTP 200 with kn-IN, price and contact markers on 2026-12-19 IST"
+    ]
   },
   {
     "language": "ta-IN",
@@ -114,7 +198,14 @@
     "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/tamil/services/360-video-booth-ee-001.html",
     "status": "published_verified",
     "source_version": "cfc06bbb648d2c48e421285d8081628d1e0478a0",
-    "qa_evidence": ["native Tamil title, overview, package scope, venue checklist, six FAQs and booking terms", "price ₹8,900 / 3 hours and source image preserved", "call, WhatsApp and HubSpot links retained", "self-canonical, lang ta-IN, English source link and responsive layout checked locally", "GitHub Pages deployment 50419788196 succeeded for commit 52b44dc433b88a9a3670adc399aeda1a77b9fe6a", "target returned HTTP 200 with ta-IN, price, service ID and contact markers on 2026-12-19 IST"]
+    "qa_evidence": [
+      "native Tamil title, overview, package scope, venue checklist, six FAQs and booking terms",
+      "price ₹8,900 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang ta-IN, English source link and responsive layout checked locally",
+      "GitHub Pages deployment 50419788196 succeeded for commit 52b44dc433b88a9a3670adc399aeda1a77b9fe6a",
+      "target returned HTTP 200 with ta-IN, price, service ID and contact markers on 2026-12-19 IST"
+    ]
   },
   {
     "language": "ta-IN",
@@ -123,7 +214,14 @@
     "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/tamil/services/instant-photo-booth-ee-142.html",
     "status": "published_verified",
     "source_version": "34f8366fb47a6f43f7801b28f5218021ad9e2e5e",
-    "qa_evidence": ["native Tamil title, overview, package scope, print guidance, six FAQs and booking terms", "price ₹13,350 / 3 hours and source image preserved", "call, WhatsApp and HubSpot links retained", "self-canonical, lang ta-IN, English source link and responsive layout checked locally", "GitHub Pages deployment 50419788196 succeeded for commit 52b44dc433b88a9a3670adc399aeda1a77b9fe6a", "target returned HTTP 200 with ta-IN, price, service ID and contact markers on 2026-12-19 IST"]
+    "qa_evidence": [
+      "native Tamil title, overview, package scope, print guidance, six FAQs and booking terms",
+      "price ₹13,350 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang ta-IN, English source link and responsive layout checked locally",
+      "GitHub Pages deployment 50419788196 succeeded for commit 52b44dc433b88a9a3670adc399aeda1a77b9fe6a",
+      "target returned HTTP 200 with ta-IN, price, service ID and contact markers on 2026-12-19 IST"
+    ]
   },
   {
     "language": "ta-IN",
@@ -132,7 +230,14 @@
     "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/tamil/services/photo-magnet-stall-ee-211.html",
     "status": "published_verified",
     "source_version": "c5bcea274d76214c931a6ec7c92c7f51fccc4192",
-    "qa_evidence": ["native Tamil title, overview, package scope, realistic capacity guidance, six FAQs and booking terms", "price ₹22,250 / 3 hours and source image preserved", "call, WhatsApp and HubSpot links retained", "self-canonical, lang ta-IN, English source link and responsive layout checked locally", "GitHub Pages deployment 50419788196 succeeded for commit 52b44dc433b88a9a3670adc399aeda1a77b9fe6a", "target returned HTTP 200 with ta-IN, price, service ID and contact markers on 2026-12-19 IST"]
+    "qa_evidence": [
+      "native Tamil title, overview, package scope, realistic capacity guidance, six FAQs and booking terms",
+      "price ₹22,250 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang ta-IN, English source link and responsive layout checked locally",
+      "GitHub Pages deployment 50419788196 succeeded for commit 52b44dc433b88a9a3670adc399aeda1a77b9fe6a",
+      "target returned HTTP 200 with ta-IN, price, service ID and contact markers on 2026-12-19 IST"
+    ]
   },
   {
     "language": "ta-IN",
@@ -141,6 +246,77 @@
     "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/tamil/services/strip-photo-booth-ee-274.html",
     "status": "published_verified",
     "source_version": "8992e26b4ab7f5322a8a18de6d4e90e7f99db08a",
-    "qa_evidence": ["native Tamil title, overview, package scope, strip-copy guidance, six FAQs and booking terms", "price ₹16,020 / 3 hours and source image preserved", "call, WhatsApp and HubSpot links retained", "self-canonical, lang ta-IN, English source link and responsive layout checked locally", "GitHub Pages deployment 50419788196 succeeded for commit 52b44dc433b88a9a3670adc399aeda1a77b9fe6a", "target returned HTTP 200 with ta-IN, price, service ID and contact markers on 2026-12-19 IST"]
+    "qa_evidence": [
+      "native Tamil title, overview, package scope, strip-copy guidance, six FAQs and booking terms",
+      "price ₹16,020 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang ta-IN, English source link and responsive layout checked locally",
+      "GitHub Pages deployment 50419788196 succeeded for commit 52b44dc433b88a9a3670adc399aeda1a77b9fe6a",
+      "target returned HTTP 200 with ta-IN, price, service ID and contact markers on 2026-12-19 IST"
+    ]
+  },
+  {
+    "language": "ml-IN",
+    "service_id": "EE-001",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/360-video-booth-ee-001.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/malayalam/services/360-video-booth-ee-001.html",
+    "status": "published_verified",
+    "source_version": "cfc06bbb648d2c48e421285d8081628d1e0478a0",
+    "qa_evidence": [
+      "native Malayalam title, overview, package scope, venue checklist, six FAQs and booking terms",
+      "price ₹8,900 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang ml-IN, English source link and responsive shared layout checked",
+      "GitHub Pages deployment 50426417389 succeeded for commit 64d5636c629fb35159aed4bcfef1ef9ac26544f4",
+      "target returned a rendered live page with ml-IN, price, service ID, six FAQs and contact markers on 2026-12-19 IST"
+    ]
+  },
+  {
+    "language": "ml-IN",
+    "service_id": "EE-142",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/instant-photo-booth-ee-142.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/malayalam/services/instant-photo-booth-ee-142.html",
+    "status": "published_verified",
+    "source_version": "34f8366fb47a6f43f7801b28f5218021ad9e2e5e",
+    "qa_evidence": [
+      "native Malayalam title, overview, package scope, print guidance, six FAQs and booking terms",
+      "price ₹13,350 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang ml-IN, English source link and responsive shared layout checked",
+      "GitHub Pages deployment 50426417389 succeeded for commit 64d5636c629fb35159aed4bcfef1ef9ac26544f4",
+      "target returned a rendered live page with ml-IN, price, service ID, six FAQs and contact markers on 2026-12-19 IST"
+    ]
+  },
+  {
+    "language": "ml-IN",
+    "service_id": "EE-211",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/photo-magnet-stall-ee-211.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/malayalam/services/photo-magnet-stall-ee-211.html",
+    "status": "published_verified",
+    "source_version": "c5bcea274d76214c931a6ec7c92c7f51fccc4192",
+    "qa_evidence": [
+      "native Malayalam title, overview, package scope, realistic capacity guidance, six FAQs and booking terms",
+      "price ₹22,250 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang ml-IN, English source link and responsive shared layout checked",
+      "GitHub Pages deployment 50426417389 succeeded for commit 64d5636c629fb35159aed4bcfef1ef9ac26544f4",
+      "target returned a rendered live page with ml-IN, price, service ID, six FAQs and contact markers on 2026-12-19 IST"
+    ]
+  },
+  {
+    "language": "ml-IN",
+    "service_id": "EE-274",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/strip-photo-booth-ee-274.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/malayalam/services/strip-photo-booth-ee-274.html",
+    "status": "published_verified",
+    "source_version": "8992e26b4ab7f5322a8a18de6d4e90e7f99db08a",
+    "qa_evidence": [
+      "native Malayalam title, overview, package scope, strip-copy guidance, six FAQs and booking terms",
+      "price ₹16,020 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang ml-IN, English source link and responsive shared layout checked",
+      "GitHub Pages deployment 50426417389 succeeded for commit 64d5636c629fb35159aed4bcfef1ef9ac26544f4",
+      "target returned a rendered live page with ml-IN, price, service ID, six FAQs and contact markers on 2026-12-19 IST"
+    ]
   }
 ]
