@@ -1,0 +1,46 @@
+name: Build Eternity Call Playlist Android APK
+on:
+  push:
+    branches: [android-call-playlist]
+    paths:
+      - 'android-call-playlist/**'
+      - '.github/workflows/build-call-playlist-apk.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and sign installable APK
+        working-directory: android-call-playlist
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME}}"
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          tools="$sdk/build-tools/35.0.0"
+          jar="$sdk/platforms/android-35/android.jar"
+          mkdir -p build/classes build/dex
+          "$tools/aapt2" compile --dir res -o build/resources.zip
+          "$tools/aapt2" link -o build/unsigned.apk --manifest AndroidManifest.xml -I "$jar" --min-sdk-version 24 --target-sdk-version 34 --version-code 1 --version-name 1.0 build/resources.zip
+          javac --release 8 -encoding UTF-8 -classpath "$jar" -d build/classes $(find src -name '*.java')
+          jar cf build/classes.jar -C build/classes .
+          "$tools/d8" --lib "$jar" --min-api 24 --output build/dex build/classes.jar
+          zip -j build/unsigned.apk build/dex/classes.dex
+          "$tools/zipalign" -p -f 4 build/unsigned.apk build/aligned.apk
+          keytool -genkeypair -keyalg RSA -keysize 2048 -validity 10000 -alias preview -keypass android -storepass android -keystore build/preview.p12 -storetype PKCS12 -dname "CN=Eternity Events Preview"
+          "$tools/apksigner" sign --ks build/preview.p12 --ks-key-alias preview --ks-pass pass:android --key-pass pass:android --out build/Eternity-Call-Playlist.apk build/aligned.apk
+          "$tools/apksigner" verify --verbose --print-certs build/Eternity-Call-Playlist.apk
+          "$tools/aapt2" dump badging build/Eternity-Call-Playlist.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Eternity-Call-Playlist
+          path: android-call-playlist/build/Eternity-Call-Playlist.apk
+          if-no-files-found: error
+      - name: Publish verified preview APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="call-playlist-android-preview-$GITHUB_RUN_ID"
+          gh release create "$tag" android-call-playlist/build/Eternity-Call-Playlist.apk --target "$GITHUB_SHA" --title "Eternity Call Playlist Android preview" --prerelease --notes "Installable test APK with the live Eternity Call Playlist page. Requires an Internet connection and existing Firebase sign-in. This preview uses a build-specific signing key; future versions may require reinstallation. Device-level feature verification is still required."
