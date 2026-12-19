@@ -318,5 +318,69 @@
       "GitHub Pages deployment 50426417389 succeeded for commit 64d5636c629fb35159aed4bcfef1ef9ac26544f4",
       "target returned a rendered live page with ml-IN, price, service ID, six FAQs and contact markers on 2026-12-19 IST"
     ]
+  },
+  {
+    "language": "mr-IN",
+    "service_id": "EE-001",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/360-video-booth-ee-001.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/marathi/services/360-video-booth-ee-001.html",
+    "status": "published_verified",
+    "source_version": "cfc06bbb648d2c48e421285d8081628d1e0478a0",
+    "qa_evidence": [
+      "native Marathi title, overview, package scope, venue checklist, six FAQs and booking terms",
+      "price ₹8,900 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang mr-IN, English source link and responsive shared layout checked",
+      "GitHub Pages deployment 50432982116 succeeded for commit 80e047e70ca7d32f25137c6aaa807cde216cc513",
+      "target returned rendered HTTP 200 with mr-IN, price, service ID, six FAQs and contact markers on 2026-12-19 IST"
+    ]
+  },
+  {
+    "language": "mr-IN",
+    "service_id": "EE-142",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/instant-photo-booth-ee-142.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/marathi/services/instant-photo-booth-ee-142.html",
+    "status": "published_verified",
+    "source_version": "34f8366fb47a6f43f7801b28f5218021ad9e2e5e",
+    "qa_evidence": [
+      "native Marathi title, overview, package scope, print guidance, six FAQs and booking terms",
+      "price ₹13,350 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang mr-IN, English source link and responsive shared layout checked",
+      "GitHub Pages deployment 50432982116 succeeded for commit 80e047e70ca7d32f25137c6aaa807cde216cc513",
+      "target returned rendered HTTP 200 with mr-IN, price, service ID, six FAQs and contact markers on 2026-12-19 IST"
+    ]
+  },
+  {
+    "language": "mr-IN",
+    "service_id": "EE-211",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/photo-magnet-stall-ee-211.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/marathi/services/photo-magnet-stall-ee-211.html",
+    "status": "published_verified",
+    "source_version": "c5bcea274d76214c931a6ec7c92c7f51fccc4192",
+    "qa_evidence": [
+      "native Marathi title, overview, package scope, realistic capacity guidance, six FAQs and booking terms",
+      "price ₹22,250 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang mr-IN, English source link and responsive shared layout checked",
+      "GitHub Pages deployment 50432982116 succeeded for commit 80e047e70ca7d32f25137c6aaa807cde216cc513",
+      "target returned rendered HTTP 200 with mr-IN, price, service ID, six FAQs and contact markers on 2026-12-19 IST"
+    ]
+  },
+  {
+    "language": "mr-IN",
+    "service_id": "EE-274",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/strip-photo-booth-ee-274.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/marathi/services/strip-photo-booth-ee-274.html",
+    "status": "published_verified",
+    "source_version": "8992e26b4ab7f5322a8a18de6d4e90e7f99db08a",
+    "qa_evidence": [
+      "native Marathi title, overview, package scope, strip-copy guidance, six FAQs and booking terms",
+      "price ₹16,020 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang mr-IN, English source link and responsive shared layout checked",
+      "GitHub Pages deployment 50432982116 succeeded for commit 80e047e70ca7d32f25137c6aaa807cde216cc513",
+      "target returned rendered HTTP 200 with mr-IN, price, service ID, six FAQs and contact markers on 2026-12-19 IST"
+    ]
   }
 ]
