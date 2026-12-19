@@ -383,30 +383,390 @@
       "target returned rendered HTTP 200 with mr-IN, price, service ID, six FAQs and contact markers on 2026-12-19 IST"
     ]
   },
-  "https://eternity-call-playlist.github.io/eternity-events-website/gujarati/services/360-video-booth-ee-001.html",
-  "https://eternity-call-playlist.github.io/eternity-events-website/gujarati/services/instant-photo-booth-ee-142.html",
-  "https://eternity-call-playlist.github.io/eternity-events-website/gujarati/services/photo-magnet-stall-ee-211.html",
-  "https://eternity-call-playlist.github.io/eternity-events-website/gujarati/services/strip-photo-booth-ee-274.html",
-  "https://eternity-call-playlist.github.io/eternity-events-website/bengali/services/360-video-booth-ee-001.html",
-  "https://eternity-call-playlist.github.io/eternity-events-website/bengali/services/instant-photo-booth-ee-142.html",
-  "https://eternity-call-playlist.github.io/eternity-events-website/bengali/services/photo-magnet-stall-ee-211.html",
-  "https://eternity-call-playlist.github.io/eternity-events-website/bengali/services/strip-photo-booth-ee-274.html",
-  "https://eternity-call-playlist.github.io/eternity-events-website/odia/services/360-video-booth-ee-001.html",
-  "https://eternity-call-playlist.github.io/eternity-events-website/odia/services/instant-photo-booth-ee-142.html",
-  "https://eternity-call-playlist.github.io/eternity-events-website/odia/services/photo-magnet-stall-ee-211.html",
-  "https://eternity-call-playlist.github.io/eternity-events-website/odia/services/strip-photo-booth-ee-274.html",
-  "https://eternity-call-playlist.github.io/eternity-events-website/punjabi/services/360-video-booth-ee-001.html",
-  "https://eternity-call-playlist.github.io/eternity-events-website/punjabi/services/instant-photo-booth-ee-142.html",
-  "https://eternity-call-playlist.github.io/eternity-events-website/punjabi/services/photo-magnet-stall-ee-211.html",
-  "https://eternity-call-playlist.github.io/eternity-events-website/punjabi/services/strip-photo-booth-ee-274.html",
-  "https://eternity-call-playlist.github.io/eternity-events-website/assamese/services/360-video-booth-ee-001.html",
-  "https://eternity-call-playlist.github.io/eternity-events-website/assamese/services/instant-photo-booth-ee-142.html",
-  "https://eternity-call-playlist.github.io/eternity-events-website/assamese/services/photo-magnet-stall-ee-211.html",
-  "https://eternity-call-playlist.github.io/eternity-events-website/assamese/services/strip-photo-booth-ee-274.html",
-  "https://eternity-call-playlist.github.io/eternity-events-website/konkani/services/360-video-booth-ee-001.html",
-  "https://eternity-call-playlist.github.io/eternity-events-website/konkani/services/instant-photo-booth-ee-142.html",
-  "https://eternity-call-playlist.github.io/eternity-events-website/konkani/services/photo-magnet-stall-ee-211.html",
-  "https://eternity-call-playlist.github.io/eternity-events-website/konkani/services/strip-photo-booth-ee-274.html",
+  {
+    "language": "gu-IN",
+    "service_id": "EE-001",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/360-video-booth-ee-001.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/gujarati/services/360-video-booth-ee-001.html",
+    "status": "published_verified",
+    "source_version": "da457c1b866f7a6402579e35d660c4cbf1a8067d",
+    "qa_evidence": [
+      "native Gujarati title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹8,900 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang gu-IN, English source link and responsive shared layout passed pre-deploy structural QA",
+      "commit 9a4e9c4d8f56025c9d312fba11689a53583981b3 deployed and target rendered live with gu-IN, self-canonical, expected price, EE-001, six FAQs, loaded image and contact markers on 2026-12-19 IST",
+      "localized GA4 G-VNYZL2VEH7 configured once through localized-ga4.js with enquiry helper retained; English control parity and stubbed no-network test confirmed one whatsapp_click for EE-142 with the localized path on 2026-12-19 IST (commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a)"
+    ]
+  },
+  {
+    "language": "gu-IN",
+    "service_id": "EE-142",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/instant-photo-booth-ee-142.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/gujarati/services/instant-photo-booth-ee-142.html",
+    "status": "published_verified",
+    "source_version": "f067daff470e84fb6a3031c4c914e1d6f744beb6",
+    "qa_evidence": [
+      "native Gujarati title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹13,350 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang gu-IN, English source link and responsive shared layout passed pre-deploy structural QA",
+      "commit 9a4e9c4d8f56025c9d312fba11689a53583981b3 deployed and target rendered live with gu-IN, self-canonical, expected price, EE-142, six FAQs, loaded image and contact markers on 2026-12-19 IST",
+      "localized GA4 G-VNYZL2VEH7 configured once through localized-ga4.js with enquiry helper retained; English control parity and stubbed no-network test confirmed one whatsapp_click for EE-142 with the localized path on 2026-12-19 IST (commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a)"
+    ]
+  },
+  {
+    "language": "gu-IN",
+    "service_id": "EE-211",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/photo-magnet-stall-ee-211.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/gujarati/services/photo-magnet-stall-ee-211.html",
+    "status": "published_verified",
+    "source_version": "5c8d0e4ced5505e6ea80ae58e35fe10aa16ff5da",
+    "qa_evidence": [
+      "native Gujarati title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹22,250 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang gu-IN, English source link and responsive shared layout passed pre-deploy structural QA",
+      "commit 9a4e9c4d8f56025c9d312fba11689a53583981b3 deployed and target rendered live with gu-IN, self-canonical, expected price, EE-211, six FAQs, loaded image and contact markers on 2026-12-19 IST",
+      "localized GA4 G-VNYZL2VEH7 configured once through localized-ga4.js with enquiry helper retained; English control parity and stubbed no-network test confirmed one whatsapp_click for EE-142 with the localized path on 2026-12-19 IST (commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a)"
+    ]
+  },
+  {
+    "language": "gu-IN",
+    "service_id": "EE-274",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/strip-photo-booth-ee-274.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/gujarati/services/strip-photo-booth-ee-274.html",
+    "status": "published_verified",
+    "source_version": "acd50ab9df25488647f99642cd2d449141f9cbe6",
+    "qa_evidence": [
+      "native Gujarati title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹16,020 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang gu-IN, English source link and responsive shared layout passed pre-deploy structural QA",
+      "commit 9a4e9c4d8f56025c9d312fba11689a53583981b3 deployed and target rendered live with gu-IN, self-canonical, expected price, EE-274, six FAQs, loaded image and contact markers on 2026-12-19 IST",
+      "localized GA4 G-VNYZL2VEH7 configured once through localized-ga4.js with enquiry helper retained; English control parity and stubbed no-network test confirmed one whatsapp_click for EE-142 with the localized path on 2026-12-19 IST (commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a)"
+    ]
+  },
+  {
+    "language": "bn-IN",
+    "service_id": "EE-001",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/360-video-booth-ee-001.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/bengali/services/360-video-booth-ee-001.html",
+    "status": "published_verified",
+    "source_version": "da457c1b866f7a6402579e35d660c4cbf1a8067d",
+    "qa_evidence": [
+      "native Bengali title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹8,900 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang bn-IN, English source link and responsive shared layout passed pre-deploy structural QA",
+      "commit 10fc073983a56a37b341a386d70aa731b05c8a1e deployed and target rendered live with bn-IN, self-canonical, expected price, EE-001, six FAQs, loaded image and contact markers on 2026-12-19 IST",
+      "localized GA4 G-VNYZL2VEH7 configured once through localized-ga4.js with enquiry helper retained; English control parity and stubbed no-network test confirmed one whatsapp_click for EE-142 with the localized path on 2026-12-19 IST (commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a)"
+    ]
+  },
+  {
+    "language": "bn-IN",
+    "service_id": "EE-142",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/instant-photo-booth-ee-142.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/bengali/services/instant-photo-booth-ee-142.html",
+    "status": "published_verified",
+    "source_version": "f067daff470e84fb6a3031c4c914e1d6f744beb6",
+    "qa_evidence": [
+      "native Bengali title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹13,350 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang bn-IN, English source link and responsive shared layout passed pre-deploy structural QA",
+      "commit 10fc073983a56a37b341a386d70aa731b05c8a1e deployed and target rendered live with bn-IN, self-canonical, expected price, EE-142, six FAQs, loaded image and contact markers on 2026-12-19 IST",
+      "localized GA4 G-VNYZL2VEH7 configured once through localized-ga4.js with enquiry helper retained; English control parity and stubbed no-network test confirmed one whatsapp_click for EE-142 with the localized path on 2026-12-19 IST (commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a)"
+    ]
+  },
+  {
+    "language": "bn-IN",
+    "service_id": "EE-211",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/photo-magnet-stall-ee-211.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/bengali/services/photo-magnet-stall-ee-211.html",
+    "status": "published_verified",
+    "source_version": "5c8d0e4ced5505e6ea80ae58e35fe10aa16ff5da",
+    "qa_evidence": [
+      "native Bengali title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹22,250 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang bn-IN, English source link and responsive shared layout passed pre-deploy structural QA",
+      "commit 10fc073983a56a37b341a386d70aa731b05c8a1e deployed and target rendered live with bn-IN, self-canonical, expected price, EE-211, six FAQs, loaded image and contact markers on 2026-12-19 IST",
+      "localized GA4 G-VNYZL2VEH7 configured once through localized-ga4.js with enquiry helper retained; English control parity and stubbed no-network test confirmed one whatsapp_click for EE-142 with the localized path on 2026-12-19 IST (commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a)"
+    ]
+  },
+  {
+    "language": "bn-IN",
+    "service_id": "EE-274",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/strip-photo-booth-ee-274.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/bengali/services/strip-photo-booth-ee-274.html",
+    "status": "published_verified",
+    "source_version": "acd50ab9df25488647f99642cd2d449141f9cbe6",
+    "qa_evidence": [
+      "native Bengali title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹16,020 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang bn-IN, English source link and responsive shared layout passed pre-deploy structural QA",
+      "commit 10fc073983a56a37b341a386d70aa731b05c8a1e deployed and target rendered live with bn-IN, self-canonical, expected price, EE-274, six FAQs, loaded image and contact markers on 2026-12-19 IST",
+      "localized GA4 G-VNYZL2VEH7 configured once through localized-ga4.js with enquiry helper retained; English control parity and stubbed no-network test confirmed one whatsapp_click for EE-142 with the localized path on 2026-12-19 IST (commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a)"
+    ]
+  },
+  {
+    "language": "or-IN",
+    "service_id": "EE-001",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/360-video-booth-ee-001.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/odia/services/360-video-booth-ee-001.html",
+    "status": "published_verified",
+    "source_version": "da457c1b866f7a6402579e35d660c4cbf1a8067d",
+    "qa_evidence": [
+      "native Odia title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹8,900 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang or-IN, English source link and responsive shared layout passed pre-deploy structural QA",
+      "commit 8e50fecbbb77da9622167e96bef7f0b9a8581959 deployed and target rendered live with or-IN, self-canonical, ₹8,900 / 3 hours, EE-001, six FAQs, loaded image and contact markers on 2026-12-19 IST",
+      "localized GA4 G-VNYZL2VEH7 configured once through localized-ga4.js with enquiry helper retained; English control parity and stubbed no-network test confirmed one whatsapp_click for EE-142 with the localized path on 2026-12-19 IST (commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a)"
+    ]
+  },
+  {
+    "language": "or-IN",
+    "service_id": "EE-142",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/instant-photo-booth-ee-142.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/odia/services/instant-photo-booth-ee-142.html",
+    "status": "published_verified",
+    "source_version": "f067daff470e84fb6a3031c4c914e1d6f744beb6",
+    "qa_evidence": [
+      "native Odia title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹13,350 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang or-IN, English source link and responsive shared layout passed pre-deploy structural QA",
+      "commit 8e50fecbbb77da9622167e96bef7f0b9a8581959 deployed and target rendered live with or-IN, self-canonical, ₹13,350 / 3 hours, EE-142, six FAQs, loaded image and contact markers on 2026-12-19 IST",
+      "localized GA4 G-VNYZL2VEH7 configured once through localized-ga4.js with enquiry helper retained; English control parity and stubbed no-network test confirmed one whatsapp_click for EE-142 with the localized path on 2026-12-19 IST (commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a)"
+    ]
+  },
+  {
+    "language": "or-IN",
+    "service_id": "EE-211",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/photo-magnet-stall-ee-211.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/odia/services/photo-magnet-stall-ee-211.html",
+    "status": "published_verified",
+    "source_version": "5c8d0e4ced5505e6ea80ae58e35fe10aa16ff5da",
+    "qa_evidence": [
+      "native Odia title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹22,250 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang or-IN, English source link and responsive shared layout passed pre-deploy structural QA",
+      "commit 8e50fecbbb77da9622167e96bef7f0b9a8581959 deployed and target rendered live with or-IN, self-canonical, ₹22,250 / 3 hours, EE-211, six FAQs, loaded image and contact markers on 2026-12-19 IST",
+      "localized GA4 G-VNYZL2VEH7 configured once through localized-ga4.js with enquiry helper retained; English control parity and stubbed no-network test confirmed one whatsapp_click for EE-142 with the localized path on 2026-12-19 IST (commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a)"
+    ]
+  },
+  {
+    "language": "or-IN",
+    "service_id": "EE-274",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/strip-photo-booth-ee-274.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/odia/services/strip-photo-booth-ee-274.html",
+    "status": "published_verified",
+    "source_version": "acd50ab9df25488647f99642cd2d449141f9cbe6",
+    "qa_evidence": [
+      "native Odia title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹16,020 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang or-IN, English source link and responsive shared layout passed pre-deploy structural QA",
+      "commit 8e50fecbbb77da9622167e96bef7f0b9a8581959 deployed and target rendered live with or-IN, self-canonical, ₹16,020 / 3 hours, EE-274, six FAQs, loaded image and contact markers on 2026-12-19 IST",
+      "localized GA4 G-VNYZL2VEH7 configured once through localized-ga4.js with enquiry helper retained; English control parity and stubbed no-network test confirmed one whatsapp_click for EE-142 with the localized path on 2026-12-19 IST (commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a)"
+    ]
+  },
+  {
+    "language": "pa-IN",
+    "service_id": "EE-001",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/360-video-booth-ee-001.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/punjabi/services/360-video-booth-ee-001.html",
+    "status": "published_verified",
+    "source_version": "da457c1b866f7a6402579e35d660c4cbf1a8067d",
+    "qa_evidence": [
+      "native Punjabi title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹8,900 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang pa-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA",
+      "localized GA4 G-VNYZL2VEH7 configured once through localized-ga4.js with enquiry helper retained; English control parity and stubbed no-network test confirmed one whatsapp_click for EE-142 with the localized path on 2026-12-19 IST (commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a)",
+      "commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a deployed; target rendered live with pa-IN, self-canonical, expected price, EE-001, six FAQs, loaded image and contact markers on 2026-12-19 IST"
+    ]
+  },
+  {
+    "language": "pa-IN",
+    "service_id": "EE-142",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/instant-photo-booth-ee-142.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/punjabi/services/instant-photo-booth-ee-142.html",
+    "status": "published_verified",
+    "source_version": "f067daff470e84fb6a3031c4c914e1d6f744beb6",
+    "qa_evidence": [
+      "native Punjabi title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹13,350 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang pa-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA",
+      "localized GA4 G-VNYZL2VEH7 configured once through localized-ga4.js with enquiry helper retained; English control parity and stubbed no-network test confirmed one whatsapp_click for EE-142 with the localized path on 2026-12-19 IST (commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a)",
+      "commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a deployed; target rendered live with pa-IN, self-canonical, expected price, EE-142, six FAQs, loaded image and contact markers on 2026-12-19 IST"
+    ]
+  },
+  {
+    "language": "pa-IN",
+    "service_id": "EE-211",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/photo-magnet-stall-ee-211.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/punjabi/services/photo-magnet-stall-ee-211.html",
+    "status": "published_verified",
+    "source_version": "5c8d0e4ced5505e6ea80ae58e35fe10aa16ff5da",
+    "qa_evidence": [
+      "native Punjabi title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹22,250 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang pa-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA",
+      "localized GA4 G-VNYZL2VEH7 configured once through localized-ga4.js with enquiry helper retained; English control parity and stubbed no-network test confirmed one whatsapp_click for EE-142 with the localized path on 2026-12-19 IST (commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a)",
+      "commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a deployed; target rendered live with pa-IN, self-canonical, expected price, EE-211, six FAQs, loaded image and contact markers on 2026-12-19 IST"
+    ]
+  },
+  {
+    "language": "pa-IN",
+    "service_id": "EE-274",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/strip-photo-booth-ee-274.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/punjabi/services/strip-photo-booth-ee-274.html",
+    "status": "published_verified",
+    "source_version": "acd50ab9df25488647f99642cd2d449141f9cbe6",
+    "qa_evidence": [
+      "native Punjabi title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹16,020 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang pa-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA",
+      "localized GA4 G-VNYZL2VEH7 configured once through localized-ga4.js with enquiry helper retained; English control parity and stubbed no-network test confirmed one whatsapp_click for EE-142 with the localized path on 2026-12-19 IST (commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a)",
+      "commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a deployed; target rendered live with pa-IN, self-canonical, expected price, EE-274, six FAQs, loaded image and contact markers on 2026-12-19 IST"
+    ]
+  },
+  {
+    "language": "as-IN",
+    "service_id": "EE-001",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/360-video-booth-ee-001.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/assamese/services/360-video-booth-ee-001.html",
+    "status": "published_verified",
+    "source_version": "da457c1b866f7a6402579e35d660c4cbf1a8067d",
+    "qa_evidence": [
+      "native Assamese title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹8,900 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang as-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA",
+      "commit 628830715ea51ecdf2e183656690cae38c5ad096 deployed; target rendered live with as-IN, self-canonical, expected price, EE-001, six FAQs, loaded image, localized tracking scripts and contact markers on 2026-12-19 IST",
+      "shared localized GA4 G-VNYZL2VEH7 template parity is covered by the controlled no-network whatsapp_click test recorded in commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a"
+    ]
+  },
+  {
+    "language": "as-IN",
+    "service_id": "EE-142",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/instant-photo-booth-ee-142.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/assamese/services/instant-photo-booth-ee-142.html",
+    "status": "published_verified",
+    "source_version": "f067daff470e84fb6a3031c4c914e1d6f744beb6",
+    "qa_evidence": [
+      "native Assamese title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹13,350 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang as-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA",
+      "commit 628830715ea51ecdf2e183656690cae38c5ad096 deployed; target rendered live with as-IN, self-canonical, expected price, EE-142, six FAQs, loaded image, localized tracking scripts and contact markers on 2026-12-19 IST",
+      "shared localized GA4 G-VNYZL2VEH7 template parity is covered by the controlled no-network whatsapp_click test recorded in commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a"
+    ]
+  },
+  {
+    "language": "as-IN",
+    "service_id": "EE-211",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/photo-magnet-stall-ee-211.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/assamese/services/photo-magnet-stall-ee-211.html",
+    "status": "published_verified",
+    "source_version": "5c8d0e4ced5505e6ea80ae58e35fe10aa16ff5da",
+    "qa_evidence": [
+      "native Assamese title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹22,250 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang as-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA",
+      "commit 628830715ea51ecdf2e183656690cae38c5ad096 deployed; target rendered live with as-IN, self-canonical, expected price, EE-211, six FAQs, loaded image, localized tracking scripts and contact markers on 2026-12-19 IST",
+      "shared localized GA4 G-VNYZL2VEH7 template parity is covered by the controlled no-network whatsapp_click test recorded in commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a"
+    ]
+  },
+  {
+    "language": "as-IN",
+    "service_id": "EE-274",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/strip-photo-booth-ee-274.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/assamese/services/strip-photo-booth-ee-274.html",
+    "status": "published_verified",
+    "source_version": "acd50ab9df25488647f99642cd2d449141f9cbe6",
+    "qa_evidence": [
+      "native Assamese title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹16,020 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang as-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA",
+      "commit 628830715ea51ecdf2e183656690cae38c5ad096 deployed; target rendered live with as-IN, self-canonical, expected price, EE-274, six FAQs, loaded image, localized tracking scripts and contact markers on 2026-12-19 IST",
+      "shared localized GA4 G-VNYZL2VEH7 template parity is covered by the controlled no-network whatsapp_click test recorded in commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a"
+    ]
+  },
+  {
+    "language": "kok-IN",
+    "service_id": "EE-001",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/360-video-booth-ee-001.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/konkani/services/360-video-booth-ee-001.html",
+    "status": "published_verified",
+    "source_version": "da457c1b866f7a6402579e35d660c4cbf1a8067d",
+    "qa_evidence": [
+      "native Devanagari Konkani title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹8,900 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang kok-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA",
+      "commit 5911b2c841ef4a78caa6cb916e046d03e68cc81e deployed; target rendered live with kok-IN, self-canonical, expected price, EE-001, six FAQs, loaded image, localized tracking scripts and contact markers on 2026-12-19 IST",
+      "shared localized GA4 G-VNYZL2VEH7 template parity is covered by the controlled no-network whatsapp_click test recorded in commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a"
+    ]
+  },
+  {
+    "language": "kok-IN",
+    "service_id": "EE-142",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/instant-photo-booth-ee-142.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/konkani/services/instant-photo-booth-ee-142.html",
+    "status": "published_verified",
+    "source_version": "f067daff470e84fb6a3031c4c914e1d6f744beb6",
+    "qa_evidence": [
+      "native Devanagari Konkani title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹13,350 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang kok-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA",
+      "commit 5911b2c841ef4a78caa6cb916e046d03e68cc81e deployed; target rendered live with kok-IN, self-canonical, expected price, EE-142, six FAQs, loaded image, localized tracking scripts and contact markers on 2026-12-19 IST",
+      "shared localized GA4 G-VNYZL2VEH7 template parity is covered by the controlled no-network whatsapp_click test recorded in commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a"
+    ]
+  },
+  {
+    "language": "kok-IN",
+    "service_id": "EE-211",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/photo-magnet-stall-ee-211.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/konkani/services/photo-magnet-stall-ee-211.html",
+    "status": "published_verified",
+    "source_version": "5c8d0e4ced5505e6ea80ae58e35fe10aa16ff5da",
+    "qa_evidence": [
+      "native Devanagari Konkani title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹22,250 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang kok-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA",
+      "commit 5911b2c841ef4a78caa6cb916e046d03e68cc81e deployed; target rendered live with kok-IN, self-canonical, expected price, EE-211, six FAQs, loaded image, localized tracking scripts and contact markers on 2026-12-19 IST",
+      "shared localized GA4 G-VNYZL2VEH7 template parity is covered by the controlled no-network whatsapp_click test recorded in commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a"
+    ]
+  },
+  {
+    "language": "kok-IN",
+    "service_id": "EE-274",
+    "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/strip-photo-booth-ee-274.html",
+    "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/konkani/services/strip-photo-booth-ee-274.html",
+    "status": "published_verified",
+    "source_version": "acd50ab9df25488647f99642cd2d449141f9cbe6",
+    "qa_evidence": [
+      "native Devanagari Konkani title, overview, package scope, service-specific guidance, six FAQs and booking terms",
+      "price ₹16,020 / 3 hours and source image preserved",
+      "call, WhatsApp and HubSpot links retained",
+      "self-canonical, lang kok-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA",
+      "commit 5911b2c841ef4a78caa6cb916e046d03e68cc81e deployed; target rendered live with kok-IN, self-canonical, expected price, EE-274, six FAQs, loaded image, localized tracking scripts and contact markers on 2026-12-19 IST",
+      "shared localized GA4 G-VNYZL2VEH7 template parity is covered by the controlled no-network whatsapp_click test recorded in commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a"
+    ]
+  },
   {
     "language": "ne-IN",
     "service_id": "EE-001",
