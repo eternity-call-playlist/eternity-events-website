@@ -17,13 +17,15 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+          log-accepted-android-sdk-licenses: 'false'
       - name: Assemble and sign installable APK
         working-directory: android-call-playlist
         shell: bash
         run: |
           set -euo pipefail
           sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT}}"
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
           tools="$sdk/build-tools/35.0.0"
           jar="$sdk/platforms/android-35/android.jar"
           mkdir -p build/classes build/dex
