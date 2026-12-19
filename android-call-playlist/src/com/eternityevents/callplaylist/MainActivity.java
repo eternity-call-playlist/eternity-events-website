@@ -1,6 +1,8 @@
 package com.eternityevents.callplaylist;
 import android.app.Activity;
-import android.app.DownloadManager;
+import android.app.AlertDialog;
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.content.Intent;
 import android.content.ActivityNotFoundException;
 import android.net.Uri;
@@ -30,6 +32,7 @@ public final class MainActivity extends Activity {
  private byte[] pendingExport;
  private final Handler handler=new Handler(Looper.getMainLooper());
  private int exportSequence=0;
+ private static boolean crashReporterInstalled=false;
 
  private boolean trusted(Uri u) {
   String p=u.getPath();
@@ -38,17 +41,44 @@ public final class MainActivity extends Activity {
     "/eternity-events-website/Eternity_Call_Login.html".equals(p)) && (u.getPort()==-1 || u.getPort()==443);
  }
  private boolean trustedPage(){String u=web==null?null:web.getUrl();return u!=null&&trusted(Uri.parse(u));}
+ private static synchronized void installCrashReporter(Context context){
+  if(crashReporterInstalled)return;
+  crashReporterInstalled=true;
+  final Context app=context.getApplicationContext();
+  final Thread.UncaughtExceptionHandler previous=Thread.getDefaultUncaughtExceptionHandler();
+  Thread.setDefaultUncaughtExceptionHandler((thread,error)->{
+   try{
+    // Save only the exception class and first code location locally, not call data.
+    String code=error.getClass().getSimpleName();
+    StackTraceElement[] frames=error.getStackTrace();
+    if(frames.length>0)code+=" at "+frames[0].getClassName()+"."+frames[0].getMethodName()+":"+frames[0].getLineNumber();
+    app.getSharedPreferences("diagnostics",Context.MODE_PRIVATE).edit().putString("lastCrash",code).commit();
+   }catch(RuntimeException ignored){}
+   if(previous!=null)previous.uncaughtException(thread,error);
+   else {android.os.Process.killProcess(android.os.Process.myPid());System.exit(1);}
+  });
+ }
  @Override public void onCreate(Bundle state){
   super.onCreate(state);
+  installCrashReporter(this);
   getWindow().setStatusBarColor(0xff3730a3);
   getWindow().setNavigationBarColor(0xff3730a3);
   try { initializeWeb(state); } catch(RuntimeException | LinkageError e){
    android.util.Log.e("CallPlaylist", "WebView failed to start", e);
    showRecovery("The Android WebView could not start. Update Android System WebView and Chrome, then try again.");
   }
+  SharedPreferences diag=getSharedPreferences("diagnostics",MODE_PRIVATE);
+  String lastCrash=diag.getString("lastCrash",null);
+  if(lastCrash!=null){
+   diag.edit().remove("lastCrash").apply();
+   new AlertDialog.Builder(this).setTitle("Previous app stop").setMessage(lastCrash+"\nPlease share a screenshot if the problem continues.").setPositiveButton("OK",null).show();
+  }
  }
  private void initializeWeb(Bundle state){
   web=new WebView(this);
+  // Never parcel the WebView back/forward state when Android opens a file manager.
+  web.setSaveEnabled(false);
+  web.setSaveFromParentEnabled(false);
   setContentView(web);
   WebSettings s=web.getSettings();
   s.setJavaScriptEnabled(true);
@@ -105,7 +135,7 @@ public final class MainActivity extends Activity {
    }
   });
   web.setDownloadListener((url,ua,disposition,mime,length)->download(url,mime));
-  if(state==null||web.restoreState(state)==null)web.loadUrl(START);
+  web.loadUrl(START);
  }
  private void cancelPicker(){
   ValueCallback<Uri[]> callback=picker;picker=null;
@@ -181,6 +211,8 @@ public final class MainActivity extends Activity {
    try{callback.onReceiveValue(files);}catch(RuntimeException e){
     android.util.Log.e("CallPlaylist","File picker result failed",e);toast("Select the file again");
    }
+  }else if(request==PICK){
+   toast("File selection was interrupted. Please select it again.");
   }else if(request==SAVE){
    if(result==RESULT_OK&&data!=null&&data.getData()!=null&&pendingExport!=null){
     try(OutputStream out=getContentResolver().openOutputStream(data.getData())){
@@ -190,7 +222,7 @@ public final class MainActivity extends Activity {
    pendingExport=null;
   }
  }
- @Override protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);if(web!=null)web.saveState(b);}
+ @Override protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b); /* WebView data remains in persistent web storage; do not save WebView history into Binder state. */ }
  @Override public void onBackPressed(){if(web!=null&&web.canGoBack())web.goBack();else super.onBackPressed();}
  private void toast(String t){Toast.makeText(this,t,Toast.LENGTH_LONG).show();}
  @Override protected void onDestroy(){cancelPicker();handler.removeCallbacksAndMessages(null);if(web!=null)web.destroy();super.onDestroy();}
