@@ -112,7 +112,15 @@ header .phone{min-height:40px}
 @media(max-width:819px){.hero,.booth-hero{grid-template-columns:minmax(0,1fr)}.ip-book{grid-row:3}}
 @media(min-width:820px){.hero,.booth-hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.hero figure,.booth-hero figure{grid-column:2;grid-row:1/3}}
 @media(max-width:370px){header .brand,.booth-brand{font-size:17px}header .phone{font-size:13px;padding:6px}header{gap:4px}.ip-copy h1,#booth-title{font-size:27px}}
-</style></head><body id="city-hyderabad">
+</style><style>
+.booth-tabs.booth-picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,1.4vw,8px);container-type:inline-size}
+.booth-picks a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border-radius:12px;line-height:1.25;font-weight:700}
+.booth-picks .booth-kind{font-size:clamp(13px,4.6cqi,16px)}
+.booth-picks .booth-type{font-size:clamp(10px,3.45cqi,13px);letter-spacing:-.2px;white-space:nowrap;font-weight:500}
+.booth-picks img{display:block;width:48px;height:48px;margin:4px auto 0;object-fit:cover;border-radius:7px}
+@container (max-width:266px){.booth-picks a{grid-column:span 2}}
+</style>
+</head><body id="city-hyderabad">
 <header class="booth-header">
   <a class="booth-brand" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="6" width="24" height="19" rx="5"/><path d="M8 6l2-3h8l2 3M21 11h1"/><circle cx="14" cy="16" r="5"/></svg>Eternity Events</a>
   <a href="index.html">All Services</a>
@@ -174,11 +182,11 @@ header .phone{min-height:40px}
   <figure class="booth-visual"><img class="photo" src="https://res.cloudinary.com/km5wahqu/image/upload/Instant_Photo_booth.jpg" srcset="https://res.cloudinary.com/km5wahqu/image/upload/f_auto,q_auto,w_360/Instant_Photo_booth.jpg 360w, https://res.cloudinary.com/km5wahqu/image/upload/f_auto,q_auto,w_640/Instant_Photo_booth.jpg 640w, https://res.cloudinary.com/km5wahqu/image/upload/f_auto,q_auto,w_960/Instant_Photo_booth.jpg 960w" sizes="(min-width:820px) 460px, 90vw" width="2280" height="1912" alt="Instant Photo booth event service by Eternity Events" loading="eager" fetchpriority="high"><figcaption>Photo &amp; video experiences · EE-142</figcaption></figure>
 </section>
 
-<nav class="booth-tabs" aria-label="Choose a photo booth">
-  <a href="instant-photo-booth-ee-142.html" aria-label="Instant Photo Booth Rental" aria-current="page">Instant</a>
-  <a href="photo-magnet-stall-ee-211.html" aria-label="Magnet Photo Booth Rental">Magnet</a>
-  <a href="strip-photo-booth-ee-274.html" aria-label="Strip Photo Booth Rental">Strip</a>
-  <a href="360-video-booth-ee-001.html" aria-label="360° Video Booth Rental">360°</a>
+<nav class="booth-tabs booth-picks" aria-label="Choose a photo booth">
+  <a href="instant-photo-booth-ee-142.html" aria-label="Instant Photo Booth" aria-current="page"><span class="booth-kind">Instant</span> <span class="booth-type">Photo Booth</span><img src="https://res.cloudinary.com/km5wahqu/image/upload/c_fill,g_auto,w_144,h_144,q_auto,f_auto/Instant_Photo_booth.jpg" width="48" height="48" alt="" decoding="async"></a>
+  <a href="photo-magnet-stall-ee-211.html" aria-label="Magnet Photo Booth"><span class="booth-kind">Magnet</span> <span class="booth-type">Photo Booth</span><img src="https://res.cloudinary.com/km5wahqu/image/upload/c_fill,g_auto,w_144,h_144,q_auto,f_auto/Photo_Magnet_Stall.webp" width="48" height="48" alt="" decoding="async"></a>
+  <a href="strip-photo-booth-ee-274.html" aria-label="Strip Photo Booth"><span class="booth-kind">Strip</span> <span class="booth-type">Photo Booth</span><img src="https://res.cloudinary.com/km5wahqu/image/upload/c_fill,g_auto,w_144,h_144,q_auto,f_auto/Strip_Photo_Booth.webp" width="48" height="48" alt="" decoding="async"></a>
+  <a href="360-video-booth-ee-001.html" aria-label="360° Photo Booth"><span class="booth-kind">360°</span> <span class="booth-type">Photo Booth</span><img src="https://res.cloudinary.com/km5wahqu/image/upload/c_fill,g_auto,w_144,h_144,q_auto,f_auto/360_Video_booth.jpg" width="48" height="48" alt="" decoding="async"></a>
 </nav>
 <section class="ee-local" aria-labelledby="hyderabad">
   <h2 id="hyderabad">Instant Photo Booth in Hyderabad</h2>
