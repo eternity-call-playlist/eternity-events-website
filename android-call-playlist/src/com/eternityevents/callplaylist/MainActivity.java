@@ -2,6 +2,7 @@ package com.eternityevents.callplaylist;
 import android.app.Activity;
 import android.app.DownloadManager;
 import android.content.Intent;
+import android.content.ActivityNotFoundException;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Build;
@@ -9,6 +10,9 @@ import android.os.Handler;
 import android.os.Looper;
 import android.webkit.*;
 import android.widget.Toast;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.util.Base64;
 import android.view.View;
 import android.view.WindowManager;
@@ -33,11 +37,17 @@ public final class MainActivity extends Activity {
    ("/eternity-events-website/Eternity_Call_Playlist.html".equals(p) ||
     "/eternity-events-website/Eternity_Call_Login.html".equals(p)) && (u.getPort()==-1 || u.getPort()==443);
  }
- private boolean trustedPage(){String u=web.getUrl();return u!=null&&trusted(Uri.parse(u));}
+ private boolean trustedPage(){String u=web==null?null:web.getUrl();return u!=null&&trusted(Uri.parse(u));}
  @Override public void onCreate(Bundle state){
   super.onCreate(state);
   getWindow().setStatusBarColor(0xff3730a3);
   getWindow().setNavigationBarColor(0xff3730a3);
+  try { initializeWeb(state); } catch(RuntimeException | LinkageError e){
+   android.util.Log.e("CallPlaylist", "WebView failed to start", e);
+   showRecovery("The Android WebView could not start. Update Android System WebView and Chrome, then try again.");
+  }
+ }
+ private void initializeWeb(Bundle state){
   web=new WebView(this);
   setContentView(web);
   WebSettings s=web.getSettings();
@@ -59,22 +69,61 @@ public final class MainActivity extends Activity {
     openExternal(u);
     return true;
    }
+   @Override public boolean onRenderProcessGone(WebView v,RenderProcessGoneDetail detail){
+    android.util.Log.e("CallPlaylist","WebView renderer stopped; crashed="+detail.didCrash());
+    cancelPicker();
+    exportSequence++;
+    handler.removeCallbacksAndMessages(null);
+    showRecovery("The Android web screen stopped. Tap Retry to reopen without clearing your saved data.");
+    return true;
+   }
    @Override public void onReceivedSslError(WebView v, SslErrorHandler h, android.net.http.SslError e){ h.cancel(); }
   });
   web.setWebChromeClient(new WebChromeClient(){
    @Override public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams params){
     if(!trustedPage()){cb.onReceiveValue(null); return true;}
-    if(picker!=null) picker.onReceiveValue(null);
+    cancelPicker();
     picker=cb;
     try{
-     Intent i=params.createIntent();
+     // Some Android document providers report Excel and CSV as generic binary types.
+     // Allow the user to choose a document without relying on provider MIME mappings.
+     Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);
+     i.addCategory(Intent.CATEGORY_OPENABLE);
+     i.setType("*/*");
+     i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
      startActivityForResult(i,PICK);
-    }catch(Exception ex){picker.onReceiveValue(null);picker=null;toast("No file picker available");}
+    }catch(ActivityNotFoundException ex){
+     try{
+      Intent i=new Intent(Intent.ACTION_GET_CONTENT);
+      i.addCategory(Intent.CATEGORY_OPENABLE);
+      i.setType("*/*");
+      i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+      startActivityForResult(i,PICK);
+     }catch(RuntimeException fallback){cancelPicker();toast("No file picker available");}
+    }catch(RuntimeException e){cancelPicker();toast("Unable to open file picker");}
     return true;
    }
   });
   web.setDownloadListener((url,ua,disposition,mime,length)->download(url,mime));
   if(state==null||web.restoreState(state)==null)web.loadUrl(START);
+ }
+ private void cancelPicker(){
+  ValueCallback<Uri[]> callback=picker;picker=null;
+  if(callback!=null){try{callback.onReceiveValue(null);}catch(RuntimeException ignored){}}
+ }
+ private void showRecovery(String message){
+  WebView failed=web;web=null;
+  LinearLayout panel=new LinearLayout(this);
+  panel.setOrientation(LinearLayout.VERTICAL);
+  panel.setPadding(32,32,32,32);
+  TextView info=new TextView(this);info.setText(message);panel.addView(info);
+  Button retry=new Button(this);retry.setText("Retry");panel.addView(retry);
+  retry.setOnClickListener(v->{try{initializeWeb(null);}catch(RuntimeException | LinkageError e){
+   android.util.Log.e("CallPlaylist","WebView retry failed",e);showRecovery("Unable to reopen. Update Android System WebView and Chrome and retry.");}});
+  Button browser=new Button(this);browser.setText("Open website in browser");panel.addView(browser);
+  browser.setOnClickListener(v->openExternal(Uri.parse(START)));
+  setContentView(panel);
+  if(failed!=null){try{failed.destroy();}catch(RuntimeException ignored){}}
  }
  private void openExternal(Uri uri){
   String scheme=uri.getScheme();
@@ -121,8 +170,17 @@ public final class MainActivity extends Activity {
  @Override protected void onActivityResult(int request,int result,Intent data){
   super.onActivityResult(request,result,data);
   if(request==PICK&&picker!=null){
-   picker.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result,data));
-   picker=null;
+   ValueCallback<Uri[]> callback=picker;picker=null;
+   Uri[] files=null;
+   if(result==RESULT_OK&&data!=null){
+    Uri selected=data.getData();
+    if(selected==null&&data.getClipData()!=null&&data.getClipData().getItemCount()>0)
+     selected=data.getClipData().getItemAt(0).getUri();
+    if(selected!=null&&"content".equals(selected.getScheme()))files=new Uri[]{selected};
+   }
+   try{callback.onReceiveValue(files);}catch(RuntimeException e){
+    android.util.Log.e("CallPlaylist","File picker result failed",e);toast("Select the file again");
+   }
   }else if(request==SAVE){
    if(result==RESULT_OK&&data!=null&&data.getData()!=null&&pendingExport!=null){
     try(OutputStream out=getContentResolver().openOutputStream(data.getData())){
@@ -132,8 +190,8 @@ public final class MainActivity extends Activity {
    pendingExport=null;
   }
  }
- @Override protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);web.saveState(b);}
- @Override public void onBackPressed(){if(web.canGoBack())web.goBack();else super.onBackPressed();}
+ @Override protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);if(web!=null)web.saveState(b);}
+ @Override public void onBackPressed(){if(web!=null&&web.canGoBack())web.goBack();else super.onBackPressed();}
  private void toast(String t){Toast.makeText(this,t,Toast.LENGTH_LONG).show();}
- @Override protected void onDestroy(){if(picker!=null)picker.onReceiveValue(null);handler.removeCallbacksAndMessages(null);web.destroy();super.onDestroy();}
+ @Override protected void onDestroy(){cancelPicker();handler.removeCallbacksAndMessages(null);if(web!=null)web.destroy();super.onDestroy();}
 }
