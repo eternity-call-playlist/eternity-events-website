@@ -25,12 +25,19 @@
   const adArea=fromId(params.get("ee_interest"))||fromId(params.get("ee_geo"));
 
   // City-specific URLs and explicit visitor choices take priority over GPS.
-  if (service && Object.hasOwn(slugs, service)) {
+  if (script?.dataset.adsOnly === "true" && !["ee_geo","gclid","gbraid","wbraid"].some(key=>params.has(key))) return;
+  const ai = service === "ai-photo-booth";
+  if (ai || (service && Object.hasOwn(slugs, service))) {
     const explicit = params.get("ee_city") || location.hash.match(/^#city-([a-z-]+)$/)?.[1];
     const known = slug => Object.prototype.hasOwnProperty.call(cities, slug);
     let stopped = false;
     function route(slug) {
       if (!known(slug) || stopped) return;
+      if (ai) {
+        const heading = document.querySelector("h1");
+        if (heading) heading.textContent = "AI Photo Booth Rental in " + cities[slug][0];
+        return;
+      }
       const target = new URL(page(slug,service), root);
       if (target.pathname === location.pathname) return;
       target.search = location.search;
@@ -38,7 +45,7 @@
       location.replace(target.href);
     }
     if (known(explicit)) { route(explicit); return; }
-    if (location.hash) return;
+    if (location.hash && !params.has("ee_geo")) return;
     if (adArea) { route(adArea); return; }
     // Do not move anyone who already started reading or filling the form.
     for (const type of ["pointerdown","keydown","input","scroll","hashchange","pagehide"]) {
