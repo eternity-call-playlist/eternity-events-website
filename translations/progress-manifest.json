@@ -1,6 +1,6 @@
 {
   "schema": "eternity-native-translation-progress/v1",
-  "generated_utc": "2026-12-19T10:37:32.170Z",
+  "generated_utc": "2026-12-19T10:39:30.513Z",
   "homepage_source": {
     "url": "https://eternity-call-playlist.github.io/eternity-events-website/",
     "index_blob": "bdf8984ab60f3a6c39f0d53739e6c1f337a3992d",
@@ -2855,13 +2855,15 @@
       "service_id": "EE-001",
       "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/360-video-booth-ee-001.html",
       "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/sanskrit/services/360-video-booth-ee-001.html",
-      "status": "deployed_pending_live_verification",
+      "status": "published_verified",
       "source_version": "da457c1b866f7a6402579e35d660c4cbf1a8067d",
       "qa_evidence": [
         "native Sanskrit title, overview, package scope, service-specific guidance, six FAQs and booking terms",
         "price ₹8,900 / 3 hours and source image preserved",
         "call, WhatsApp and HubSpot links retained",
-        "self-canonical, lang sa-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA"
+        "self-canonical, lang sa-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA",
+        "commit feb2310d9a50e11fea249b59daa47c686e348f47 deployed; target rendered live with sa-IN, self-canonical, expected price, EE-001, six FAQs, loaded image, localized tracking scripts and contact markers on 2026-12-19 IST",
+        "shared localized GA4 G-VNYZL2VEH7 template parity is covered by the controlled no-network whatsapp_click test recorded in commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a"
       ]
     },
     {
@@ -2869,13 +2871,15 @@
       "service_id": "EE-142",
       "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/instant-photo-booth-ee-142.html",
       "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/sanskrit/services/instant-photo-booth-ee-142.html",
-      "status": "deployed_pending_live_verification",
+      "status": "published_verified",
       "source_version": "f067daff470e84fb6a3031c4c914e1d6f744beb6",
       "qa_evidence": [
         "native Sanskrit title, overview, package scope, service-specific guidance, six FAQs and booking terms",
         "price ₹13,350 / 3 hours and source image preserved",
         "call, WhatsApp and HubSpot links retained",
-        "self-canonical, lang sa-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA"
+        "self-canonical, lang sa-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA",
+        "commit feb2310d9a50e11fea249b59daa47c686e348f47 deployed; target rendered live with sa-IN, self-canonical, expected price, EE-142, six FAQs, loaded image, localized tracking scripts and contact markers on 2026-12-19 IST",
+        "shared localized GA4 G-VNYZL2VEH7 template parity is covered by the controlled no-network whatsapp_click test recorded in commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a"
       ]
     },
     {
@@ -2883,13 +2887,15 @@
       "service_id": "EE-211",
       "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/photo-magnet-stall-ee-211.html",
       "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/sanskrit/services/photo-magnet-stall-ee-211.html",
-      "status": "deployed_pending_live_verification",
+      "status": "published_verified",
       "source_version": "5c8d0e4ced5505e6ea80ae58e35fe10aa16ff5da",
       "qa_evidence": [
         "native Sanskrit title, overview, package scope, service-specific guidance, six FAQs and booking terms",
         "price ₹22,250 / 3 hours and source image preserved",
         "call, WhatsApp and HubSpot links retained",
-        "self-canonical, lang sa-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA"
+        "self-canonical, lang sa-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA",
+        "commit feb2310d9a50e11fea249b59daa47c686e348f47 deployed; target rendered live with sa-IN, self-canonical, expected price, EE-211, six FAQs, loaded image, localized tracking scripts and contact markers on 2026-12-19 IST",
+        "shared localized GA4 G-VNYZL2VEH7 template parity is covered by the controlled no-network whatsapp_click test recorded in commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a"
       ]
     },
     {
@@ -2897,18 +2903,20 @@
       "service_id": "EE-274",
       "source_url": "https://eternity-call-playlist.github.io/eternity-events-website/services/strip-photo-booth-ee-274.html",
       "target_url": "https://eternity-call-playlist.github.io/eternity-events-website/sanskrit/services/strip-photo-booth-ee-274.html",
-      "status": "deployed_pending_live_verification",
+      "status": "published_verified",
       "source_version": "acd50ab9df25488647f99642cd2d449141f9cbe6",
       "qa_evidence": [
         "native Sanskrit title, overview, package scope, service-specific guidance, six FAQs and booking terms",
         "price ₹16,020 / 3 hours and source image preserved",
         "call, WhatsApp and HubSpot links retained",
-        "self-canonical, lang sa-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA"
+        "self-canonical, lang sa-IN, English source link, localized GA4 initialization and responsive shared layout passed pre-deploy structural QA",
+        "commit feb2310d9a50e11fea249b59daa47c686e348f47 deployed; target rendered live with sa-IN, self-canonical, expected price, EE-274, six FAQs, loaded image, localized tracking scripts and contact markers on 2026-12-19 IST",
+        "shared localized GA4 G-VNYZL2VEH7 template parity is covered by the controlled no-network whatsapp_click test recorded in commit 6a75d9d06b3808fc1d730ed91c668d99a44ad70a"
       ]
     }
   ],
   "totals": {
-    "verified_full_pages": 56,
+    "verified_full_pages": 60,
     "by_language": {
       "te-IN": 4,
       "hi-IN": 4,
@@ -2929,7 +2937,7 @@
       "ks-IN": 0,
       "mai-IN": 0,
       "mni-IN": 0,
-      "sa-IN": 0,
+      "sa-IN": 4,
       "sat-IN": 0,
       "sd-IN": 0,
       "lus-IN": 0,
