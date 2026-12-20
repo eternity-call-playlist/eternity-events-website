@@ -138,7 +138,7 @@
       const [name,state]=cities[slug];status.textContent="Your service area: "+name+(name===state?"":" · "+state);
       if(regional&&langs[slug]){const [lang,label]=langs[slug];regional.lang=lang;regional.textContent=label;const u=new URL(hub(slug),root);u.hash="ee-regional-language";regional.href=u.href;regional.hidden=false;}
       link.href=new URL(hub(slug),root).href;link.hidden=false;
-      document.querySelectorAll('a[href]').forEach(a=>{const original=a.dataset.eeOriginalHref||a.getAttribute("href");for(const kind of Object.keys(slugs)){if(original===("services/"+slugs[kind]+".html")||original===("services/"+slugs[kind]+".html#city-hyderabad")){a.dataset.eeOriginalHref=original;a.href=new URL(page(slug,kind),root).href;break;}}});
+      document.querySelectorAll('a[href]').forEach(a=>{if(a.closest("#ee-home-landing"))return;const original=a.dataset.eeOriginalHref||a.getAttribute("href");for(const kind of Object.keys(slugs)){if(original===("services/"+slugs[kind]+".html")||original===("services/"+slugs[kind]+".html#city-hyderabad")){a.dataset.eeOriginalHref=original;a.href=new URL(page(slug,kind),root).href;break;}}});
     }
     function clearArea(){link.hidden=true;if(regional)regional.hidden=true;document.querySelectorAll("[data-ee-original-href]").forEach(a=>{a.setAttribute("href",a.dataset.eeOriginalHref);delete a.dataset.eeOriginalHref;});}
     const HOUR=3600000, cacheKey="ee-service-area-hour-v1", stateKey="ee-india-language-hour-v1";
@@ -198,6 +198,19 @@
       const cached=cacheRead();
       if(cached){try{const state=JSON.parse(localStorage.getItem(stateKey)||"null");if(state&&state.at===cached.at){lastLocationCheck=cached.at;showResult(cached.slug,state.state);return;}}catch{}}
       if(Date.now()-lastLocationCheck>=HOUR)locate();
+    }
+    // The homepage landing component owns all GPS requests. Keep existing catalogue routing and language cache in sync.
+    if(document.getElementById("ee-home-landing")){
+      const syncHome=event=>{
+        const {slug,state}=event.detail||{};
+        lastLocationCheck=Date.now();
+        cacheWrite(slug,state);
+        if(regional)regional.onclick=null;
+        if(slug&&cities[slug])apply(slug);else clearArea();
+        if(state)renderStateLanguage(state,slug);
+      };
+      window.addEventListener("ee:home-location",syncHome);
+      return;
     }
     if(adArea)apply(adArea);
     checkDue();

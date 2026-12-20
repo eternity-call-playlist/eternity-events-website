@@ -92,6 +92,9 @@
   const cards=[...document.querySelectorAll("[data-ee-service]")];
   const allowed=new Set([...state.options].map(x=>x.value).filter(Boolean));
   let version=0, selected={state:"",city:"",slug:null}, regionPromise=null, manualDirty=false;
+  function syncHome(){
+    if($("ee-home-landing"))window.dispatchEvent(new CustomEvent("ee:home-location",{detail:{state:selected.state,slug:selected.slug}}));
+  }
   function setStatus(text){status.textContent=text}
   function setBusy(busy){detect.disabled=busy;detect.textContent=busy?"Detecting…":"Use current location";}
   function validState(s){return allowed.has(s)?s:""}
@@ -122,6 +125,7 @@
       if(name){setStatus("Nearby area detected. Change it if your event is elsewhere.");manual.open=false;}
       else {setStatus("State detected. Enter your event city or district for an accurate quote.");manual.open=true;}
     }else{setStatus("Event location selected.");manual.open=false;}
+    syncHome();
   }
   function locationsData(){
     if(!regionPromise)regionPromise=fetch(new URL("ee-india-regions-v1.json",root),typeof AbortSignal!=="undefined" && AbortSignal.timeout?{signal:AbortSignal.timeout(7000)}:{}).then(r=>{
@@ -132,7 +136,7 @@
   }
   function fail(message,token){
     if(token!==version)return;
-    setBusy(false);setStatus(message);manual.open=true;
+    setBusy(false);setStatus(message);manual.open=true;syncHome();
   }
   function locate(){
     const token=++version;manualDirty=false;

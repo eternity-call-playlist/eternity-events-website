@@ -193,5 +193,6 @@
   setInterval(refresh,60000);
   window.addEventListener('pageshow',refresh);
   window.addEventListener('storage',refresh);
+  window.addEventListener('ee:home-location',refresh);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh();});
 })();

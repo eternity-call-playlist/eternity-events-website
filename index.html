@@ -244,11 +244,73 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 #servicesGrid.list-view .service-card[hidden] {display:none!important}
 </style>
 <style>.ee-browse{padding:16px 0;margin:8px 0 20px;border-block:1px solid #655533;text-align:left}.ee-browse h3{font:600 1.12rem/1.4 Georgia,serif;color:#f3dfaf;margin:8px 0 3px}.ee-browse nav{display:flex;flex-wrap:wrap;gap:2px 20px}.ee-browse nav a,#ee-destinations a{display:inline-flex;align-items:center;min-height:44px;font:500 .97rem/1.5 system-ui,sans-serif;color:#f2d38c;text-decoration:underline;text-underline-offset:4px}.ee-browse nav a:focus-visible,.ee-browse nav a:hover{color:white;outline:1px solid #e4cb90;outline-offset:2px}.ee-browse nav+h3{margin-top:16px}
-#ee-destinations:not([hidden]) ~ #emptyMessage{display:none!important}</style><style>.ee-lang{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 18px;background:#19160e;border-bottom:1px solid #564831;font:600 .98rem/1.6 system-ui,sans-serif}.ee-lang a,.ee-lang span{display:inline-flex;align-items:center;min-height:44px;color:#f7d987;text-underline-offset:5px}.ee-lang span{color:#e8e1cf;font-size:.9rem}</style><style>.navlinks .ee-state-links{grid-column:1/-1;flex:1 1 100%;display:flex;flex-wrap:wrap;gap:7px 13px;align-items:center}.navlinks .ee-state-links>a{font-weight:700;color:#f3d98e;text-decoration:none}.ee-area-status{flex-basis:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.87rem;color:#f3d98e}.ee-area-status button{font:inherit;color:#f3d98e;background:#171717;border:1px solid #8b743b;padding:6px 9px;border-radius:6px;cursor:pointer}.ee-area-status [hidden]{display:none!important}</style><script defer src="ee-location.js?v=pan-india-te-20261219" data-home="true"></script><style>.ee-lang [hidden]{display:none!important}.footer-row .ee-state-links{flex-basis:100%}.footer-row .ee-area-status{color:#f3d98e}.footer-row #ee-area-page{color:#f3d98e}</style></head>
+#ee-destinations:not([hidden]) ~ #emptyMessage{display:none!important}</style><style>.ee-lang{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 18px;background:#19160e;border-bottom:1px solid #564831;font:600 .98rem/1.6 system-ui,sans-serif}.ee-lang a,.ee-lang span{display:inline-flex;align-items:center;min-height:44px;color:#f7d987;text-underline-offset:5px}.ee-lang span{color:#e8e1cf;font-size:.9rem}</style><style>.navlinks .ee-state-links{grid-column:1/-1;flex:1 1 100%;display:flex;flex-wrap:wrap;gap:7px 13px;align-items:center}.navlinks .ee-state-links>a{font-weight:700;color:#f3d98e;text-decoration:none}.ee-area-status{flex-basis:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.87rem;color:#f3d98e}.ee-area-status button{font:inherit;color:#f3d98e;background:#171717;border:1px solid #8b743b;padding:6px 9px;border-radius:6px;cursor:pointer}.ee-area-status [hidden]{display:none!important}</style><link rel="stylesheet" href="india-home-landing.css?v=1">
+<script defer src="ee-location.js?v=home-landing-1" data-home="true"></script>
+<script defer src="india-location-landing.js?v=home-1"></script><style>.ee-lang [hidden]{display:none!important}.footer-row .ee-state-links{flex-basis:100%}.footer-row .ee-area-status{color:#f3d98e}.footer-row #ee-area-page{color:#f3d98e}</style></head>
 <body id="home">
 <header><div class="wrap nav"><a class="brand" href="#home" aria-label="Eternity Events home"><img src="logo-banner-optimized.webp" alt="Eternity Events" width="1844" height="831" fetchpriority="high" decoding="async"></a><nav aria-label="Main navigation" class="navlinks"><a href="#searchInput">All Services</a><a href="#why-us">Why Us</a><a href="#contact">Contact</a><a class="btn" href="#contact">Get a Quote</a></nav></div></header>
-<main><nav class="ee-lang" aria-label="Choose language"><span aria-current="page">English</span><a href="hindi/" lang="hi">हिंदी</a><a href="telugu/" lang="te">తెలుగు</a><a href="kannada/" lang="kn">ಕನ್ನಡ</a><a href="tamil/" lang="ta">தமிழ்</a><a href="malayalam/" lang="ml">മലയാളം</a><a id="ee-regional-option" href="photo-booth-locations.html" hidden>Regional language</a></nav><div class="chips"><button type="button" class="chip" id="photoBoothFilter" aria-pressed="false">Photobooths</button><button class="chip" type="button" data-event-filter="wedding">Weddings</button><button class="chip" type="button" data-event-filter="birthday">Birthdays</button><button class="chip" type="button" data-event-filter="corporate">Corporate Events</button><button class="chip" type="button" data-event-filter="brand">Brand Activations</button><button class="chip" type="button" data-event-filter="pan-india">Pan India</button><select class="chip" id="categoryFilter" aria-label="All Categories" style="background:#171717;color:#f0d98b;padding:7px 10px;font-size:.82rem"><option value="">All Categories</option><option value="Photobooths">Photobooths</option><option>Artists &amp; live entertainment</option><option>Creative activities &amp; artists</option><option>Decoration &amp; grand entry</option><option>Event experiences</option><option>Event production &amp; AV</option><option>Event technology &amp; registration</option><option>Event vehicles &amp; transport</option><option>Food &amp; catering</option><option>Interactive games &amp; rides</option><option>Photo &amp; video experiences</option><option>Photography &amp; videography</option><option>Tents &amp; exhibition infrastructure</option></select></div>
-<section id="services"><div class="wrap"><div class="section-head"><div class="kicker">Complete service catalogue</div><h1>315 Event Services &amp; Photo Booth Rentals Across India</h1><p>Eternity Events offers photo booth rentals, games, decor and lighting for weddings, birthdays and corporate events in <a href="hyderabad.html#photo-booths">Hyderabad</a> and <a href="photo-booth-locations.html">other locations across India</a>. See our <a href="event-management-india.html">event planning guide</a> or <a href="india-district-event-services.html">check availability in your district</a>.</p>
+<main>
+<section id="ee-home-landing" aria-labelledby="ee-home-title">
+<div><p class="region">All India · Photo Booth Rentals</p>
+<h1 id="ee-home-title">Photo Booth Rental Across India</h1>
+<p>For weddings, parties and corporate events. Choose your event location to check local packages, availability and setup charges.</p>
+<div class="landing-loc" aria-labelledby="ee-location-label">
+<div class="loc-top"><div><p id="ee-location-label" class="region">Your event location</p><div id="ee-location-current" class="loc-current" aria-live="polite">All India · Choose city</div></div><button id="ee-detect-location" type="button" class="loc-button">Use current location</button></div>
+<p class="loc-status" id="ee-location-status" role="status">Allow location access or enter your event city manually.</p>
+<details class="loc-manual" id="ee-location-manual"><summary>Change or enter city / district</summary><form id="ee-location-form" class="loc-form">
+<label>State / Union Territory<select id="ee-location-state" required><option value="">Select State / UT</option><option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+<option value="Andhra Pradesh">Andhra Pradesh</option>
+<option value="Arunachal Pradesh">Arunachal Pradesh</option>
+<option value="Assam">Assam</option>
+<option value="Bihar">Bihar</option>
+<option value="Chandigarh">Chandigarh</option>
+<option value="Chhattisgarh">Chhattisgarh</option>
+<option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+<option value="Delhi">Delhi</option>
+<option value="Goa">Goa</option>
+<option value="Gujarat">Gujarat</option>
+<option value="Haryana">Haryana</option>
+<option value="Himachal Pradesh">Himachal Pradesh</option>
+<option value="Jammu and Kashmir">Jammu and Kashmir</option>
+<option value="Jharkhand">Jharkhand</option>
+<option value="Karnataka">Karnataka</option>
+<option value="Kerala">Kerala</option>
+<option value="Ladakh">Ladakh</option>
+<option value="Lakshadweep">Lakshadweep</option>
+<option value="Madhya Pradesh">Madhya Pradesh</option>
+<option value="Maharashtra">Maharashtra</option>
+<option value="Manipur">Manipur</option>
+<option value="Meghalaya">Meghalaya</option>
+<option value="Mizoram">Mizoram</option>
+<option value="Nagaland">Nagaland</option>
+<option value="Odisha">Odisha</option>
+<option value="Puducherry">Puducherry</option>
+<option value="Punjab">Punjab</option>
+<option value="Rajasthan">Rajasthan</option>
+<option value="Sikkim">Sikkim</option>
+<option value="Tamil Nadu">Tamil Nadu</option>
+<option value="Telangana">Telangana</option>
+<option value="Tripura">Tripura</option>
+<option value="Uttar Pradesh">Uttar Pradesh</option>
+<option value="Uttarakhand">Uttarakhand</option>
+<option value="West Bengal">West Bengal</option></select></label>
+<label>City, town or district<input id="ee-location-city" list="ee-landing-city-list" type="text" autocomplete="address-level2" maxlength="90" placeholder="Enter any city or district"><datalist id="ee-landing-city-list"><option value="Hyderabad"></option><option value="Bengaluru"></option><option value="Chennai"></option><option value="Goa"></option><option value="Pune"></option><option value="Mumbai"></option><option value="Thane"></option><option value="Navi Mumbai"></option><option value="Vijayawada"></option><option value="Visakhapatnam"></option><option value="Kochi"></option><option value="Delhi"></option><option value="Kolkata"></option><option value="Ahmedabad"></option><option value="Jaipur"></option><option value="Lucknow"></option><option value="Chandigarh"></option><option value="Indore"></option><option value="Patna"></option><option value="Bhubaneswar"></option><option value="Surat"></option><option value="Nagpur"></option><option value="Guwahati"></option><option value="Coimbatore"></option><option value="Madurai"></option><option value="Mysuru"></option><option value="Ranchi"></option><option value="Bhopal"></option><option value="Dehradun"></option><option value="Srinagar"></option></datalist></label><button type="submit" class="loc-apply">Apply event location</button>
+</form></details>
+<noscript><p class="loc-status">Location detection requires JavaScript. <a href="india-district-event-services.html#district-quote">Enter your state and district here.</a></p></noscript>
+<div class="loc-status">GPS coordinates are not stored or sent to a location service.</div>
+</div>
+<div class="loc-actions" aria-label="Request availability"><a href="tel:+919666744397">Call</a><a id="ee-landing-wa" class="wa" href="https://wa.me/919666744397?text=Hello%20Eternity%20Events%2C%20please%20share%20a%20photo%20booth%20quote." target="_blank" rel="noopener">WhatsApp</a><a id="ee-landing-quote" class="primary ee-quote-link" href="https://42o6y3.share-na2.hsforms.com/2jJB0g597RLKKkX1z7vOSjA" target="_blank" rel="noopener noreferrer">Get Free Quote</a></div>
+<a class="all-india-help" id="ee-district-quote" href="india-district-event-services.html#district-quote">Enquire from any state or district</a> · <a class="all-india-help" href="#services">View all 315 services</a>
+</div>
+<div><p class="region" id="ee-rates-heading">Hyderabad reference prices</p><ul class="rates"><li><a href="services/instant-photo-booth-ee-142.html" data-ee-service="instant-photo-booth" data-ee-base="services/instant-photo-booth-ee-142.html" data-ee-price="₹13,350"><img src="https://res.cloudinary.com/km5wahqu/image/upload/Instant_Photo_booth.jpg" alt="" width="54" height="54" decoding="async"><span class="rate-name">Instant Photo Booth</span><b>₹13,350</b></a></li>
+<li><a href="services/photo-magnet-stall-ee-211.html" data-ee-service="magnet-photo-booth" data-ee-base="services/photo-magnet-stall-ee-211.html" data-ee-price="₹22,250"><img src="https://res.cloudinary.com/km5wahqu/image/upload/Photo_Magnet_Stall.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><span class="rate-name">Magnet Photo Booth</span><b>₹22,250</b></a></li>
+<li><a href="services/strip-photo-booth-ee-274.html" data-ee-service="strip-photo-booth" data-ee-base="services/strip-photo-booth-ee-274.html" data-ee-price="₹16,020"><img src="https://res.cloudinary.com/km5wahqu/image/upload/Strip_Photo_Booth.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><span class="rate-name">Strip Photo Booth</span><b>₹16,020</b></a></li>
+<li><a href="services/360-video-booth-ee-001.html" data-ee-service="360-video-booth" data-ee-base="services/360-video-booth-ee-001.html" data-ee-price="₹8,900"><img src="https://res.cloudinary.com/km5wahqu/image/upload/360_Video_booth.jpg" alt="" width="54" height="54" loading="lazy" decoding="async"><span class="rate-name">360° Video Booth</span><b>₹8,900</b></a></li>
+<li><a href="services/ai-photobooth-ee-005.html" data-ee-service="ai-photo-booth" data-ee-base="services/ai-photobooth-ee-005.html" data-ee-price="₹17,800"><img src="https://res.cloudinary.com/km5wahqu/image/upload/AI_Photobooth.jpg" alt="" width="54" height="54" loading="lazy" decoding="async"><span class="rate-name">AI Photo Booth</span><b>₹17,800</b></a></li></ul>
+<p class="note" id="ee-rates-note">Indicative 3-hour Hyderabad prices. Transport and setup cost extra. Other locations require a venue quote.</p></div>
+</section>
+<nav class="ee-lang" aria-label="Choose language"><span aria-current="page">English</span><a href="hindi/" lang="hi">हिंदी</a><a href="telugu/" lang="te">తెలుగు</a><a href="kannada/" lang="kn">ಕನ್ನಡ</a><a href="tamil/" lang="ta">தமிழ்</a><a href="malayalam/" lang="ml">മലയാളം</a><a id="ee-regional-option" href="photo-booth-locations.html" hidden>Regional language</a></nav><div class="chips"><button type="button" class="chip" id="photoBoothFilter" aria-pressed="false">Photobooths</button><button class="chip" type="button" data-event-filter="wedding">Weddings</button><button class="chip" type="button" data-event-filter="birthday">Birthdays</button><button class="chip" type="button" data-event-filter="corporate">Corporate Events</button><button class="chip" type="button" data-event-filter="brand">Brand Activations</button><button class="chip" type="button" data-event-filter="pan-india">Pan India</button><select class="chip" id="categoryFilter" aria-label="All Categories" style="background:#171717;color:#f0d98b;padding:7px 10px;font-size:.82rem"><option value="">All Categories</option><option value="Photobooths">Photobooths</option><option>Artists &amp; live entertainment</option><option>Creative activities &amp; artists</option><option>Decoration &amp; grand entry</option><option>Event experiences</option><option>Event production &amp; AV</option><option>Event technology &amp; registration</option><option>Event vehicles &amp; transport</option><option>Food &amp; catering</option><option>Interactive games &amp; rides</option><option>Photo &amp; video experiences</option><option>Photography &amp; videography</option><option>Tents &amp; exhibition infrastructure</option></select></div>
+<section id="services"><div class="wrap"><div class="section-head"><div class="kicker">Complete service catalogue</div><h2>315 Event Services &amp; Photo Booth Rentals Across India</h2><p>Eternity Events offers photo booth rentals, games, decor and lighting for weddings, birthdays and corporate events in <a href="hyderabad.html#photo-booths">Hyderabad</a> and <a href="photo-booth-locations.html">other locations across India</a>. See our <a href="event-management-india.html">event planning guide</a> or <a href="india-district-event-services.html">check availability in your district</a>.</p>
 <p><a href="photo-booths/hyderabad-telugu.html" lang="te">హైదరాబాద్ ఫోటో బూత్ ధరలు తెలుగులో</a> · <a lang="hi" href="photo-booths/hyderabad-hindi.html">हिंदी में कीमतें</a> · <a href="photo-booths/photo-return-gifts-hyderabad.html">Photo return gifts</a></p>
 <details id="compare-booths">
   <summary>Compare 5 photo booths and prices</summary>
@@ -4272,5 +4334,5 @@ document.addEventListener("DOMContentLoaded", function () {
 </style>
 <script defer src="enquiry-click-tracking.js"></script>
 <script type="text/javascript" id="hs-script-loader" async defer src="https://js-na2.hs-scripts.com/246352683.js"></script>
-<script defer src="photo-booth-finder.js?v=hi1"></script></body>
+<script defer src="photo-booth-finder.js?v=home-1"></script></body>
 </html>
