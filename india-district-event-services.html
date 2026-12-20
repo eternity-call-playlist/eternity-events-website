@@ -102,10 +102,11 @@
 const f=document.getElementById('district-quote');if(!f)return;
 const preset=new URLSearchParams(location.search);
 const stateField=document.getElementById('state'),cityField=document.getElementById('city'),serviceField=document.getElementById('service');
-const selectedState=preset.get('state'),selectedService=preset.get('service'),selectedCity=preset.get('city');
+const selectedState=preset.get('state'),selectedService=preset.get('service'),selectedCity=preset.get('city'),selectedDistrict=preset.get('district');
 if(selectedState&&Array.from(stateField.options).some(o=>o.value===selectedState))stateField.value=selectedState;
 if(selectedService&&Array.from(serviceField.options).some(o=>o.value===selectedService))serviceField.value=selectedService;
 if(selectedCity)cityField.value=selectedCity.trim().slice(0,120);
+if(selectedDistrict)document.getElementById('district').value=selectedDistrict.trim().slice(0,90);
 f.addEventListener('submit',function(event){
 event.preventDefault();if(!f.reportValidity())return;
 const val=id=>document.getElementById(id).value.trim();

@@ -15,6 +15,9 @@
     ["kerala","Kerala","Kerala",10.85,76.27,45,["kochi","cochin","ernakulam","wayanad","kozhikode","thrissur","thiruvananthapuram","trivandrum","kollam","kottayam","alappuzha","palakkad","kannur"]]
   ];
   const extraPoints = [["goa",15.28,73.96,34],["kerala",12.50,74.99,24],["kerala",11.87,75.37,35],["kerala",11.26,75.78,35],["kerala",11.60,76.08,32],["kerala",10.53,76.21,35],["kerala",9.97,76.28,35],["kerala",9.59,76.52,32],["kerala",9.49,76.33,28],["kerala",8.89,76.61,32],["kerala",8.52,76.94,35],["kerala",10.78,76.65,25]];
+  // Ministry of Panchayati Raj LGD Districts, data.gov.in update 2026-12-20. 785 records / 36 states & UTs.
+  // https://www.data.gov.in/resource/local-government-directory-lgd-districts
+  const districtDirectory={"Andaman and Nicobar Islands":["Nicobars","North And Middle Andaman","South Andamans"],"Andhra Pradesh":["Alluri Sitharama Raju","Anakapalli","Ananthapuramu","Annamayya","Bapatla","Chittoor","Dr. B.R. Ambedkar Konaseema","East Godavari","Eluru","Guntur","Kakinada","Krishna","Kurnool","Nandyal","Ntr","Palnadu","Parvathipuram Manyam","Prakasam","Sri Potti Sriramulu Nellore","Sri Sathya Sai","Srikakulam","Tirupati","Visakhapatnam","Vizianagaram","West Godavari","Y.S.R."],"Arunachal Pradesh":["Anjaw","Changlang","Dibang Valley","East Kameng","East Siang","Kamle","Kra Daadi","Kurung Kumey","Leparada","Lohit","Longding","Lower Dibang Valley","Lower Siang","Lower Subansiri","Namsai","Pakke Kessang","Papum Pare","Shi Yomi","Siang","Tawang","Tirap","Upper Siang","Upper Subansiri","West Kameng","West Siang"],"Assam":["Bajali","Baksa","Barpeta","Biswanath","Bongaigaon","Cachar","Charaideo","Chirang","Darrang","Dhemaji","Dhubri","Dibrugarh","Dima Hasao","Goalpara","Golaghat","Hailakandi","Hojai","Jorhat","Kamrup","Kamrup Metro","Karbi Anglong","Karimganj","Kokrajhar","Lakhimpur","Majuli","Marigaon","Nagaon","Nalbari","Sivasagar","Sonitpur","South Salmara Mancachar","Tamulpur","Tinsukia","Udalguri","West Karbi Anglong"],"Bihar":["Araria","Arwal","Aurangabad","Banka","Begusarai","Bhagalpur","Bhojpur","Buxar","Darbhanga","Gaya","Gopalganj","Jamui","Jehanabad","Kaimur (Bhabua)","Katihar","Khagaria","Kishanganj","Lakhisarai","Madhepura","Madhubani","Munger","Muzaffarpur","Nalanda","Nawada","Pashchim Champaran","Patna","Purbi Champaran","Purnia","Rohtas","Saharsa","Samastipur","Saran","Sheikhpura","Sheohar","Sitamarhi","Siwan","Supaul","Vaishali"],"Chandigarh":["Chandigarh"],"Chhattisgarh":["Balod","Balodabazar-Bhatapara","Balrampur-Ramanujganj","Bastar","Bemetara","Bijapur","Bilaspur","Dakshin Bastar Dantewada","Dhamtari","Durg","Gariyaband","Gaurela-Pendra-Marwahi","Janjgir-Champa","Jashpur","Kabeerdham","Khairagarh-Chhuikhadan-Gandai","Kondagaon","Korba","Korea","Mahasamund","Manendragarh-Chirmiri-Bharatpur(M C B)","Mohla-Manpur-Ambagarh Chouki","Mungeli","Narayanpur","Raigarh","Raipur","Rajnandgaon","Sakti","Sarangarh-Bilaigarh","Sukma","Surajpur","Surguja","Uttar Bastar Kanker"],"Dadra and Nagar Haveli and Daman and Diu":["Dadra And Nagar Haveli","Daman","Diu"],"Delhi":["Central","East","New Delhi","North","North East","North West","Shahdara","South","South East","South West","West"],"Goa":["North Goa","South Goa"],"Gujarat":["Ahmedabad","Amreli","Anand","Arvalli","Banas Kantha","Bharuch","Bhavnagar","Botad","Chhotaudepur","Dahod","Dangs","Devbhumi Dwarka","Gandhinagar","Gir Somnath","Jamnagar","Junagadh","Kachchh","Kheda","Mahesana","Mahisagar","Morbi","Narmada","Navsari","Panch Mahals","Patan","Porbandar","Rajkot","Sabar Kantha","Surat","Surendranagar","Tapi","Vadodara","Valsad"],"Haryana":["Ambala","Bhiwani","Charki Dadri","Faridabad","Fatehabad","Gurugram","Hisar","Jhajjar","Jind","Kaithal","Karnal","Kurukshetra","Mahendragarh","Nuh","Palwal","Panchkula","Panipat","Rewari","Rohtak","Sirsa","Sonipat","Yamunanagar"],"Himachal Pradesh":["Bilaspur","Chamba","Hamirpur","Kangra","Kinnaur","Kullu","Lahaul And Spiti","Mandi","Shimla","Sirmaur","Solan","Una"],"Jammu and Kashmir":["Anantnag","Bandipora","Baramulla","Budgam","Doda","Ganderbal","Jammu","Kathua","Kishtwar","Kulgam","Kupwara","Poonch","Pulwama","Rajouri","Ramban","Reasi","Samba","Shopian","Srinagar","Udhampur"],"Jharkhand":["Bokaro","Chatra","Deoghar","Dhanbad","Dumka","East Singhbum","Garhwa","Giridih","Godda","Gumla","Hazaribagh","Jamtara","Khunti","Koderma","Latehar","Lohardaga","Pakur","Palamu","Ramgarh","Ranchi","Sahebganj","Saraikela Kharsawan","Simdega","West Singhbhum"],"Karnataka":["Bagalkote","Ballari","Belagavi","Bengaluru Rural","Bengaluru Urban","Bidar","Chamarajanagara","Chikkaballapura","Chikkamagaluru","Chitradurga","Dakshina Kannada","Davangere","Dharwad","Gadag","Hassan","Haveri","Kalaburagi","Kodagu","Kolar","Koppal","Mandya","Mysuru","Raichur","Ramanagara","Shivamogga","Tumakuru","Udupi","Uttara Kannada","Vijayanagar","Vijayapura","Yadgir"],"Kerala":["Alappuzha","Ernakulam","Idukki","Kannur","Kasaragod","Kollam","Kottayam","Kozhikode","Malappuram","Palakkad","Pathanamthitta","Thiruvananthapuram","Thrissur","Wayanad"],"Ladakh":["Kargil","Leh Ladakh"],"Lakshadweep":["Lakshadweep District"],"Madhya Pradesh":["Agar-Malwa","Alirajpur","Anuppur","Ashoknagar","Balaghat","Barwani","Betul","Bhind","Bhopal","Burhanpur","Chhatarpur","Chhindwara","Damoh","Datia","Dewas","Dhar","Dindori","Guna","Gwalior","Harda","Indore","Jabalpur","Jhabua","Katni","Khandwa (East Nimar)","Khargone (West Nimar)","Maihar","Mandla","Mandsaur","MAUGANJ","Morena","Narmadapuram","Narsimhapur","Neemuch","Niwari","Pandhurna","Panna","Raisen","Rajgarh","Ratlam","Rewa","Sagar","Satna","Sehore","Seoni","Shahdol","Shajapur","Sheopur","Shivpuri","Sidhi","Singrauli","Tikamgarh","Ujjain","Umaria","Vidisha"],"Maharashtra":["Ahmednagar","Akola","Amravati","Beed","Bhandara","Buldhana","Chandrapur","Chhatrapati Sambhajinagar","Dharashiv","Dhule","Gadchiroli","Gondia","Hingoli","Jalgaon","Jalna","Kolhapur","Latur","Mumbai","Mumbai Suburban","Nagpur","Nanded","Nandurbar","Nashik","Palghar","Parbhani","Pune","Raigad","Ratnagiri","Sangli","Satara","Sindhudurg","Solapur","Thane","Wardha","Washim","Yavatmal"],"Manipur":["Bishnupur","Chandel","Churachandpur","Imphal East","Imphal West","Jiribam","Kakching","Kamjong","Kangpokpi","Noney","Pherzawl","Senapati","Tamenglong","Tengnoupal","Thoubal","Ukhrul"],"Meghalaya":["East Garo Hills","East Jaintia Hills","East Khasi Hills","Eastern West Khasi Hills","North Garo Hills","Ri Bhoi","South Garo Hills","South West Garo Hills","South West Khasi Hills","West Garo Hills","West Jaintia Hills","West Khasi Hills"],"Mizoram":["Aizawl","Champhai","Hnahthial","Khawzawl","Kolasib","Lawngtlai","Lunglei","Mamit","Saitual","Serchhip","Siaha"],"Nagaland":["Chumoukedima","Dimapur","Kiphire","Kohima","Longleng","Mokokchung","Mon","Niuland","Noklak","Peren","Phek","Shamator","Tseminyu","Tuensang","Wokha","Zunheboto"],"Odisha":["Anugul","Balangir","Baleshwar","Bargarh","Bhadrak","Boudh","Cuttack","Deogarh","Dhenkanal","Gajapati","Ganjam","Jagatsinghapur","Jajapur","Jharsuguda","Kalahandi","Kandhamal","Kendrapara","Kendujhar","Khordha","Koraput","Malkangiri","Mayurbhanj","Nabarangpur","Nayagarh","Nuapada","Puri","Rayagada","Sambalpur","Sonepur","Sundargarh"],"Puducherry":["Karaikal","Mahe","Puducherry","Yanam"],"Punjab":["Amritsar","Barnala","Bathinda","Faridkot","Fatehgarh Sahib","Fazilka","Ferozepur","Gurdaspur","Hoshiarpur","Jalandhar","Kapurthala","Ludhiana","Malerkotla","Mansa","Moga","Pathankot","Patiala","Rupnagar","S.A.S Nagar","Sangrur","Shahid Bhagat Singh Nagar","Sri Muktsar Sahib","Tarn Taran"],"Rajasthan":["Ajmer","Alwar","Anupgarh","Balotra","Banswara","Baran","Barmer","Beawar","Bharatpur","Bhilwara","Bikaner","Bundi","Chittorgarh","Churu","Dausa","Deeg","Dholpur","Didwana-Kuchaman","Dudu","Dungarpur","Ganganagar","Gangapurcity","Hanumangarh","Jaipur","Jaipur (Gramin)","Jaisalmer","Jalore","Jhalawar","Jhunjhunu","Jodhpur","Jodhpur (Gramin)","Karauli","Kekri","Khairthal-Tijara","Kota","Kotputli-Behror","Nagaur","Neem Ka Thana","Pali","Phalodi","Pratapgarh","Rajsamand","Salumbar","Sanchore","Sawai Madhopur","Shahpura","Sikar","Sirohi","Tonk","Udaipur"],"Sikkim":["Gangtok","Gyalshing","Mangan","Namchi","Pakyong","Soreng"],"Tamil Nadu":["Ariyalur","Chengalpattu","Chennai","Coimbatore","Cuddalore","Dharmapuri","Dindigul","Erode","Kallakurichi","Kancheepuram","Kanniyakumari","Karur","Krishnagiri","Madurai","Mayiladuthurai","Nagapattinam","Namakkal","Perambalur","Pudukkottai","Ramanathapuram","Ranipet","Salem","Sivaganga","Tenkasi","Thanjavur","The Nilgiris","Theni","Thiruvallur","Thiruvarur","Thoothukkudi","Tiruchirappalli","Tirunelveli","Tirupathur","Tiruppur","Tiruvannamalai","Vellore","Viluppuram","Virudhunagar"],"Telangana":["Adilabad","Bhadradri Kothagudem","Hanumakonda","Hyderabad","Jagitial","Jangoan","Jayashankar Bhupalapally","Jogulamba Gadwal","Kamareddy","Karimnagar","Khammam","Kumuram Bheem Asifabad","Mahabubabad","Mahabubnagar","Mancherial","Medak","Medchal Malkajgiri","Mulugu","Nagarkurnool","Nalgonda","Narayanpet","Nirmal","Nizamabad","Peddapalli","Rajanna Sircilla","Ranga Reddy","Sangareddy","Siddipet","Suryapet","Vikarabad","Wanaparthy","Warangal","Yadadri Bhuvanagiri"],"Tripura":["Dhalai","Gomati","Khowai","North Tripura","Sepahijala","South Tripura","Unakoti","West Tripura"],"Uttar Pradesh":["Agra","Aligarh","Ambedkar Nagar","Amethi","Amroha","Auraiya","Ayodhya","Azamgarh","Baghpat","Bahraich","Ballia","Balrampur","Banda","Bara Banki","Bareilly","Basti","Bhadohi","Bijnor","Budaun","Bulandshahr","Chandauli","Chitrakoot","Deoria","Etah","Etawah","Farrukhabad","Fatehpur","Firozabad","Gautam Buddha Nagar","Ghaziabad","Ghazipur","Gonda","Gorakhpur","Hamirpur","Hapur","Hardoi","Hathras","Jalaun","Jaunpur","Jhansi","Kannauj","Kanpur Dehat","Kanpur Nagar","Kasganj","Kaushambi","Kheri","Kushinagar","Lalitpur","Lucknow","Mahoba","Mahrajganj","Mainpuri","Mathura","Mau","Meerut","Mirzapur","Moradabad","Muzaffarnagar","Pilibhit","Pratapgarh","Prayagraj","Rae Bareli","Rampur","Saharanpur","Sambhal","Sant Kabir Nagar","Shahjahanpur","Shamli","Shrawasti","Siddharthnagar","Sitapur","Sonbhadra","Sultanpur","Unnao","Varanasi"],"Uttarakhand":["Almora","Bageshwar","Chamoli","Champawat","Dehradun","Haridwar","Nainital","Pauri Garhwal","Pithoragarh","Rudra Prayag","Tehri Garhwal","Udam Singh Nagar","Uttar Kashi"],"West Bengal":["Alipurduar","Bankura","Birbhum","Cooch Behar","Dakshin Dinajpur","Darjeeling","Hooghly","Howrah","Jalpaiguri","Jhargram","Kalimpong","Kolkata","Malda","Murshidabad","Nadia","North 24 Parganas","Paschim Bardhaman","Paschim Medinipur","Purba Bardhaman","Purba Medinipur","Purulia","South 24 Parganas","Uttar Dinajpur"]};
   const bySlug = Object.fromEntries(areas.map(a => [a[0],a]));
   const points = areas.map(a=>[a[0],a[3],a[4],a[5]]).concat(extraPoints);
   const names = {
@@ -64,17 +67,21 @@
     const area=nearest(latitude,longitude,state);
     return state || area ? { state:state||area[2], city:area && area[1]!==area[2]?area[1]:"", slug:area?.[0]||null } : null;
   }
-  function locationLabel(state,city) { return city && city!==state ? city+", "+state : state; }
-  function districtLink(state,city,kind) {
+  function locationLabel(state,city,district) {
+    return [city,district,state].filter((v,i,a)=>v && a.slice(0,i).every(x=>String(x||"").toLowerCase()!==String(v).toLowerCase())).join(", ");
+  }
+  function districtLink(state,city,kind,district) {
     const params=new URLSearchParams();
     if(state)params.set("state",state);
     if(city)params.set("city",city);
+    if(district)params.set("district",district);
     if(names[kind])params.set("service",names[kind]);
     const q=params.toString();
     return "india-district-event-services.html"+(q?"?"+q:"")+"#district-quote";
   }
   function serviceLink(kind,base,area,selection) {
     if(!selection.state)return base;
+    if(selection.district)return districtLink(selection.state,selection.city,kind,selection.district);
     if(kind!=="ai-photo-booth" && area)
       return area[0]==="hyderabad"?base+"#city-hyderabad":"photo-booths/"+area[0]+"/"+kind+".html";
     if(kind==="ai-photo-booth" && area && area[0]==="hyderabad")return base;
@@ -82,16 +89,42 @@
   }
   // Expose pure helpers only for automated Node validation.
   if(typeof module!=="undefined" && module.exports){
-    module.exports={areaFor,resolve,stateAt,serviceLink,districtLink,locationLabel};
+    module.exports={areaFor,resolve,stateAt,serviceLink,districtLink,locationLabel,districtDirectory};
     if(typeof document==="undefined")return;
   }
   const root=new URL("./",document.currentScript.src);
   const $=id=>document.getElementById(id);
   const current=$("ee-location-current"),status=$("ee-location-status"),detect=$("ee-detect-location"),manual=$("ee-location-manual"),form=$("ee-location-form"),state=$("ee-location-state"),city=$("ee-location-city"),wa=$("ee-landing-wa"),quote=$("ee-landing-quote"),district=$("ee-district-quote"),ratesHeading=$("ee-rates-heading"),ratesNote=$("ee-rates-note");
   if(![current,status,detect,manual,form,state,city,wa,quote,district,ratesHeading,ratesNote].every(Boolean))return;
+  const districtSelect=$("ee-location-district"),otherDistrict=$("ee-location-district-other"),otherLabel=$("ee-location-district-other-label");
   const cards=[...document.querySelectorAll("[data-ee-service]")];
   const allowed=new Set([...state.options].map(x=>x.value).filter(Boolean));
-  let version=0, selected={state:"",city:"",slug:null}, regionPromise=null, manualDirty=false;
+  let version=0, selected={state:"",city:"",district:"",slug:null}, regionPromise=null, manualDirty=false, autoCity=false;
+  const otherValue="__other__";
+  function toggleOther(){
+    if(!districtSelect||!otherDistrict||!otherLabel)return;
+    const show=districtSelect.value===otherValue;
+    otherLabel.hidden=!show;
+    otherDistrict.required=show;
+    if(!show)otherDistrict.value="";
+  }
+  function renderDistricts(st,value=""){
+    if(!districtSelect||!otherDistrict||!otherLabel)return;
+    const names=Object.hasOwn(districtDirectory,st)?districtDirectory[st]:[];
+    function option(label,val){
+      const o=document.createElement("option");o.value=val;o.textContent=label;return o;
+    }
+    districtSelect.replaceChildren(option(st?"Select district (optional)":"Select a state first",""),...names.map(n=>option(n,n)));
+    if(st)districtSelect.append(option("Other / district not listed",otherValue));
+    const exact=names.find(n=>n.toLowerCase()===String(value).toLowerCase());
+    districtSelect.value=exact||(st&&value?otherValue:"");
+    toggleOther();
+    if(districtSelect.value===otherValue)otherDistrict.value=String(value).trim().slice(0,90);
+  }
+  function chosenDistrict(){
+    if(!districtSelect)return "";
+    return districtSelect.value===otherValue?(otherDistrict?.value||""):districtSelect.value;
+  }
   function syncHome(){
     if($("ee-home-landing"))window.dispatchEvent(new CustomEvent("ee:home-location",{detail:{state:selected.state,slug:selected.slug}}));
   }
@@ -102,13 +135,14 @@
     const st=validState(selection.state);
     if(!st)return;
     const name=String(selection.city||"").trim().slice(0,90);
+    const districtName=String(selection.district||"").trim().slice(0,90);
     // A manually entered town is respected, even in a state with a dedicated hub.
     const area=source==="gps"?bySlug[selection.slug]||null:areaFor(name,st)||(name==="" && ["Goa","Kerala"].includes(st)?areas.find(a=>a[1]===st):null);
-    selected={state:st,city:name,slug:area?.[0]||null};
-    state.value=st;city.value=name;
-    current.textContent=(source==="gps" && name?"Near ":"")+locationLabel(st,name);
-    const label=locationLabel(st,name);
-    const exactHyderabad=area?.[0]==="hyderabad";
+    selected={state:st,city:name,district:districtName,slug:districtName?null:area?.[0]||null};
+    state.value=st;city.value=name;renderDistricts(st,districtName);autoCity=source==="gps"&&Boolean(name);
+    const label=locationLabel(st,name,districtName);
+    current.textContent=(source==="gps" && name?"Near ":"")+label;
+    const exactHyderabad=area?.[0]==="hyderabad"&&!districtName;
     ratesHeading.textContent=exactHyderabad?"Hyderabad reference prices":"Packages for "+label;
     ratesNote.textContent=exactHyderabad?"Indicative 3-hour Hyderabad prices. Transport and setup cost extra.":"Confirm availability, event duration, transport and setup for your venue. Prices depend on location.";
     for(const card of cards) {
@@ -116,14 +150,14 @@
       card.href=new URL(serviceLink(kind,card.dataset.eeBase,area,selected),root).href;
       if(b)b.textContent=exactHyderabad?card.dataset.eePrice:"Get quote";
     }
-    wa.href="https://wa.me/919666744397?text="+encodeURIComponent("Hello Eternity Events, please check Photo Booth availability and share a quote for my event.\nEvent location: "+label+"\nEvent date: \nService: \nGuest count: ");
+    wa.href="https://wa.me/919666744397?text="+encodeURIComponent("Hello Eternity Events, please check Photo Booth availability and share a quote for my event.\nEvent location: "+label+(districtName?"\nDistrict: "+districtName:"")+"\nEvent date: \nService: \nGuest count: ");
     const q=new URL("https://42o6y3.share-na2.hsforms.com/2jJB0g597RLKKkX1z7vOSjA");
     q.searchParams.set("event_city",label);
     quote.href=q.href;
-    district.href=new URL(districtLink(st,name),root).href;
+    district.href=new URL(districtLink(st,name,undefined,districtName),root).href;
     if(source==="gps"){
-      if(name){setStatus("Nearby area detected. Change it if your event is elsewhere.");manual.open=false;}
-      else {setStatus("State detected. Enter your event city or district for an accurate quote.");manual.open=true;}
+      if(name){setStatus("Nearby area detected. Choose your district to confirm your event location.");manual.open=false;}
+      else {setStatus("State detected. Select your event district for an accurate quote.");manual.open=true;}
     }else{setStatus("Event location selected.");manual.open=false;}
     syncHome();
   }
@@ -155,6 +189,13 @@
     }catch{fail("Location unavailable. Enter your event location manually.",token);}
   }
   detect.addEventListener("click",locate);
+  if(districtSelect){
+    state.addEventListener("change",()=>{city.value="";autoCity=false;renderDistricts(state.value);});
+    districtSelect.addEventListener("change",()=>{if(autoCity){city.value="";autoCity=false;}toggleOther();});
+    city.addEventListener("input",()=>{autoCity=false;});
+    otherDistrict?.addEventListener("input",()=>{if(autoCity){city.value="";autoCity=false;}});
+    renderDistricts(state.value);
+  }
   form.addEventListener("input",()=>{
     if(detect.disabled){++version;setBusy(false);}
     manualDirty=true;
@@ -163,12 +204,12 @@
     e.preventDefault();
     if(!form.reportValidity())return;
     ++version;setBusy(false);manualDirty=true;
-    apply({state:state.value,city:city.value},"manual");
+    apply({state:state.value,city:city.value,district:chosenDistrict()},"manual");
   });
   // Explicit manual location in an enquiry URL takes priority over device location.
   const query=new URLSearchParams(location.search);
   const supplied=validState(query.get("state"));
-  if(supplied)apply({state:supplied,city:query.get("city")},"manual");
+  if(supplied)apply({state:supplied,city:query.get("city"),district:query.get("district")},"manual");
   else {
     async function auto(){
       if(document.visibilityState==="hidden"||manualDirty)return;

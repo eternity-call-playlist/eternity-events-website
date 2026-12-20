@@ -53,3 +53,7 @@
  #home>header .navlinks{display:flex!important;width:100%;gap:5px!important;justify-content:space-between!important;flex-wrap:wrap}
  #home>header .navlinks a{font-size:.75rem!important;padding:4px 6px!important;min-height:30px}
 }
+
+#ee-home-landing .loc-form [hidden]{display:none!important}
+#ee-home-landing .ee-district-source{grid-column:1/-1}
+#ee-home-landing .ee-district-source a{color:var(--landing-gold)}
