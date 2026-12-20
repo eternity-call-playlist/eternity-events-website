@@ -5,6 +5,9 @@ on:
     paths:
       - 'services/**'
       - 'sitemap.xml'
+      - 'services-sitemap.xml'
+      - 'eternity-events-sitemap.xml'
+      - 'robots.txt'
       - 'scripts/audit_services_seo.py'
       - '.github/workflows/audit-services-seo.yml'
 jobs:

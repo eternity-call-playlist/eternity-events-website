@@ -72,11 +72,14 @@ def check_booth_routes(issues):
         return [el.text.strip() for el in ElementTree.parse(ROOT / path).findall(
             "{*}url/{*}loc") if el.text]
 
-    primary = set(locations("sitemap.xml"))
+    site_pages = locations("sitemap.xml")
     services = locations("services-sitemap.xml")
-    expected = {url for url in primary if re.search(r"/eternity-events-website/services/[^/]+-ee-\d+\.html$", url)}
-    if set(services) != expected or len(services) != len(expected):
-        issues.append("Service sitemap differs from the canonical service set")
+    primary = set(site_pages) | set(services)
+    if len(site_pages) + len(services) != len(primary):
+        issues.append("Duplicate URLs within or across production sitemaps")
+    index = [el.text.strip() for el in ElementTree.parse(ROOT / "eternity-events-sitemap.xml").findall("{*}sitemap/{*}loc") if el.text]
+    if set(index) != {BASE + "sitemap.xml", BASE + "services-sitemap.xml"} or len(index) != 2:
+        issues.append("Sitemap index must reference both production sitemaps exactly once")
 
     def read_links(path):
         f = ROOT / (path + "index.html" if path.endswith("/") else path)
@@ -133,12 +136,27 @@ def report():
             and 'http-equiv="refresh"' in redirect_html
         ):
             raise RuntimeError("EE-118 legacy redirect changed; review before excluding it")
-    files = sorted((f for f in SERVICES.glob("*.html") if NAME_RE.search(f.name) and f != legacy), key=lambda f: int(NAME_RE.search(f.name).group(1)))
+    retired = {118, 130, 177, 219, 220, 221, 222, 223, 224}
+    files = sorted((f for f in SERVICES.glob("*.html") if NAME_RE.search(f.name) and int(NAME_RE.search(f.name).group(1)) not in retired), key=lambda f: int(NAME_RE.search(f.name).group(1)))
     issues, warnings, ids, descriptions, titles = [], [], [], [], []
     introductions = []
     service_summaries = []
     checks = 0
-    expected_count = 323  # 315 original services plus 8 confirmed additions (2026-12-03)
+    expected_count = 315  # Active service catalogue; retired IDs remain archived.
+    directory = Page()
+    directory.feed((SERVICES / "index.html").read_text(encoding="utf-8"))
+    for href in directory.links:
+        match = NAME_RE.search(href)
+        if match and int(match.group(1)) in retired:
+            issues.append("Retired service linked from directory: " + href)
+    for archived in SERVICES.glob("*.html"):
+        match = NAME_RE.search(archived.name)
+        if not match or int(match.group(1)) not in retired:
+            continue
+        doc = Page()
+        doc.feed(archived.read_text(encoding="utf-8"))
+        if "noindex" not in ",".join(doc.meta["robots"]).lower():
+            issues.append("Retired service is indexable: " + archived.name)
     if len(files) != expected_count: issues.append(f"Expected {expected_count} service files; found {len(files)}")
     for f in files:
         ident = int(NAME_RE.search(f.name).group(1)); ids.append(ident)
@@ -192,14 +210,14 @@ def report():
             if dest.is_file() or (dest.is_dir() and (dest / "index.html").is_file()): continue
             issues.append(f"{f.name}: broken internal link or asset => {href}")
     if len(ids) != len(set(ids)): issues.append("Duplicate numeric EE IDs")
-    sitemap = ROOT / "sitemap.xml"
-    if not sitemap.is_file(): issues.append("Missing sitemap.xml")
+    sitemap = ROOT / "services-sitemap.xml"
+    if not sitemap.is_file(): issues.append("Missing services-sitemap.xml")
     else:
         try:
             xml = ElementTree.parse(sitemap)
             urls = [x.text.strip() for x in xml.iter() if x.tag.endswith("loc") and x.text]
             if len(urls) != len(set(urls)): issues.append("Exact duplicate sitemap URLs")
-            # Only the canonical English source directory belongs to this 323-file
+            # Only the canonical English source directory belongs to this 315-file
             # audit. Localized equivalents such as /telugu/services/ are validated
             # by audit_translation_pages.py instead.
             page_urls = [x for x in urls if re.search(r"/eternity-events-website/services/[^/]+-ee-\d+\.html$", x)]
