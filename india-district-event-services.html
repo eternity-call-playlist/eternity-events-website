@@ -72,7 +72,7 @@
 <div><label for="city">City / Town or Venue</label><input id="city" name="city" type="text" maxlength="120" placeholder="City, town or venue"></div>
 <div><label for="event-date">Event date *</label><input id="event-date" name="date" type="date" required></div>
 <div><label for="event-type">Event type</label><select id="event-type" name="eventtype"><option>Wedding / Reception</option><option>Corporate Event</option><option>Birthday / Family Function</option><option>Exhibition / Brand Activation</option><option>Other Event</option></select></div>
-<div><label for="service">Required service *</label><select id="service" name="service" required><option value="">Select a service</option><option>Instant Photo Booth</option><option>AI Photo Booth</option><option>360 Video Booth</option><option>Magnet / Strip / Flipbook Photo Booth</option><option>Event Decoration</option><option>Sound / Lighting / LED Screen</option><option>Games / Interactive Activities</option><option>Event Rentals / Equipment</option><option>Multiple Services / Event Management</option></select></div>
+<div><label for="service">Required service *</label><select id="service" name="service" required><option value="">Select a service</option><option>Instant Photo Booth</option><option>AI Photo Booth</option><option>360 Video Booth</option><option>Magnet Photo Booth</option><option>Strip Photo Booth</option><option>Magnet / Strip / Flipbook Photo Booth</option><option>Event Decoration</option><option>Sound / Lighting / LED Screen</option><option>Games / Interactive Activities</option><option>Event Rentals / Equipment</option><option>Multiple Services / Event Management</option></select></div>
 </div>
 <div style="margin-top:15px"><label for="requirements">Venue setup, timing or additional requirements</label><textarea id="requirements" name="requirements" maxlength="600" placeholder="Event time, guest count, power/access requirements or questions"></textarea></div>
 <button type="submit">Check District Availability on WhatsApp</button>
@@ -94,12 +94,18 @@
 <details><summary>Does Eternity Events have offices in every state or district?</summary><p>No. Eternity Events is Hyderabad-based. This page does not claim offices or locally employed staff in every location.</p></details>
 <details><summary>How much does transport to my district cost?</summary><p>Transport and setup charges are quoted for your actual district, venue, date, service size and operational requirements. Catalogue prices are indicative.</p></details>
 <details><summary>What information helps you check availability?</summary><p>Share state, district, city or venue, event date, time, required services, guest count and setup constraints. Browse <a href="services/">all 315 services</a> before you enquire.</p></details></section>
-<section class="section"><h2>Photo booth rentals by location</h2><p>Compare <a href="hyderabad.html#photo-booths">Hyderabad booth prices</a>, explore <a href="mumbai.html">Mumbai packages</a> or <a href="photo-booth-locations.html">find a booth near your venue in 11 locations</a>. See how to plan for <a href="photo-booths/photo-return-gifts-hyderabad.html">Photo return gifts</a> or <a href="photo-booths/360-vs-photo-booth-hyderabad.html">compare 360° video with prints</a>.</p></section>
+<section class="section"><h2>Photo booth rentals by location</h2><p>Compare <a href="hyderabad.html#photo-booths">Hyderabad booth prices</a>, explore <a href="mumbai.html">Mumbai packages</a> or <a href="photo-booth-locations.html">find a booth near your venue across India</a>. See how to plan for <a href="photo-booths/photo-return-gifts-hyderabad.html">Photo return gifts</a> or <a href="photo-booths/360-vs-photo-booth-hyderabad.html">compare 360° video with prints</a>.</p></section>
 </main>
 <footer><div class="wrap">© Eternity Events · Hyderabad, Telangana, India · <a href="index.html">Home</a> · <a href="event-management-india.html">India Services</a> · <a href="tel:+919666744397">Call +91 9666744397</a></div></footer>
 <script>
 (function(){
 const f=document.getElementById('district-quote');if(!f)return;
+const preset=new URLSearchParams(location.search);
+const stateField=document.getElementById('state'),cityField=document.getElementById('city'),serviceField=document.getElementById('service');
+const selectedState=preset.get('state'),selectedService=preset.get('service'),selectedCity=preset.get('city');
+if(selectedState&&Array.from(stateField.options).some(o=>o.value===selectedState))stateField.value=selectedState;
+if(selectedService&&Array.from(serviceField.options).some(o=>o.value===selectedService))serviceField.value=selectedService;
+if(selectedCity)cityField.value=selectedCity.trim().slice(0,120);
 f.addEventListener('submit',function(event){
 event.preventDefault();if(!f.reportValidity())return;
 const val=id=>document.getElementById(id).value.trim();
