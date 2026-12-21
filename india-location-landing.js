@@ -67,6 +67,31 @@
     const area=nearest(latitude,longitude,state);
     return state || area ? { state:state||area[2], city:area && area[1]!==area[2]?area[1]:"", slug:area?.[0]||null } : null;
   }
+  // Approximate district geometry: © OpenStreetMap contributors, ODbL 1.0, see district-boundaries/README.md.
+  const districtAliases={"Andaman and Nicobar Islands":{"Nicobar":"Nicobars","South Andaman":"South Andamans"},"Andhra Pradesh":{"Anantapuram":"Ananthapuramu","Konaseema":"Dr. B.R. Ambedkar Konaseema","YSR Kadapa":"Y.S.R."},"Assam":{"Kamrup Metropolitan":"Kamrup Metro","South Salmara-Mankachar":"South Salmara Mancachar"},"Bihar":{"East Champaran":"Purbi Champaran","West Champaran":"Pashchim Champaran","Kaimur":"Kaimur (Bhabua)"},"Chhattisgarh":{"Koriya":"Korea","Kabirdham":"Kabeerdham","Dantewada":"Dakshin Bastar Dantewada","Baloda Bazar":"Balodabazar-Bhatapara","Gariaband":"Gariyaband","Balrampur":"Balrampur-Ramanujganj","Manendragarh-Chirimiri-Bharatpur":"Manendragarh-Chirmiri-Bharatpur(M C B)","Mohla-Manpur-Ambagarh Chowki":"Mohla-Manpur-Ambagarh Chouki"},"Gujarat":{"Panchmahal":"Panch Mahals","Dang":"Dangs","Devbhumi Dwaraka":"Devbhumi Dwarka","Kutch":"Kachchh","Chhota Udaipur":"Chhotaudepur","Aravalli":"Arvalli"},"Haryana":{"Charkhi Dadri":"Charki Dadri"},"Jammu and Kashmir":{"Bandipore":"Bandipora"},"Jharkhand":{"Kodarma":"Koderma","East Singhbhum":"East Singhbum","Sahibganj":"Sahebganj","Seraikela-Kharsawan":"Saraikela Kharsawan"},"Karnataka":{"Chamarajanagar":"Chamarajanagara","Coorg":"Kodagu","Shimoga":"Shivamogga","Davanagere":"Davangere","Vijayanagara":"Vijayanagar"},"Madhya Pradesh":{"Khandwa":"Khandwa (East Nimar)","Khargone":"Khargone (West Nimar)","Narsinghpur":"Narsimhapur"},"Maharashtra":{"Ahilyanagar District":"Ahmednagar","Gondiya":"Gondia","Mumbai City District":"Mumbai"},"Mizoram":{"Saiha":"Siaha"},"Odisha":{"Subarnapur":"Sonepur","Debagarh":"Deogarh","Angul":"Anugul","Jajpur":"Jajapur","Nabarangapur":"Nabarangpur"},"Punjab":{"Firozpur":"Ferozepur","Shaheed Bhagat Singh Nagar":"Shahid Bhagat Singh Nagar","Sahibzada Ajit Singh Nagar":"S.A.S Nagar"},"Rajasthan":{"Sri Ganganagar":"Ganganagar","Dhaulpur":"Dholpur"},"Tamil Nadu":{"Nilgiris":"The Nilgiris","Sivagangai":"Sivaganga","Kanchipuram":"Kancheepuram","Thoothukudi":"Thoothukkudi","Tirupattur":"Tirupathur"},"Telangana":{"Jangaon":"Jangoan","Jagtial":"Jagitial"},"Tripura":{"Sipahijala":"Sepahijala"},"Uttar Pradesh":{"Badaun":"Budaun","Lakhimpur Kheri":"Kheri","Sharavasti":"Shrawasti","Sant Ravidas Nagar":"Bhadohi"},"Uttarakhand":{"Udham Singh Nagar":"Udam Singh Nagar"},"West Bengal":{"Maldah":"Malda"}};
+  const districtNorm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\bdistrict\b/g,"").replace(/[^a-z0-9]/g,"");
+  const stateSlug=s=>s.toLowerCase().replace(/[^a-z]+/g,"-").replace(/-$/,"");
+  function officialDistrict(state,name){
+    const list=districtDirectory[state]||[],alias=districtAliases[state]?.[name];
+    if(alias&&list.includes(alias))return alias;
+    const matches=list.filter(n=>districtNorm(n)===districtNorm(name));
+    return matches.length===1?matches[0]:null;
+  }
+  function districtAt(features,state,coords){
+    const {latitude:lat,longitude:lon,accuracy:acc}=coords||{};
+    if(![lat,lon,acc].every(Number.isFinite)||acc<0||acc>10000||Math.abs(lat)>90||Math.abs(lon)>180||!Array.isArray(features)||!districtDirectory[state])return null;
+    const m=(acc+1500)/111320,dx=m/Math.max(.2,Math.cos(lat*Math.PI/180));
+    const samples=[[lon,lat],[lon+dx,lat],[lon-dx,lat],[lon,lat+m],[lon,lat-m],[lon+dx,lat+m],[lon-dx,lat+m],[lon+dx,lat-m],[lon-dx,lat-m]];
+    function hits(x,y){return features.filter(f=>{
+      const g=f.geometry;if(!g)return false;
+      const polys=g.type==="Polygon"?[g.coordinates]:g.type==="MultiPolygon"?g.coordinates:[];
+      return polys.some(rings=>rings.length&&insideRing(x,y,rings[0])&&!rings.slice(1).some(r=>insideRing(x,y,r)));
+    });}
+    const first=hits(...samples[0]);if(first.length!==1)return null;
+    const feature=first[0],name=officialDistrict(state,feature.properties?.name);
+    if(!name)return null;
+    return samples.slice(1).every(pt=>{const found=hits(...pt);return found.length===1&&found[0]===feature;})?name:null;
+  }
   function locationLabel(state,city,district) {
     return [city,district,state].filter((v,i,a)=>v && a.slice(0,i).every(x=>String(x||"").toLowerCase()!==String(v).toLowerCase())).join(", ");
   }
@@ -89,13 +114,14 @@
   }
   // Expose pure helpers only for automated Node validation.
   if(typeof module!=="undefined" && module.exports){
-    module.exports={areaFor,resolve,stateAt,serviceLink,districtLink,locationLabel,districtDirectory};
+    module.exports={areaFor,resolve,stateAt,serviceLink,districtLink,locationLabel,districtDirectory,districtAt,officialDistrict,stateSlug};
     if(typeof document==="undefined")return;
   }
   const root=new URL("./",document.currentScript.src);
   const $=id=>document.getElementById(id);
   const current=$("ee-location-current"),status=$("ee-location-status"),detect=$("ee-detect-location"),manual=$("ee-location-manual"),form=$("ee-location-form"),state=$("ee-location-state"),city=$("ee-location-city"),wa=$("ee-landing-wa"),quote=$("ee-landing-quote"),district=$("ee-district-quote"),ratesHeading=$("ee-rates-heading"),ratesNote=$("ee-rates-note");
-  if(![current,status,detect,manual,form,state,city,wa,quote,district,ratesHeading,ratesNote].every(Boolean))return;
+  if(![current,status,detect,manual,form,state,city,district].every(Boolean))return;
+  const serviceKind=form.dataset.eeServiceKind||"";
   const districtSelect=$("ee-location-district"),otherDistrict=$("ee-location-district-other"),otherLabel=$("ee-location-district-other-label");
   const cards=[...document.querySelectorAll("[data-ee-service]")];
   const allowed=new Set([...state.options].map(x=>x.value).filter(Boolean));
@@ -138,26 +164,27 @@
     const districtName=String(selection.district||"").trim().slice(0,90);
     // A manually entered town is respected, even in a state with a dedicated hub.
     const area=source==="gps"?bySlug[selection.slug]||null:areaFor(name,st)||(name==="" && ["Goa","Kerala"].includes(st)?areas.find(a=>a[1]===st):null);
-    selected={state:st,city:name,district:districtName,slug:districtName?null:area?.[0]||null};
+    selected={state:st,city:name,district:districtName,slug:districtName&&source!=="gps"?null:area?.[0]||null};
     state.value=st;city.value=name;renderDistricts(st,districtName);autoCity=source==="gps"&&Boolean(name);
     const label=locationLabel(st,name,districtName);
     current.textContent=(source==="gps" && name?"Near ":"")+label;
-    const exactHyderabad=area?.[0]==="hyderabad"&&!districtName;
-    ratesHeading.textContent=exactHyderabad?"Hyderabad reference prices":"Packages for "+label;
-    ratesNote.textContent=exactHyderabad?"Indicative 3-hour Hyderabad prices. Transport and setup cost extra.":"Confirm availability, event duration, transport and setup for your venue. Prices depend on location.";
+    const exactHyderabad=area?.[0]==="hyderabad"&&(!districtName||source==="gps");
+    if(ratesHeading)ratesHeading.textContent=exactHyderabad?"Reference prices":"Photo booth packages";
+    if(ratesNote)ratesNote.textContent=exactHyderabad?"Indicative 3-hour Hyderabad prices. Transport and setup cost extra.":"Confirm availability, event duration, transport and setup for your venue. Prices depend on location.";
     for(const card of cards) {
       const kind=card.dataset.eeService, b=card.querySelector("b");
       card.href=new URL(serviceLink(kind,card.dataset.eeBase,area,selected),root).href;
       if(b)b.textContent=exactHyderabad?card.dataset.eePrice:"Get quote";
     }
-    wa.href="https://wa.me/919666744397?text="+encodeURIComponent("Hello Eternity Events, please check Photo Booth availability and share a quote for my event.\nEvent location: "+label+(districtName?"\nDistrict: "+districtName:"")+"\nEvent date: \nService: \nGuest count: ");
+    if(wa)wa.href="https://wa.me/919666744397?text="+encodeURIComponent("Hello Eternity Events, please check Photo Booth availability and share a quote for my event.\nEvent location: "+label+(districtName?"\nDistrict: "+districtName:"")+"\nEvent date: \nService: \nGuest count: ");
     const q=new URL("https://42o6y3.share-na2.hsforms.com/2jJB0g597RLKKkX1z7vOSjA");
     q.searchParams.set("event_city",label);
-    quote.href=q.href;
-    district.href=new URL(districtLink(st,name,undefined,districtName),root).href;
+    if(quote)quote.href=q.href;
+    district.href=new URL(districtLink(st,name,serviceKind,districtName),root).href;
     if(source==="gps"){
-      if(name){setStatus("Nearby area detected. Choose your district to confirm your event location.");manual.open=false;}
-      else {setStatus("State detected. Select your event district for an accurate quote.");manual.open=true;}
+      if(districtName){setStatus("Estimated district: "+districtName+". Confirm or change for your event venue.");manual.open=false;}
+      else if(name){setStatus("Nearby area detected. Choose your district to confirm your event location.");manual.open=false;}
+      else {setStatus("State detected. Select your event district for an accurate quote.");manual.open=false;}
     }else{setStatus("Event location selected.");manual.open=false;}
     syncHome();
   }
@@ -168,9 +195,17 @@
     }).then(data=>Array.isArray(data.regions)?data.regions:[]).catch(()=>{regionPromise=null;return [];});
     return regionPromise;
   }
+  async function detectDistrict(st,coords){
+    if(!Number.isFinite(coords?.accuracy)||coords.accuracy>10000||!districtDirectory[st])return null;
+    try{
+      const response=await fetch(new URL("district-boundaries/"+stateSlug(st)+".json",root),typeof AbortSignal!=="undefined"&&AbortSignal.timeout?{signal:AbortSignal.timeout(4500)}:{});
+      if(!response.ok)return null;
+      return districtAt((await response.json()).features,st,coords);
+    }catch{return null;}
+  }
   function fail(message,token){
     if(token!==version)return;
-    setBusy(false);setStatus(message);manual.open=true;syncHome();
+    setBusy(false);setStatus(message);manual.open=false;syncHome();
   }
   function locate(){
     const token=++version;manualDirty=false;
@@ -183,6 +218,9 @@
         if(token!==version||manualDirty)return;
         const result=resolve(coords,regions);
         if(!result||!validState(result.state)){fail("Couldn't identify your area accurately. Enter your event location.",token);return;}
+        const found=await detectDistrict(result.state,coords);
+        if(token!==version||manualDirty)return;
+        if(found)result.district=found;
         setBusy(false);apply(result,"gps");
       },err=>fail(err.code===1?"Location permission not granted. Enter your city or district manually.":err.code===3?"Location timed out. Try again or enter your city.":"Location unavailable. Enter your event location manually.",token),
       {enableHighAccuracy:false,maximumAge:300000,timeout:12000});

@@ -166,7 +166,7 @@
   }
   const hindi = link('हिंदी','hi','hindi/');
   const local = document.createElement('a'); local.hidden = true;
-  nav.replaceChildren(areaLabel,english,hindi,local);
+  nav.replaceChildren(english,hindi,local);
   function refresh() {
     const area=read('ee-service-area-hour-v1');
     const stateCache=read('ee-india-language-hour-v1');

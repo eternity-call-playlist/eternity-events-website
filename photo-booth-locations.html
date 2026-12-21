@@ -131,66 +131,22 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px}
 .intro .loc-form [hidden]{display:none!important}.intro .ee-district-source{grid-column:1/-1}.intro .ee-district-source a{color:#f4d18a}
 </style>
 <script>if(!document.querySelector('script[src*="gtag/js?id=G-VNYZL2VEH7"]')){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-VNYZL2VEH7');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-VNYZL2VEH7';document.head.appendChild(s)}</script>
+<link rel="stylesheet" href="ee-visitor-festivals.css?v=1"><script defer src="ee-visitor-festivals.js?v=1"></script>
 </head>
 <body>
 <header><a class="brand" href="./">Eternity Events</a><a class="call" href="tel:+919666744397">Call 96667 44397</a></header>
 <main>
+<aside id="ee-festival-mount" aria-label="Upcoming festivals"><div class="ee-fes-head"><strong>Upcoming Festivals</strong><button type="button" id="ee-fes-pause">Pause</button></div><div class="ee-fes-window"><ul id="ee-fes-list"><li><time datetime="2026-12-25">25 Dec</time><span>Christmas</span></li></ul></div><div class="ee-fes-foot">Dates can vary by region; * moon sighting. <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2333136" target="_blank" rel="noopener noreferrer">Calendar source</a></div></aside>
+<div id="ee-visitor-mount"><div class="ee-welcome-row"><strong id="ee-welcome-name">Welcome to Eternity Events</strong><button type="button" id="ee-visitor-toggle" aria-expanded="false" aria-controls="ee-visitor-form">Add your details</button></div><form id="ee-visitor-form" hidden><div class="ee-visitor-fields"><label>Your name <input id="ee-visitor-name" type="text" maxlength="70" autocomplete="name" placeholder="Name (optional)"></label><label>Mobile number <input id="ee-visitor-phone" type="tel" maxlength="25" inputmode="tel" autocomplete="tel" placeholder="Mobile (optional)"></label></div><label class="ee-visitor-consent"><input id="ee-visitor-remember" type="checkbox"> Remember on this device for 30 days</label><p class="ee-visitor-note">Details stay in this browser unless you separately send an enquiry. Do not save on a shared device.</p><div class="ee-visitor-buttons"><button type="submit">Save details</button><button type="button" id="ee-visitor-forget">Forget my details</button></div><p class="ee-visitor-note" id="ee-visitor-status" role="status"></p></form></div>
+
 <section class="intro">
 <div><p class="region">India-wide photo booth rentals</p>
 <h1>Photo Booth Rental Across India</h1>
 <p>For weddings, parties and corporate events. Choose your event location to check local packages, availability and setup charges.</p>
-<div class="landing-loc" aria-labelledby="ee-location-label">
-<div class="loc-top"><div><p id="ee-location-label" class="region">Your event location</p><div id="ee-location-current" class="loc-current" aria-live="polite">All India · Choose city</div></div><button id="ee-detect-location" type="button" class="loc-button">Use current location</button></div>
-<p class="loc-status" id="ee-location-status" role="status">Allow location access or select your state and district.</p>
-<details class="loc-manual" id="ee-location-manual"><summary>Choose state / district / city</summary><form id="ee-location-form" class="loc-form">
-<label>State / Union Territory<select id="ee-location-state" required><option value="">Select State / UT</option><option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
-<option value="Andhra Pradesh">Andhra Pradesh</option>
-<option value="Arunachal Pradesh">Arunachal Pradesh</option>
-<option value="Assam">Assam</option>
-<option value="Bihar">Bihar</option>
-<option value="Chandigarh">Chandigarh</option>
-<option value="Chhattisgarh">Chhattisgarh</option>
-<option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
-<option value="Delhi">Delhi</option>
-<option value="Goa">Goa</option>
-<option value="Gujarat">Gujarat</option>
-<option value="Haryana">Haryana</option>
-<option value="Himachal Pradesh">Himachal Pradesh</option>
-<option value="Jammu and Kashmir">Jammu and Kashmir</option>
-<option value="Jharkhand">Jharkhand</option>
-<option value="Karnataka">Karnataka</option>
-<option value="Kerala">Kerala</option>
-<option value="Ladakh">Ladakh</option>
-<option value="Lakshadweep">Lakshadweep</option>
-<option value="Madhya Pradesh">Madhya Pradesh</option>
-<option value="Maharashtra">Maharashtra</option>
-<option value="Manipur">Manipur</option>
-<option value="Meghalaya">Meghalaya</option>
-<option value="Mizoram">Mizoram</option>
-<option value="Nagaland">Nagaland</option>
-<option value="Odisha">Odisha</option>
-<option value="Puducherry">Puducherry</option>
-<option value="Punjab">Punjab</option>
-<option value="Rajasthan">Rajasthan</option>
-<option value="Sikkim">Sikkim</option>
-<option value="Tamil Nadu">Tamil Nadu</option>
-<option value="Telangana">Telangana</option>
-<option value="Tripura">Tripura</option>
-<option value="Uttar Pradesh">Uttar Pradesh</option>
-<option value="Uttarakhand">Uttarakhand</option>
-<option value="West Bengal">West Bengal</option></select></label>
-<label>District <span class="loc-status">(optional)</span><select id="ee-location-district" autocomplete="address-level2"><option value="">Select a state first</option></select></label>
-<label id="ee-location-district-other-label" hidden>Other district<input id="ee-location-district-other" type="text" maxlength="90" placeholder="Enter your district name" autocomplete="off"></label>
-<label>City / town (optional)<input id="ee-location-city" list="ee-landing-city-list" type="text" autocomplete="address-level2" maxlength="90" placeholder="Enter your city or town"><datalist id="ee-landing-city-list"><option value="Hyderabad"></option><option value="Bengaluru"></option><option value="Chennai"></option><option value="Goa"></option><option value="Pune"></option><option value="Mumbai"></option><option value="Thane"></option><option value="Navi Mumbai"></option><option value="Vijayawada"></option><option value="Visakhapatnam"></option><option value="Kochi"></option><option value="Delhi"></option><option value="Kolkata"></option><option value="Ahmedabad"></option><option value="Jaipur"></option><option value="Lucknow"></option><option value="Chandigarh"></option><option value="Indore"></option><option value="Patna"></option><option value="Bhubaneswar"></option><option value="Surat"></option><option value="Nagpur"></option><option value="Guwahati"></option><option value="Coimbatore"></option><option value="Madurai"></option><option value="Mysuru"></option><option value="Ranchi"></option><option value="Bhopal"></option><option value="Dehradun"></option><option value="Srinagar"></option></datalist></label><button type="submit" class="loc-apply">Apply event location</button>
-<p class="loc-status ee-district-source">785 district records · <a href="https://www.data.gov.in/resource/local-government-directory-lgd-districts" target="_blank" rel="noopener noreferrer">Government LGD dataset</a>, 20 Dec 2026. Use Other district if not listed.</p>
-</form></details>
-<noscript><p class="loc-status">Location detection requires JavaScript. <a href="india-district-event-services.html#district-quote">Enter your state and district here.</a></p></noscript>
-<div class="loc-status">GPS coordinates are not stored or sent to a location service.</div>
-</div>
 <div class="loc-actions" aria-label="Request availability"><a href="tel:+919666744397">Call</a><a id="ee-landing-wa" class="wa" href="https://wa.me/919666744397?text=Hello%20Eternity%20Events%2C%20please%20share%20a%20photo%20booth%20quote." target="_blank" rel="noopener">WhatsApp</a><a id="ee-landing-quote" class="primary ee-quote-link" href="https://42o6y3.share-na2.hsforms.com/2jJB0g597RLKKkX1z7vOSjA" target="_blank" rel="noopener noreferrer">Get Free Quote</a></div>
-<a class="all-india-help" id="ee-district-quote" href="india-district-event-services.html#district-quote">Enquire from any state or district</a> · <a class="all-india-help" lang="hi" href="hindi/">हिंदी</a>
+<a class="all-india-help" id="ee-district-quote" href="india-district-event-services.html#district-quote">Check event availability</a> · <a class="all-india-help" lang="hi" href="hindi/">हिंदी</a>
 </div>
-<div><p class="region" id="ee-rates-heading">Hyderabad reference prices</p><ul class="rates"><li><a href="services/instant-photo-booth-ee-142.html" data-ee-service="instant-photo-booth" data-ee-base="services/instant-photo-booth-ee-142.html" data-ee-price="₹13,350"><img src="https://res.cloudinary.com/km5wahqu/image/upload/Instant_Photo_booth.jpg" alt="" width="54" height="54" decoding="async"><span class="rate-name">Instant Photo Booth</span><b>₹13,350</b></a></li>
+<div><p class="region" id="ee-rates-heading">Reference prices</p><ul class="rates"><li><a href="services/instant-photo-booth-ee-142.html" data-ee-service="instant-photo-booth" data-ee-base="services/instant-photo-booth-ee-142.html" data-ee-price="₹13,350"><img src="https://res.cloudinary.com/km5wahqu/image/upload/Instant_Photo_booth.jpg" alt="" width="54" height="54" decoding="async"><span class="rate-name">Instant Photo Booth</span><b>₹13,350</b></a></li>
 <li><a href="services/photo-magnet-stall-ee-211.html" data-ee-service="magnet-photo-booth" data-ee-base="services/photo-magnet-stall-ee-211.html" data-ee-price="₹22,250"><img src="https://res.cloudinary.com/km5wahqu/image/upload/Photo_Magnet_Stall.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><span class="rate-name">Magnet Photo Booth</span><b>₹22,250</b></a></li>
 <li><a href="services/strip-photo-booth-ee-274.html" data-ee-service="strip-photo-booth" data-ee-base="services/strip-photo-booth-ee-274.html" data-ee-price="₹16,020"><img src="https://res.cloudinary.com/km5wahqu/image/upload/Strip_Photo_Booth.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><span class="rate-name">Strip Photo Booth</span><b>₹16,020</b></a></li>
 <li><a href="services/360-video-booth-ee-001.html" data-ee-service="360-video-booth" data-ee-base="services/360-video-booth-ee-001.html" data-ee-price="₹8,900"><img src="https://res.cloudinary.com/km5wahqu/image/upload/360_Video_booth.jpg" alt="" width="54" height="54" loading="lazy" decoding="async"><span class="rate-name">360° Video Booth</span><b>₹8,900</b></a></li>
@@ -246,8 +202,56 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px}
 
 <section class="guide-list"><div><h2>Planning in Hyderabad?</h2></div><nav aria-label="Booth guides" class="types"><a href="photo-booths/rental-prices-hyderabad.html">Prices &amp; extra charges</a><a href="photo-booths/weddings-hyderabad.html">Weddings</a><a href="photo-booths/birthdays-hyderabad.html">Birthdays</a><a href="photo-booths/corporate-events-hyderabad.html">Corporate events</a><a href="photo-booths/photo-return-gifts-hyderabad.html">Photo return gifts</a><a href="photo-booths/360-vs-photo-booth-hyderabad.html">360° video or prints?</a></nav></section>
 </main>
+<div id="ee-bottom-location" class="landing-loc" aria-labelledby="ee-location-label">
+<div class="loc-top"><div><p id="ee-location-label" class="region">Your event location</p><div id="ee-location-current" class="loc-current" aria-live="polite">All India · Choose city</div></div><button id="ee-detect-location" type="button" class="loc-button">Use current location</button></div>
+<p class="loc-status" id="ee-location-status" role="status">Allow location access or select your state and district.</p>
+<details class="loc-manual" id="ee-location-manual"><summary>Choose state / district / city</summary><form id="ee-location-form" class="loc-form">
+<label>State / Union Territory<select id="ee-location-state" required><option value="">Select State / UT</option><option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+<option value="Andhra Pradesh">Andhra Pradesh</option>
+<option value="Arunachal Pradesh">Arunachal Pradesh</option>
+<option value="Assam">Assam</option>
+<option value="Bihar">Bihar</option>
+<option value="Chandigarh">Chandigarh</option>
+<option value="Chhattisgarh">Chhattisgarh</option>
+<option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+<option value="Delhi">Delhi</option>
+<option value="Goa">Goa</option>
+<option value="Gujarat">Gujarat</option>
+<option value="Haryana">Haryana</option>
+<option value="Himachal Pradesh">Himachal Pradesh</option>
+<option value="Jammu and Kashmir">Jammu and Kashmir</option>
+<option value="Jharkhand">Jharkhand</option>
+<option value="Karnataka">Karnataka</option>
+<option value="Kerala">Kerala</option>
+<option value="Ladakh">Ladakh</option>
+<option value="Lakshadweep">Lakshadweep</option>
+<option value="Madhya Pradesh">Madhya Pradesh</option>
+<option value="Maharashtra">Maharashtra</option>
+<option value="Manipur">Manipur</option>
+<option value="Meghalaya">Meghalaya</option>
+<option value="Mizoram">Mizoram</option>
+<option value="Nagaland">Nagaland</option>
+<option value="Odisha">Odisha</option>
+<option value="Puducherry">Puducherry</option>
+<option value="Punjab">Punjab</option>
+<option value="Rajasthan">Rajasthan</option>
+<option value="Sikkim">Sikkim</option>
+<option value="Tamil Nadu">Tamil Nadu</option>
+<option value="Telangana">Telangana</option>
+<option value="Tripura">Tripura</option>
+<option value="Uttar Pradesh">Uttar Pradesh</option>
+<option value="Uttarakhand">Uttarakhand</option>
+<option value="West Bengal">West Bengal</option></select></label>
+<label>District <span class="loc-status">(optional)</span><select id="ee-location-district" autocomplete="address-level2"><option value="">Select a state first</option></select></label>
+<label id="ee-location-district-other-label" hidden>Other district<input id="ee-location-district-other" type="text" maxlength="90" placeholder="Enter your district name" autocomplete="off"></label>
+<label>City / town (optional)<input id="ee-location-city" list="ee-landing-city-list" type="text" autocomplete="address-level2" maxlength="90" placeholder="Enter your city or town"><datalist id="ee-landing-city-list"><option value="Hyderabad"></option><option value="Bengaluru"></option><option value="Chennai"></option><option value="Goa"></option><option value="Pune"></option><option value="Mumbai"></option><option value="Thane"></option><option value="Navi Mumbai"></option><option value="Vijayawada"></option><option value="Visakhapatnam"></option><option value="Kochi"></option><option value="Delhi"></option><option value="Kolkata"></option><option value="Ahmedabad"></option><option value="Jaipur"></option><option value="Lucknow"></option><option value="Chandigarh"></option><option value="Indore"></option><option value="Patna"></option><option value="Bhubaneswar"></option><option value="Surat"></option><option value="Nagpur"></option><option value="Guwahati"></option><option value="Coimbatore"></option><option value="Madurai"></option><option value="Mysuru"></option><option value="Ranchi"></option><option value="Bhopal"></option><option value="Dehradun"></option><option value="Srinagar"></option></datalist></label><button type="submit" class="loc-apply">Apply event location</button>
+<p class="loc-status ee-district-source">785 district records · <a href="https://www.data.gov.in/resource/local-government-directory-lgd-districts" target="_blank" rel="noopener noreferrer">Government LGD dataset</a>, 20 Dec 2026. Use Other district if not listed.</p>
+</form></details>
+<noscript><p class="loc-status">Location detection requires JavaScript. <a href="india-district-event-services.html#district-quote">Enter your state and district here.</a></p></noscript>
+<div class="loc-status">GPS coordinates are not stored or sent to a location service.</div>
+<p class="loc-status">District estimates: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>, ODbL. Confirm your venue before booking.</p></div>
 <footer><a href="#locations">Back to locations ↑</a><a href="services/">All services</a><a href="about.html">About Eternity Events</a></footer>
-<script defer src="india-location-landing.js?v=district-20261220"></script>
+<script defer src="india-location-landing.js?v=festivals-1"></script>
 <script defer src="enquiry-click-tracking.js" data-clicks-only></script>
 <script>
 (() => {
