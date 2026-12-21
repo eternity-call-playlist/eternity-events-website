@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#131313"><title>Eternity Ads</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#131313"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><title>Eternity Ads</title>
 <style>
 :root{color-scheme:dark;--gold:#e5bb65;--bg:#131313;--panel:#222;--muted:#bcb6a7;--line:#3d3930;color:#f7f3e9;background:var(--bg);font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;padding:22px 14px 32px}main{max-width:680px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}h1{margin:0;font-size:24px;letter-spacing:-.5px;color:var(--gold)}h2{font-size:16px;margin:0 0 12px}p{line-height:1.45;font-size:13px;color:var(--muted);margin:5px 0 10px}.pill{font-size:11px;font-weight:700;background:#493916;color:#f0ca7d;padding:7px 10px;border-radius:20px;white-space:nowrap}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{border:1px solid var(--line);background:#1b1b1b;padding:13px;border-radius:10px}.stat span{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.stat strong{font-size:23px;color:#f8efd9;overflow-wrap:anywhere}label{display:block;font-size:12px;color:var(--muted);margin:0 0 4px}input,select,textarea,button,a.action{font:inherit;color:#f7f3e9}input,select,textarea{display:block;width:100%;min-width:0;background:#141414;border:1px solid #51462e;border-radius:8px;padding:11px;margin-bottom:10px;font-size:15px}button,a.action{min-height:42px;border:0;border-radius:9px;padding:12px;background:var(--gold);color:#1a160d;text-decoration:none;font-weight:700;text-align:center;display:inline-block;cursor:pointer}button.secondary{background:#333;border:1px solid #65542d;color:var(--gold)}.datebar{display:flex;align-items:center;gap:7px}.datebar input{margin:0;flex:1}.datebar button{min-width:42px}.split{display:flex;gap:8px}.split>*{flex:1}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}td,th{text-align:right;border-bottom:1px solid var(--line);padding:10px 6px}td:first-child,th:first-child{text-align:left}th{color:var(--muted)}.notice{border-left:3px solid var(--gold);padding-left:8px}.foot{font-size:11px}.saved{color:#9fdfa5;min-height:18px;margin-bottom:0}.wide{width:100%}textarea{resize:vertical}a.action{font-size:13px}
-</style></head><body><main><header><div><p style="margin:0;text-transform:uppercase;letter-spacing:2px;font-size:10px">Eternity Events</p><h1>Google Ads Dashboard</h1></div><span class="pill">OFFLINE TEST</span></header>
-<p class="notice">Manual entry only. Google Ads live data is not connected to this app. No campaign or payment actions are performed.</p>
+</style></head><body><main><header><div><p style="margin:0;text-transform:uppercase;letter-spacing:2px;font-size:10px">Eternity Events</p><h1>Google Ads Dashboard</h1></div><span class="pill" id="synBadge">SYNC TEST</span></header>
+<p class="notice">Private read-only sync and manual verified enquiry tracking. No campaign or payment actions are performed.</p>
 <section class="panel"><h2>Report date</h2><div class="datebar"><button class="secondary" id="prev" aria-label="Previous day">‹</button><input id="date" type="date" aria-label="Report date"><button class="secondary" id="next" aria-label="Next day">›</button></div>
 <div style="margin-top:14px"><label for="status">Campaign status (manual)</label><select id="status"><option value="">Not verified</option><option>Active</option><option>Paused</option></select><label for="balance">Account balance (₹, verified from billing)</label><input type="number" min="0" step=".01" id="balance" placeholder="Unknown"><div class="split"><button id="saveDay">Save date details</button><a class="action" href="https://ads.google.com/aw/billing/summary">Add funds ↗</a></div></div><p class="saved" id="dateSaved" role="status"></p><p>Funding opens the official Google Ads site to complete billing yourself.</p></section>
-<section class="panel"><h2>Daily totals</h2><div class="grid" id="totals"></div><p id="coverage"></p></section>
-<section class="panel"><h2>Location breakdown</h2><div class="scroll"><table><thead><tr><th>Location</th><th>Impr.</th><th>Clicks</th><th>Cost ₹</th><th>Calls</th><th>WA enquiries</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<section class="panel"><h2>Enter location data</h2><label for="location">Location</label><select id="location"></select><div class="grid" id="fields"></div><label for="notes">Notes</label><textarea id="notes" rows="2" placeholder="Verified source, landing page check, or booking details"></textarea><button class="wide" id="save">Save location report</button><p class="saved" id="saved" role="status"></p></section><p class="foot">Data is stored only on this device. A blank value means not available. Verified enquiries are not the same as button clicks.</p></main>
+<section class="panel"><h2>Google Ads — report sync</h2><p id="liveState" role="status">Connect your private report token first.</p><div class="split"><button id="syncNow">Refresh report</button><button id="syncSetup" class="secondary">Connect</button></div><p id="liveFetched"></p><div class="grid" id="liveTotals"></div><div class="scroll"><table><thead><tr><th>Reported city</th><th>Impr.</th><th>Clicks</th><th>Cost ₹</th></tr></thead><tbody id="liveRows"></tbody></table></div><p id="liveGeoNote">Geographic report, not proof of campaign targeting. Missing rows do not mean zero.</p><button class="secondary wide" id="syncDisconnect" style="margin-top:10px">Disconnect device</button></section><section class="panel"><h2>Manual entered totals</h2><div class="grid" id="totals"></div><p id="coverage"></p></section>
+<section class="panel"><h2>Manual location breakdown</h2><div class="scroll"><table><thead><tr><th>Location</th><th>Impr.</th><th>Clicks</th><th>Cost ₹</th><th>Calls</th><th>WA enquiries</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="panel"><h2>Enter location data</h2><label for="location">Location</label><select id="location"></select><div class="grid" id="fields"></div><label for="notes">Notes</label><textarea id="notes" rows="2" placeholder="Verified source, landing page check, or booking details"></textarea><button class="wide" id="save">Save location report</button><p class="saved" id="saved" role="status"></p></section><p class="foot">Manual records are stored on this device. Sync results may reflect provider caching. A blank value means not available. Verified enquiries are not the same as button clicks.</p></main>
 <script>
 'use strict';
 const cities=['Hyderabad','Bengaluru / Bangalore','Chennai','Goa','Pune','Mumbai','Thane','Navi Mumbai','Vijayawada','Visakhapatnam / Vizag','Kerala'];
@@ -28,8 +28,39 @@ fields.forEach(([k,t])=>{let rows=Object.values(locs).filter(x=>typeof x[k]==='n
 $('coverage').textContent=count+' / '+cities.length+' locations saved · totals cover entered values only.';
 $('rows').replaceChildren();cities.forEach(c=>{let row=document.createElement('tr'),rec=locs[c]||{};[c,val(rec.impressions),val(rec.clicks),val(rec.cost,true),val(rec.calls),val(rec.whatsapp)].forEach(v=>{let td=document.createElement('td');td.textContent=v;row.appendChild(td)});$('rows').appendChild(row)})}
 function loadLoc(){let rec=(day().locations||{})[$('location').value]||{};fields.forEach(([k])=>$(k).value=rec[k]??'');$('notes').value=rec.notes||''}
-function load(){let d=day();$('status').value=d.status||'';$('balance').value=d.balance??'';$('saved').textContent='';$('dateSaved').textContent='';loadLoc();render()}
+function load(){syncReport();let d=day();$('status').value=d.status||'';$('balance').value=d.balance??'';$('saved').textContent='';$('dateSaved').textContent='';loadLoc();render()}
 $('save').onclick=()=>{if(!ensure())return;if(fields.some(([k])=>!valid(k))){$('saved').textContent='Enter nonnegative valid numbers.';return}let rec={};fields.forEach(([k])=>rec[k]=read(k));rec.notes=$('notes').value.trim();ensure().locations[$('location').value]=rec;saveDb();render()};
 $('saveDay').onclick=()=>{if(!ensure()||!valid('balance')){$('dateSaved').textContent='Invalid date or balance.';return}let d=ensure();d.balance=read('balance');d.status=$('status').value;saveDb();$('dateSaved').textContent=$('saved').textContent;$('saved').textContent=''};
+
+function liveClear(){ $('liveTotals').replaceChildren();$('liveRows').replaceChildren();$('liveFetched').textContent='';$('synBadge').textContent='SYNC TEST';}
+function syncReport(){
+  liveClear();
+  const date=$('date').value;
+  if(!date||!window.AdsSync){$('liveState').textContent='Sync requires the Android app.';return;}
+  if(!AdsSync.configured()){$('liveState').textContent='Connect using your private APP_SYNC_TOKEN.';return;}
+  $('liveState').textContent='Fetching report…';
+  AdsSync.sync(date);
+}
+window.onSyncConfigured=()=>{syncReport()};
+window.onSyncDisconnected=()=>{liveClear();$('liveState').textContent='Device disconnected.'};
+window.onLiveSyncResult=(date,status,json)=>{
+  if(date!==$('date').value)return;
+  liveClear();
+  if(status!==200){
+    $('liveState').textContent=({0:'Connect using your private sync token.',401:'Invalid sync token. Connect again.',403:'Access denied. Check backend authorization.',503:'Backend credentials are not configured.',400:'Choose a date within the previous 30 days.',502:'Provider report unavailable. Try later.',429:'Rate limit reached. Try later.',[-1]:'Network unavailable. Please try again.'})[status]||'Report request failed (HTTP '+status+').';
+    return;
+  }
+  let d;try{d=JSON.parse(json)}catch(e){$('liveState').textContent='Invalid report response.';return}
+  if(d.date!==date){$('liveState').textContent='Report date mismatch.';return}
+  $('liveState').textContent=d.totals?'Report received':'No campaign row returned; metrics unavailable';
+  $('synBadge').textContent='REPORT RECEIVED';
+  $('liveFetched').textContent='Fetched '+new Date(d.fetchedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})+' IST · source freshness may vary.';
+  const t=d.totals||{};
+  [['Impressions',t.impressions],['Clicks',t.clicks],['Cost',t.cost,true],['Reported calls',d.reportedCalls],['Reported campaign status',t.status],['Live account balance',d.balance,true]].forEach(([label,value,money])=>{const el=document.createElement('div');el.className='stat';const l=document.createElement('span');l.textContent=label;const s=document.createElement('strong');s.textContent=typeof value==='string'?value:val(value,money);el.append(l,s);$('liveTotals').appendChild(el)});
+  if(Array.isArray(d.locations))d.locations.forEach(r=>{const tr=document.createElement('tr');[r.city||r.region||'Unspecified',val(r.impressions),val(r.clicks),val(r.cost,true)].forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td)});$('liveRows').appendChild(tr)});
+  $('liveGeoNote').textContent=Array.isArray(d.locations)&&d.locations.length?'Reported geography only; does not prove configured targeting. Missing rows do not mean zero.':'No geographic report rows available.';
+};
+$('syncNow').onclick=syncReport;$('syncSetup').onclick=()=>{if(window.AdsSync)AdsSync.configure()};$('syncDisconnect').onclick=()=>{if(window.AdsSync)AdsSync.disconnect()};
+
 $('location').onchange=()=>{loadLoc();$('saved').textContent=''};$('date').onchange=load;function move(n){let d=new Date($('date').value+'T12:00:00');if(isNaN(d))d=new Date();d.setDate(d.getDate()+n);$('date').value=localDate(d);load()};$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);load();
 </script></body></html>

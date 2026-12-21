@@ -36,7 +36,7 @@ jobs:
         run: bash build.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: Eternity-Events-Ads-Android-Test
-          path: out/Eternity-Events-Ads-Android-Test.apk
+          name: Eternity-Events-Ads-Sync-Test
+          path: out/Eternity-Events-Ads-Sync-Test.apk
           if-no-files-found: error
           retention-days: 14
