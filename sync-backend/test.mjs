@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+let handler;const env=new Map([['APP_SYNC_TOKEN','x'.repeat(48)],['WINDSOR_API_KEY','fake-not-a-real-key'],['ADS_ACCOUNT_ID','111-222-3333'],['ADS_CAMPAIGN_ID','1234']]);globalThis.Deno={env:{get:k=>env.get(k)},serve:fn=>{handler=fn}};
+let count=0;globalThis.fetch=async(url)=>{count++;assert.equal(url.hostname,'connectors.windsor.ai');assert.equal(url.searchParams.get('select_accounts'),'111-222-3333');assert.equal(url.searchParams.get('filter'),'[["campaign_id","eq","1234"]]');const f=url.searchParams.get('fields'),date=url.searchParams.get('date_from');return new Response(JSON.stringify({data:f.includes('city')?[{date,campaign_id:'1234',city:'Hyderabad',impressions:5,clicks:2,cost:15}]:f.includes('phone_calls')?[]:[{date,campaign_id:'1234',campaign_status:'PAUSED',impressions:5,clicks:2,cost:15}]}))};
+await import('./index.mjs');
+const date=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Asia/Kolkata'}).format(new Date());
+const make=(token,date)=>new Request('https://example.test/report',{method:'POST',headers:{'x-sync-token':token},body:JSON.stringify({date})});
+assert.equal((await handler(make('invalid',date))).status,401);assert.equal(count,0);
+assert.equal((await handler(make('x'.repeat(48),'2026-02-31'))).status,400);assert.equal(count,0);
+const r=await handler(make('x'.repeat(48),date));assert.equal(r.status,200);const obj=await r.json();assert.equal(obj.totals.cost,15);assert.equal(obj.reportedCalls,null);assert.equal(obj.balance,null);assert.equal(obj.locations[0].city,'Hyderabad');assert.equal(count,3);
+console.log('PASS: unauthorized, invalid date, verified daily data, location data, unavailable call and balance fields');
