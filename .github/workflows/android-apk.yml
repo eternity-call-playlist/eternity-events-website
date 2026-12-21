@@ -1,0 +1,27 @@
+name: Android APK test build
+on:
+  push:
+    branches: [android-ads-app]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Build and verify APK
+        run: bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Eternity-Events-Ads-Android-Test
+          path: out/Eternity-Events-Ads-Android-Test.apk
+          if-no-files-found: error
+          retention-days: 14
