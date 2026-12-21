@@ -9,3 +9,6 @@ GitHub Actions uses Android SDK build-tools 35.0.0 and platform 35 on a standard
 
 ## Live integration (not connected)
 The Google Ads connection in ChatGPT is not transferable to an APK. Implement a private authenticated HTTPS backend that queries the account using the supported Ads API OAuth workflow and approved developer token, then returns only the required metrics to the authorized device. Keep all API credentials and refresh tokens in server-side secret storage. Never commit secrets or public reports; this repository is public. Billing balance is not inferred from spend. Confirmed enquiries and bookings require a separate verified source. No automated spend, campaign mutations, or payments are implemented.
+
+## Test download
+Open the Actions page, select the successful Android APK test build for `android-ads-app`, and download its artifact. Unzip it to obtain the APK. This is a sideload-only test, not a Play Store release. If prompted, allow installs only for the trusted installer you use, then disable the permission afterward. Do not uninstall a previous APK with unsaved records.
