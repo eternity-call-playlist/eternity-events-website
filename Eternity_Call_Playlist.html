@@ -107,8 +107,7 @@ try {
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 const KEY='callPlaylistRecords_v3',TKEY='callPlaylistTemplate_v2',UPLOAD_KEY='callPlaylistUploads_v1';
-// Clear the retired browser store once. The new playlist starts with no previous Excel records.
-try{localStorage.removeItem('callPlaylistRecords_v2')}catch(e){}
+// Preserve retired browser storage for possible manual recovery.
 let uploads=[];try{uploads=JSON.parse(localStorage.getItem(UPLOAD_KEY)||'[]')}catch(e){uploads=[]}
 let multipleDeleteMode=false,selectedLocalRecords=new Set();
 let records=[];try{records=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){records=[]}
@@ -335,11 +334,15 @@ try{
  auth.onAuthStateChanged(user=>{
   if(!user){syncEnabled=false;syncDoc=null;return}
   syncDoc=db.collection('callPlaylistSyncV3').doc(user.uid);
-  syncDoc.onSnapshot(snap=>{
+  syncEnabled=false;
+  $('cloudActionStatus').textContent='Checking Firebase server; local records preserved.';
+  syncDoc.onSnapshot({includeMetadataChanges:true},snap=>{
+   if(snap.metadata.fromCache){$('cloudActionStatus').textContent='Waiting for Firebase server; local records preserved.';return}
    if(!snap.exists){syncEnabled=true;$('cloudActionStatus').textContent='Ready for new records.';return}
    if(snap.metadata.hasPendingWrites)return;
    const data=snap.data()||{};
    if(Array.isArray(data.records)){
+    if(data.records.length===0&&records.length>0){syncEnabled=false;$('cloudActionStatus').textContent='Firebase is empty; local records preserved. Export a backup before submitting.';return}
     // Server is authoritative across the owner's approved signed-in devices.
     records=data.records;uploads=Array.isArray(data.uploads)?data.uploads:[];
     localSave();$('cloudActionStatus').textContent='Firebase data loaded.';
@@ -349,6 +352,8 @@ try{
  });
  $('firebaseSubmitBtn').onclick=async()=>{
   const user=auth.currentUser;if(!user){$('cloudActionStatus').textContent='Sign in first.';return}
+  if(!records.length){$('cloudActionStatus').textContent='Empty submission blocked to protect Firebase records.';return}
+  if(!syncEnabled){$('cloudActionStatus').textContent='Firebase not verified. Refresh or export a backup first.';return}
   try{await db.collection('callPlaylistSyncV3').doc(user.uid).set({records,uploads,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});$('cloudActionStatus').textContent='Firebase data submitted.'}
   catch(e){$('cloudActionStatus').textContent='Firebase submission failed: '+(e.code||e.message)}
  };
