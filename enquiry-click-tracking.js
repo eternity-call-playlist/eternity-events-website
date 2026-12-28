@@ -112,3 +112,24 @@
     }
   });
 }());
+
+/* Two-day lead enquiry trial; paid-click visits only. Expires 2026-12-30T10:55:16.287Z. */
+(function(){
+ 'use strict';
+ if(Date.now()>=Date.parse("2026-12-30T10:55:16.287Z"))return;
+ var p=new URLSearchParams(location.search);
+ var isPaid=['gclid','gbraid','wbraid'].some(function(k){return !!p.get(k)})||(/^(google|googleads)$/i.test(p.get('utm_source')||'')&&/^(cpc|ppc|paidsearch|paid_search)$/i.test(p.get('utm_medium')||''));
+ if(!isPaid&&p.get('lead_preview')!=='1')return;
+ if(document.getElementById('photo-booth-lead-trial'))return;
+ var host=document.createElement('section');host.id='photo-booth-lead-trial';host.setAttribute('aria-label','Photo booth enquiries');
+ var root=host.attachShadow({mode:'open'});
+ var style=document.createElement('style');style.textContent=':host{display:block;box-sizing:border-box;margin:0;padding:16px 16px 4px;background:transparent;color:#17203b;font:16px/1.5 system-ui,sans-serif}*{box-sizing:border-box} .panel{margin:0 auto;max-width:680px;padding:18px;border:1px solid #dce2e9;border-radius:16px;background:#fff;box-shadow:0 5px 20px #12204410;text-align:center}h2{font-size:clamp(21px,4.5vw,29px);line-height:1.2;margin:0 0 14px;color:#17203b} .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px 14px;border-radius:10px;color:white;text-decoration:none;font-weight:700;line-height:1.35;background:#243c70}a.wa{background:#167343}a:focus-visible{outline:3px solid #146bca;outline-offset:3px}p{font-size:14px;color:#4b5563;margin:10px 0 0}@media(max-width:480px){.actions{grid-template-columns:1fr;gap:9px}.panel{padding:15px}}';root.append(style);
+ var panel=document.createElement('div');panel.className='panel';
+ var heading=document.createElement('h2');heading.textContent='Get Best Photo Booth Price';panel.append(heading);
+ var actions=document.createElement('div');actions.className='actions';panel.append(actions);
+ function button(label,url,kind){var a=document.createElement('a');a.href=url;a.textContent=label;a.className=kind;a.addEventListener('click',function(){if(typeof window.gtag==='function')window.gtag('event',kind==='wa'?'whatsapp_click':'callback_form_click',{send_to:'G-VNYZL2VEH7',page_path:location.pathname});});actions.append(a)}
+ button('Chat on WhatsApp','https://wa.me/919666744397?text='+encodeURIComponent('Hello Eternity Events, I would like a photo booth rental quote.'),'wa');
+ button('Request a Callback',"https://docs.google.com/forms/d/e/1FAIpQLSfafMJsPIEFIVe11cUNNhwEUlbb0XPghz_pl1Hazw4XcivbaA/viewform?usp=publish-editor",'callback');
+ var hint=document.createElement('p');hint.textContent='No WhatsApp? Request a callback using just your mobile number.';panel.append(hint);root.append(panel);
+ var main=document.querySelector('main'),header=document.querySelector('header');if(main){main.insertBefore(host,main.firstChild)}else if(header&&header.parentNode){header.parentNode.insertBefore(host,header.nextSibling)}else{document.body.prepend(host)};
+})();
