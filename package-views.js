@@ -4,7 +4,7 @@
  window.__eePackages=true;
  const campaign='24529935969',stream='G-VNYZL2VEH7',enabled=()=>typeof window.gtag==='function'&&!window['ga-disable-'+stream];
  const one=s=>document.querySelector(s);
- const place=()=>cityName(one('#area')?.value)||cityName(one('#ee-location-city')?.value)||cityName(one('#ee-location-district')?.value)||cityName(one('#ee-location-current')?.textContent.replace(/^Near /,'').split(',')[0]);
+ const place=()=>cityName(one(".quick[open] input[name=town][data-edited]")?.value)||cityName(one('#area')?.value)||cityName(one('#ee-location-city')?.value)||cityName(one('#ee-location-district')?.value)||cityName(one('#ee-location-current')?.textContent.replace(/^Near /,'').split(',')[0]);
  const emit=(event,data)=>{if(enabled())window.gtag('event',event,{...data,send_to:stream,page_location:location.origin+location.pathname,...(params.get('analytics_debug')==='1'?{debug_mode:true}:{})})};
 // Only public, allowlisted attribution is copied. Never include query strings or message drafts.
 const params=new URLSearchParams(location.search);
@@ -133,6 +133,7 @@ function trackPrices(){
   const wa=panel.querySelector('a');
   wa.href='https://wa.me/919666744397?text='+encodeURIComponent('Hello Eternity Events, please confirm availability and pricing for '+name+'.');
   if(one('#wa'))wa.addEventListener('click',event=>{
+   if(panel.querySelector('.quick[open]'))return;
    const invalid=one('.booth-fields :invalid');
    if(invalid){event.preventDefault();event.stopPropagation();invalid.closest('details').open=true;invalid.reportValidity();return}
    wa.href=one('#wa').href;
@@ -141,7 +142,7 @@ function trackPrices(){
   if(head)head.after(panel);else document.body.prepend(panel);
   if(deal){const expiry=new MutationObserver(()=>{if(one('#ee-newyear-offer')?.hidden){price.textContent=money(data.regular_price);caption.textContent='3 hours';panel.querySelector('small').textContent='Transport and setup extra.';delete data.offer_price;expiry.disconnect()}});expiry.observe(one('#ee-newyear-offer'),{attributes:true,attributeFilter:['hidden']})}
   packages.set(price,data);
-  if(!one('#wa')){
+  {
   const quick=document.createElement('details');
   quick.className='quick';quick.open=true;
   quick.innerHTML=`<summary>Check availability</summary><form aria-label="Quick booking enquiry">
@@ -150,18 +151,18 @@ function trackPrices(){
     <button type="submit">Enquire on WhatsApp</button></form>`;
   const sheet=document.createElement('style');
   sheet.textContent=`
-  .quick-banner.hero{padding:0;background:#171a35}
-  .quick-banner.hero .mobile-package,.ee-mobile-rate:has(.quick){box-sizing:border-box;display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:8px 16px;width:min(94%,570px);margin:0 auto;padding:12px;color:#fff;text-align:left}
-  .quick-banner.hero .mobile-package .mp-photo{width:100%;aspect-ratio:1.1;overflow:hidden;border-radius:8px}
-  .quick-banner .mp-photo img,.ee-mobile-rate>img{display:block;width:100%;height:110px;object-fit:contain}
-  .quick-banner .mp-photo img{height:100%}
-  .quick-banner .mp-price,.ee-mobile-rate>div>strong{display:block;color:#f2cf78;font:bold 24px/1.25 system-ui}
-  .quick-banner .mp-price del,.ee-mobile-rate del{font:14px system-ui;color:#fff;margin:0 5px}
-  .quick-banner .mobile-package small,.ee-mobile-rate>small{grid-column:1/-1;font:13px/1.35 system-ui}
-  .quick-banner .mp-links,.ee-mobile-rate>nav{display:flex;gap:10px;grid-column:1/-1}
-  .quick-banner .mp-links a.button,.ee-mobile-rate>nav a{flex:1;display:grid;place-items:center;min-height:44px;text-align:center;border:1px solid #f2cf78;color:#fff;border-radius:9px;font:700 16px/1.25 system-ui;padding:4px}
-  .quick-banner .mp-links a.button:first-child,.ee-mobile-rate>nav a:first-child{background:#f2cf78;color:#171a35}
-  .quick-banner .mobile-package .quick,.ee-mobile-rate details.quick{grid-column:1/-1;margin:0;padding:0;border:0;background:transparent;color:#fff;font:15px/1.3 system-ui}
+  
+  .ee-mobile-rate:has(.quick){box-sizing:border-box;display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:8px 16px;width:min(94%,570px);margin:0 auto;padding:12px;color:#fff;text-align:left}
+  
+  .ee-mobile-rate>img{display:block;width:100%;height:110px;object-fit:contain}
+  
+  .ee-mobile-rate>div>strong{display:block;color:#f2cf78;font:bold 24px/1.25 system-ui}
+  .ee-mobile-rate del{font:14px system-ui;color:#fff;margin:0 5px}
+  .ee-mobile-rate>small{grid-column:1/-1;font:13px/1.35 system-ui}
+  .ee-mobile-rate>nav{display:flex;gap:10px;grid-column:1/-1}
+  .ee-mobile-rate>nav a{flex:1;display:grid;place-items:center;min-height:44px;text-align:center;border:1px solid #f2cf78;color:#fff;border-radius:9px;font:700 16px/1.25 system-ui;padding:4px}
+  .ee-mobile-rate>nav a:first-child{background:#f2cf78;color:#171a35}
+  .ee-mobile-rate details.quick{grid-column:1/-1;margin:0;padding:0;border:0;background:transparent;color:#fff;font:15px/1.3 system-ui}
   details.quick>summary{display:flex;justify-content:space-between;align-items:center;min-height:40px;cursor:pointer;font-weight:700;color:#fff;list-style:none;padding:0}
   details.quick>summary::-webkit-details-marker{display:none}
   details.quick>summary:after{content:'+ Open';font-size:14px;color:#f2cf78}
@@ -170,21 +171,31 @@ function trackPrices(){
   details.quick form label{color:white;font:14px/1.4 system-ui;min-width:0;text-align:left}
   details.quick form input{display:block;box-sizing:border-box;min-width:0;width:100%;height:43px;padding:6px;margin-top:4px;border:none;background:white;color:#171a35;font:16px system-ui;border-radius:7px}
   details.quick form button{grid-column:1/-1;cursor:pointer;color:white;background:#126044;border:1px solid #77cbad;border-radius:9px;min-height:44px;font:bold 16px system-ui}
-  @media(max-width:760px){.quick-banner.hero .mobile-package,.ee-mobile-rate:has(.quick){width:100%;grid-template-columns:35% minmax(0,1fr);gap:7px 12px;padding:10px 14px}}
-  @media(min-width:761px){body .ee-mobile-rate:has(.quick){background:#141310;border-radius:12px;margin:16px auto}.quick-banner.hero .mobile-package{padding-block:18px}.quick-banner .mobile-package b,.ee-mobile-rate b{display:block}}
+  @media(max-width:760px){.ee-mobile-rate:has(.quick){width:100%;grid-template-columns:35% minmax(0,1fr);gap:7px 12px;padding:10px 14px}}
+  @media(min-width:761px){body .ee-mobile-rate:has(.quick){background:#141310;border-radius:12px;margin:16px auto}.ee-mobile-rate b{display:block}}
   `;
   document.head.append(sheet);
   panel.append(quick);
   const booking=quick.querySelector('form'),town=booking.elements.town,day=booking.elements.day;
   day.min=new Date(Date.now()+19800000).toISOString().slice(0,10);
   const syncTown=()=>{if(!town.dataset.edited)town.value=place()||''};
-  syncTown();document.addEventListener('mme-place',syncTown);
+  syncTown();document.addEventListener('change',syncTown);
+  const current=one('#ee-location-current');if(current)new MutationObserver(syncTown).observe(current,{subtree:true,childList:true,characterData:true});
   town.oninput=()=>town.dataset.edited='yes';
   const draft=()=> 'https://wa.me/919666744397?text='+encodeURIComponent(['Hello Eternity Events, please check availability for '+name+' (3 hours).',town.value.trim()&&'Event city: '+town.value.trim(),day.value&&'Event date: '+day.value].filter(Boolean).join('\n'));
-  booking.onsubmit=e=>{e.preventDefault();emit('whatsapp_click',{form_id:'quick_booking'});location.href=draft()};
-  const originalContact=wa.href;wa.addEventListener('click',()=>{if(!one('#wa'))wa.href=originalContact});
+  let quickStarted=false;
+  const startQuick=e=>{
+   if(quickStarted||!e.isTrusted)return;
+   quickStarted=true;
+   emit('form_start',{form_id:'quick_booking'});
+   emit('quote_form_start',{form_id:'quick_booking'});
+  };
+  booking.addEventListener('input',startQuick);
+  booking.addEventListener('change',startQuick);
+  booking.onsubmit=e=>{e.preventDefault();emit('form_submit',{form_id:'quick_booking',method:'whatsapp_draft'});emit('whatsapp_click',{form_id:'quick_booking'});location.href=draft()};
+  const originalContact=wa.href;wa.addEventListener('click',()=>{if(quick.open||!one('#wa'))wa.href=originalContact});
   const contact=panel.querySelector('a[href^="https://wa.me/"]');
-  contact?.addEventListener('click',e=>{if(!e.defaultPrevented&&quick.open&&(town.value.trim()||day.value)){if(!booking.reportValidity())e.preventDefault();else contact.href=draft()}});
+  contact?.addEventListener('click',e=>{if(!e.defaultPrevented&&quick.open&&(town.value.trim()||day.value)){if(!booking.reportValidity())e.preventDefault();else {const clean=contact.href;contact.href=draft();setTimeout(()=>contact.href=clean,0)}}});
 
  }
  }
@@ -198,7 +209,7 @@ function trackPrices(){
  document.addEventListener('click',e=>{
   if(e.defaultPrevented)return;
   if(e.target.closest('a[href^="tel:"]'))emit('call_click',{contact_method:'phone'});
-  if(started&&e.target.closest('a#wa,.ee-mobile-rate a[href^="https://wa.me/"],a.btn[href^="https://wa.me/"]')&&one('.booth-fields')&&!one('.booth-fields :invalid'))
+  if(started&&!e.target.closest('.ee-mobile-rate:has(.quick[open])')&&e.target.closest('a#wa,.ee-mobile-rate a[href^="https://wa.me/"],a.btn[href^="https://wa.me/"]')&&one('.booth-fields')&&!one('.booth-fields :invalid'))
     emit('form_submit',{form_id:'quote',method:'whatsapp_draft'});
  });
  trackPrices();
