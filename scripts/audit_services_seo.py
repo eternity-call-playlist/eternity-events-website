@@ -142,7 +142,7 @@ def report():
     introductions = []
     service_summaries = []
     checks = 0
-    expected_count = 315  # Active service catalogue; retired IDs remain archived.
+    expected_count = 316  # Active service catalogue; retired IDs remain archived.
     directory = Page()
     directory.feed((SERVICES / "index.html").read_text(encoding="utf-8"))
     for href in directory.links:
@@ -217,7 +217,7 @@ def report():
             xml = ElementTree.parse(sitemap)
             urls = [x.text.strip() for x in xml.iter() if x.tag.endswith("loc") and x.text]
             if len(urls) != len(set(urls)): issues.append("Exact duplicate sitemap URLs")
-            # Only the canonical English source directory belongs to this 315-file
+            # Only the canonical English source directory belongs to this 316-file
             # audit. Localized equivalents such as /telugu/services/ are validated
             # by audit_translation_pages.py instead.
             page_urls = [x for x in urls if re.search(r"/eternity-events-website/services/[^/]+-ee-\d+\.html$", x)]

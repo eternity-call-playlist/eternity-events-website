@@ -6,7 +6,8 @@
     '005': 'ai artificial intelligence themed portraits',
     '142': 'instant print prints printing on site keepsake',
     '211': 'magnet magnetic fridge refrigerator stall keepsake',
-    '274': 'strip photostrip print prints printing keepsake'
+    '274': 'strip photostrip print prints printing keepsake',
+    '325': 'polaroid poloride photo booth print prints instant keepsake'
   };
 
   // Share Hindi spelling variants between catalogue matching and place links.
