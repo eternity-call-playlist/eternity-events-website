@@ -1,0 +1,157 @@
+
+;(()=>{
+ if(window.__eePackages)return;
+ window.__eePackages=true;
+ const campaign='24529935969',stream='G-VNYZL2VEH7',enabled=()=>typeof window.gtag==='function'&&!window['ga-disable-'+stream];
+ const one=s=>document.querySelector(s);
+ const place=()=>cityName(one('#area')?.value)||cityName(one('#ee-location-city')?.value)||cityName(one('#ee-location-district')?.value)||cityName(one('#ee-location-current')?.textContent.replace(/^Near /,'').split(',')[0]);
+ const emit=(event,data)=>{if(enabled())window.gtag('event',event,{...data,send_to:stream,page_location:location.origin+location.pathname,...(params.get('analytics_debug')==='1'?{debug_mode:true}:{})})};
+// Only public, allowlisted attribution is copied. Never include query strings or message drafts.
+const params=new URLSearchParams(location.search);
+const paid=['gclid','gbraid','wbraid'].some(k=>params.get(k)) ||
+ /^(google|googleads)$/i.test(params.get('utm_source')) && /^(cpc|ppc|paid_?search)$/i.test(params.get('utm_medium'));
+const attributed=['campaignid','campaign_id','utm_id','utm_campaign'].some(k=>params.get(k)===campaign);
+const attribution={landing_page:location.pathname,campaign_id:attributed?campaign:'unattributed',
+ traffic_source:paid||attributed?'google_ads':params.has('utm_source')?'tagged':'unattributed'};
+const amount=t=>Number(t?.replace(/[^0-9]/g,''))||0;
+const money=n=>'₹'+n.toLocaleString('en-IN');
+const cityName=v=>['Hyderabad','Bengaluru','Chennai','Goa','Pune','Mumbai','Thane','Navi Mumbai','Kerala','Vijayawada','Visakhapatnam'].find(c=>c.toLowerCase()===String(v||'').toLowerCase().replace(/-.*/g,x=>x.replace('-',' ')).split(/ [(/]/)[0].trim().replace(/^bangalore$/,'bengaluru').replace(/^vizag$/,'visakhapatnam'));
+const packages=new Map();
+function register(node,name,regular,offer,hours){
+ if(!node||!name||!regular)return;
+ packages.set(node,{service_name:name.slice(0,90),regular_price:regular,...(offer&&offer!==regular?{offer_price:offer}:{}),
+ ...(hours?{package_duration:hours+' hours'}:{}),currency:'INR'});
+}
+function trackPrices(){
+ if(!('IntersectionObserver' in window))return;
+ const seen=new WeakSet(),pending=new Map();
+ const stop=el=>{cancelAnimationFrame(pending.get(el)?.frame);pending.delete(el)};
+ function check(el,state){
+  if(document.hidden||!enabled()||!el.isConnected){stop(el);return}
+  const b=el.getBoundingClientRect(),x=Math.max(0,b.left),y=Math.max(0,b.top);
+  const w=Math.min(innerWidth,b.right)-x,h=Math.min(innerHeight,b.bottom)-y;
+  let ok=w>0&&h>0&&w*h>=.5*b.width*b.height&&(!el.checkVisibility||el.checkVisibility({opacityProperty:true,visibilityProperty:true}));
+  // Exclude prices obscured by floating menus, privacy prompts or cart panels.
+  if(ok){
+   let exposed=0;
+   for(const dx of [.25,.75])for(const dy of [.125,.375,.625,.875])
+    if(el.contains(document.elementFromPoint(x+w*dx,y+h*dy)))exposed++;
+   ok=exposed*w*h>=4*b.width*b.height;
+  }
+  const now=performance.now();
+  if(el.matches('[data-ee-price] b')&&!el.textContent.includes('₹'))ok=false;
+  if(!ok)state.start=null;
+  else if(state.start==null)state.start=now;
+  else if(now-state.start>=1000){
+   seen.add(el);io.unobserve(el);stop(el);
+   emit('price_view',{...packages.get(el),...attribution,service_location:place()||'unselected'});
+   return;
+  }
+  state.frame=requestAnimationFrame(()=>check(el,state));
+ }
+ const io=new IntersectionObserver(entries=>{
+  for(const {target:el,intersectionRatio:r,isIntersecting} of entries){
+   stop(el);
+   if(isIntersecting&&r>=.5&&!seen.has(el)&&enabled()&&!document.hidden){
+    const state={};pending.set(el,state);check(el,state);
+   }
+  }
+ },{threshold:[0,.5]});
+ function refresh(){
+  io.disconnect();pending.forEach((_,el)=>stop(el));
+  if(enabled()&&!document.hidden)packages.forEach((_,el)=>{if(!seen.has(el))io.observe(el)});
+ }
+ document.addEventListener('visibilitychange',refresh);
+ document.addEventListener('analytics-preference',refresh);
+ window.addEventListener('pagehide',()=>pending.forEach((_,el)=>stop(el)));
+ window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
+ refresh();
+}
+ const path=location.pathname;
+ const code=path.match(/-ee-(\d+)\.html$/)?.[1];
+ const codes={'142':0,'274':1,'211':2,'001':3,'005':4,'325':5};
+ const names=['Instant Photo Booth','Strip Photo Booth','Magnet Photo Booth','360 Video Booth','AI Photo Booth','Polaroid Photos'];
+ const filenames=['instant-photo-booth','strip-photo-booth','magnet-photo-booth','360-video-booth','ai-photo-booth','polaroid-photos'];
+ const detail=path.endsWith('/services/360-video-booth/')||path.endsWith('/services/360-video-booth/index.html')?3:codes[code]??filenames.findIndex(f=>path.endsWith('/'+f+'.html'));
+ const listing=/\/eternity-events-website\/(?:index\.html|hyderabad\.html|mumbai\.html|photo-booths\/[a-z-]+\/(?:index\.html)?)?$/.test(path);
+ const title=one('h1')?.textContent.trim();
+ const offers=Array.from(document.querySelectorAll('#ee-newyear-offer li'));
+ function values(el){return (el?.textContent.match(/₹[\d,]+/g)||[]).map(amount)}
+ const validOffer=one('#ee-newyear-offer')&&!one('#ee-newyear-offer').hidden&&new Date(Date.now()+19800000).toISOString().slice(0,10)<='2027-01-01';
+ const regular=new Map();
+ for(const row of offers){
+  const name=row.firstChild.textContent.trim(),[base,deal]=values(row);
+  regular.set(name,base);
+  if(validOffer)register(row.querySelector('strong'),name,base,deal,3);
+ }
+ const canonical=t=>names.find(n=>n.toLowerCase()===t.replace('°','').replace(' ↗','').trim().toLowerCase())||t;
+ for(const box of document.querySelectorAll('.service-price,.booth-price,.package a strong,.cardbody .kicker,[data-ee-price] b,.product .price')){
+  const parent=box.closest('article,.package,.cardbody,.booth-copy,[data-ee-price]');
+  const label=parent?.querySelector('h3,.rate-name')?.textContent||names[detail]||title;
+  if(!label||box.matches('.cardbody .kicker')&&!box.textContent.includes('hours'))continue;
+  const name=canonical(label),nums=values(box),base=amount(box.querySelector('del')?.textContent)||regular.get(name)||nums[0];
+  const target=box.querySelector('.booth-rate strong,strong')||box;
+  const shown=values(target)[0]||nums[0];
+  const current=box.querySelector('del')&&!box.querySelector('strong')?nums[1]:shown;
+  if(current)register(target,name,base,current,names.includes(name)?3:null);
+ }
+ if((detail>=0||listing)&&!window.gtag){
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};
+  window.gtag('js',new Date());window.gtag('config',stream,{page_location:location.origin+path});
+  const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+stream;document.head.append(tag);
+ }
+ const index=detail>=0?detail:0,name=names[index];
+ const image=detail>=0?one('img.photo,img.visual,.gallery img'):one('[data-ee-service="instant-photo-booth"] img,.booth-copy img,.package img,img[src*="Instant_Photo_booth"]');
+ const deal=validOffer&&offers.find(r=>r.firstChild.textContent.trim()===name);
+ const standard=Array.from(packages).find(([el,data])=>!el.closest('#ee-newyear-offer')&&data.service_name===name);
+ const data=deal?packages.get(deal.querySelector('strong')):standard?.[1];
+ if((detail>=0||listing)&&image&&data){
+  const css=document.createElement('style');
+  css.textContent=`.ee-mobile-rate{display:none}
+  @media(max-width:760px){
+   body .ee-mobile-rate{display:grid;box-sizing:border-box;grid-template-columns:39% 1fr;align-items:center;gap:12px 15px;margin:12px auto;padding:14px;width:calc(100% - 24px);max-width:500px;background:#141310;color:#fff9e9;border:1px solid #8a7241;border-radius:14px;text-align:left;font:15px/1.4 system-ui,sans-serif}
+   .ee-mobile-rate img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:8px;background:#090909}
+   .ee-mobile-rate b{display:block;font-size:clamp(16px,4.7vw,21px);line-height:1.2;color:#fff9e9}
+   .ee-mobile-rate strong{display:block;margin:4px 0 0;font-size:clamp(23px,6.5vw,30px);color:#f2cf78}
+   .ee-mobile-rate del{font-size:14px;color:#d6c9ae;margin-right:6px}
+   .ee-mobile-rate small,.ee-mobile-rate nav{grid-column:1/-1;font:13px/1.45 system-ui;color:#eee7d8}
+   .ee-mobile-rate nav{display:flex;gap:9px;position:static;padding:0;margin:0;background:none}
+   .ee-mobile-rate nav a{flex:1;text-decoration:none;text-align:center;border:1px solid #e2c473;border-radius:8px;padding:12px 3px;color:#f4d589;font:bold 16px/1.3 system-ui}
+   .ee-mobile-rate nav a:first-child{background:#e2c473;color:#171410}
+  }`;
+  document.head.append(css);
+  const panel=document.createElement('section');panel.className='ee-mobile-rate';
+  panel.innerHTML='<img alt=""><div><b></b><strong></strong><span></span></div><small></small><nav aria-label="Package enquiries"><a>WhatsApp</a><a href="tel:+919666744397">Call now</a></nav>';
+  const pic=panel.querySelector('img');pic.src=image.src;pic.alt=name;
+  panel.querySelector('b').textContent=name;
+  const price=panel.querySelector('strong');price.textContent=money(data.offer_price||data.regular_price);
+  const caption=panel.querySelector('span');caption.textContent='3 hours';
+  if(data.offer_price){const old=document.createElement('del');old.textContent=money(data.regular_price);caption.prepend(old)}
+  panel.querySelector('small').textContent=(deal?'27% off for bookings made or events held on 31 Dec 2026 or 1 Jan 2027. ':'')+'Transport and setup extra.';
+  const wa=panel.querySelector('a');
+  wa.href='https://wa.me/919666744397?text='+encodeURIComponent('Hello Eternity Events, please confirm availability and pricing for '+name+'.');
+  if(one('#wa'))wa.addEventListener('click',event=>{
+   const invalid=one('.booth-fields :invalid');
+   if(invalid){event.preventDefault();event.stopPropagation();invalid.closest('details').open=true;invalid.reportValidity();return}
+   wa.href=one('#wa').href;
+  });
+  const head=one('header');
+  if(head)head.after(panel);else document.body.prepend(panel);
+  if(deal){const expiry=new MutationObserver(()=>{if(one('#ee-newyear-offer')?.hidden){panel.remove();expiry.disconnect()}});expiry.observe(one('#ee-newyear-offer'),{attributes:true,attributeFilter:['hidden']})}
+  packages.set(price,data);
+ }
+ let started=false;
+ function start(e){
+  if(started||!e.isTrusted||!e.target.closest('.booth-fields,#quote-form'))return;
+  started=true;emit('form_start',{form_id:'quote'});emit('quote_form_start',{form_id:'quote'});
+ }
+ document.addEventListener('input',start);document.addEventListener('change',start);
+ document.addEventListener('submit',e=>{if(e.target.id==='quote-form'&&e.target.checkValidity())emit('form_submit',{form_id:'quote'})});
+ document.addEventListener('click',e=>{
+  if(e.defaultPrevented)return;
+  if(e.target.closest('a[href^="tel:"]'))emit('call_click',{contact_method:'phone'});
+  if(started&&e.target.closest('a#wa,.ee-mobile-rate a[href^="https://wa.me/"],a.btn[href^="https://wa.me/"]')&&one('.booth-fields')&&!one('.booth-fields :invalid'))
+    emit('form_submit',{form_id:'quote',method:'whatsapp_draft'});
+ });
+ trackPrices();
+})();
