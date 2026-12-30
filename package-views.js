@@ -100,6 +100,8 @@ function trackPrices(){
   window.gtag('js',new Date());window.gtag('config',stream,{page_location:location.origin+path});
   const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+stream;document.head.append(tag);
  }
+ // Include the existing click handlers in explicit diagnostic sessions only.
+ if(enabled()&&params.get('analytics_debug')==='1')window.gtag('set','debug_mode',true);
  const index=detail>=0?detail:0,name=names[index];
  const image=detail>=0?one('img.photo,img.visual,.gallery img'):one('[data-ee-service="instant-photo-booth"] img,.booth-copy img,.package img,img[src*="Instant_Photo_booth"]');
  const deal=validOffer&&offers.find(r=>r.firstChild.textContent.trim()===name);
