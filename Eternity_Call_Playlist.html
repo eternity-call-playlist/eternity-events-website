@@ -233,7 +233,7 @@ function render(){
  const idx=records.indexOf(r),div=document.createElement('div');div.className='item';
  const p=document.createElement('div');p.className='phone';p.textContent=(r.phone||'');div.appendChild(p);
  const serial=document.createElement('div');serial.className='muted';serial.textContent='Serial number: '+(idx+1);div.appendChild(serial);
- const dt=document.createElement('div');dt.className='muted';dt.style.whiteSpace='pre-line';dt.textContent='Date: '+(r.date||'Not entered')+'\nTime: '+(r.time||'Not entered');div.appendChild(dt);
+ const dt=document.createElement('div');dt.className='muted';dt.style.whiteSpace='pre-line';dt.textContent='Date: '+(r.date||'Not entered')+'\nTime: '+(r.time||'Not entered')+'\nLocation: '+(norm(r.area||r.location)||'Not Available');div.appendChild(dt);
  const same=records.map((x,j)=>({record:x,serial:j+1})).filter(x=>digits(x.record.phone)&&digits(x.record.phone)===digits(r.phone));
  if(same.length>1){
   const matchWrap=document.createElement('div');matchWrap.className='match-box';
