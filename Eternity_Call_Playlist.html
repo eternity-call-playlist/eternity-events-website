@@ -55,6 +55,7 @@ button:hover,.btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
 <div><label>Filter by contact Date</label><input id="contactDateFilter" type="date"></div>
 <div><label>From date</label><input id="fromDateFilter" type="date"></div>
 <div><label>To date</label><input id="toDateFilter" type="date"></div>
+<div><label for="locationFilter">Filter by location</label><select id="locationFilter"><option value="">All locations</option></select></div>
 <div><label>Filter by year</label><select id="yearFilter"><option value="">All years</option></select><button id="clearFilters" class="secondary">Clear filters</button></div>
 </div>
 <label>WhatsApp message template</label><textarea id="template" rows="2">Hello, this is Eternity Events. Thank you for your time. How can we help you?</textarea><button id="saveTemplate" class="secondary">Save template</button>
@@ -193,8 +194,8 @@ $('backupFile').onchange=async e=>{
 };
 $('clearBtn').onclick=()=>{if(confirm('Delete all call records from this browser?')){records=[];uploads=[];selectedLocalRecords.clear();save();$('status').textContent='All browser records cleared.'}};
 $('saveTemplate').onclick=()=>{localStorage.setItem(TKEY,$('template').value);alert('Template saved in this browser.')};
-['search','recordFilter','waFilter','smsFilter','dateFilter','fromDateFilter','toDateFilter','yearFilter','contactDateFilter'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
-$('clearFilters').onclick=()=>{['search','recordFilter','waFilter','smsFilter','dateFilter','fromDateFilter','toDateFilter','yearFilter','contactDateFilter'].forEach(id=>$(id).value=id==='recordFilter'||id==='waFilter'||id==='smsFilter'?'all':'');render()};
+['search','recordFilter','waFilter','smsFilter','dateFilter','fromDateFilter','toDateFilter','yearFilter','contactDateFilter','locationFilter'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
+$('clearFilters').onclick=()=>{['search','recordFilter','waFilter','smsFilter','dateFilter','fromDateFilter','toDateFilter','yearFilter','contactDateFilter','locationFilter'].forEach(id=>$(id).value=id==='recordFilter'||id==='waFilter'||id==='smsFilter'?'all':'');render()};
 function updateExcelDateOptions(){
  const sel=$('dateFilter'),current=sel.value;
  const dates=[...new Set(records.map(r=>norm(r.date)).filter(Boolean))].sort((a,b)=>b.localeCompare(a));
@@ -220,11 +221,17 @@ function dateForFilter(value){
  return '';
 }
 function render(){
+ const locSel=$('locationFilter'),previousLoc=locSel.value;
+ const locationOf=r=>norm(r.area||r.location);
+ const locations=[...new Set(records.map(locationOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+ locSel.replaceChildren(new Option('All locations',''),new Option('Not Available','__missing__'),...locations.map(v=>new Option(v,v)));
+ locSel.value=[...locSel.options].some(o=>o.value===previousLoc)?previousLoc:'';
+ const selectedLoc=locSel.value;
  updateExcelDateOptions();
  updateYearOptions();
  const q=digits($('search').value),rf=$('recordFilter').value,wf=$('waFilter').value,sf=$('smsFilter').value,dt=$('dateFilter').value,fromDate=$('fromDateFilter').value,toDate=$('toDateFilter').value,year=$('yearFilter').value;
  const contactDate=$('contactDateFilter').value;
- const list=records.filter(r=>(!q||digits(r.phone).includes(q))&&(!dt||r.date===dt)&&(!fromDate||(r.date&&r.date>=fromDate))&&(!toDate||(r.date&&r.date<=toDate))&&(!year||(r.date&&r.date.slice(0,4)===year))&&(!contactDate||dateForFilter(r.date)===contactDate)&&(rf==='all'||(rf==='yes'?!!norm(r.recording):!norm(r.recording)))&&(wf==='all'||(wf==='sent'?(Number(r.whatsappCount)>0||r.whatsappSent==='Yes'):!(Number(r.whatsappCount)>0||r.whatsappSent==='Yes')))&&(sf==='all'||(sf==='sent'?(Number(r.smsCount)>0||r.smsSent==='Yes'):!(Number(r.smsCount)>0||r.smsSent==='Yes'))));
+ const list=records.filter(r=>(!selectedLoc||(selectedLoc==='__missing__'?!locationOf(r):locationOf(r)===selectedLoc))&&(!q||digits(r.phone).includes(q))&&(!dt||r.date===dt)&&(!fromDate||(r.date&&r.date>=fromDate))&&(!toDate||(r.date&&r.date<=toDate))&&(!year||(r.date&&r.date.slice(0,4)===year))&&(!contactDate||dateForFilter(r.date)===contactDate)&&(rf==='all'||(rf==='yes'?!!norm(r.recording):!norm(r.recording)))&&(wf==='all'||(wf==='sent'?(Number(r.whatsappCount)>0||r.whatsappSent==='Yes'):!(Number(r.whatsappCount)>0||r.whatsappSent==='Yes')))&&(sf==='all'||(sf==='sent'?(Number(r.smsCount)>0||r.smsSent==='Yes'):!(Number(r.smsCount)>0||r.smsSent==='Yes'))));
  $('count').textContent=records.length;$('uniqueCount').textContent=new Set(records.map(r=>digits(r.phone)).filter(Boolean)).size;$('shownCount').textContent=list.length;
  $('recCount').textContent=records.filter(r=>norm(r.recording)).length;$('blankRecCount').textContent=records.filter(r=>!norm(r.recording)).length;
  $('waCount').textContent=records.filter(r=>Number(r.whatsappCount)>0||r.whatsappSent==='Yes').length;$('smsCount').textContent=records.filter(r=>Number(r.smsCount)>0||r.smsSent==='Yes').length;
