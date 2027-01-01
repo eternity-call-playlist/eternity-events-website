@@ -75,15 +75,8 @@ function trackPrices(){
  const detail=path.endsWith('/services/360-video-booth/')||path.endsWith('/services/360-video-booth/index.html')?3:codes[code]??filenames.findIndex(f=>path.endsWith('/'+f+'.html'));
  const listing=/\/eternity-events-website\/(?:index\.html|hyderabad\.html|mumbai\.html|photo-booths\/[a-z-]+\/(?:index\.html)?)?$/.test(path);
  const title=one('h1')?.textContent.trim();
- const offers=Array.from(document.querySelectorAll('#ee-newyear-offer li'));
  function values(el){return (el?.textContent.match(/₹[\d,]+/g)||[]).map(amount)}
- const validOffer=one('#ee-newyear-offer')&&!one('#ee-newyear-offer').hidden&&new Date(Date.now()+19800000).toISOString().slice(0,10)<='2027-01-01';
- const regular=new Map();
- for(const row of offers){
-  const name=row.firstChild.textContent.trim(),[base,deal]=values(row);
-  regular.set(name,base);
-  if(validOffer)register(row.querySelector('strong'),name,base,deal,3);
- }
+ const regular=new Map([['Instant Photo Booth',15000],['Strip Photo Booth',18000],['Magnet Photo Booth',25000],['360 Video Booth',10000],['AI Photo Booth',20000]]);
  const canonical=t=>names.find(n=>n.toLowerCase()===t.replace('°','').replace(' ↗','').trim().toLowerCase())||t;
  for(const box of document.querySelectorAll('.service-price,.booth-price,.package a strong,.cardbody .kicker,[data-ee-price] b,.product .price')){
   const parent=box.closest('article,.package,.cardbody,.booth-copy,[data-ee-price]');
@@ -104,9 +97,8 @@ function trackPrices(){
  if(enabled()&&params.get('analytics_debug')==='1')window.gtag('set','debug_mode',true);
  const index=detail>=0?detail:0,name=names[index];
  const image=detail>=0?one('img.photo,img.visual,.gallery img'):one('[data-ee-service="instant-photo-booth"] img,.booth-copy img,.package img,img[src*="Instant_Photo_booth"]');
- const deal=validOffer&&offers.find(r=>r.firstChild.textContent.trim()===name);
- const standard=Array.from(packages).find(([el,data])=>!el.closest('#ee-newyear-offer')&&data.service_name===name);
- const data=deal?packages.get(deal.querySelector('strong')):standard?.[1];
+ const standard=Array.from(packages).find(([el,data])=>data.service_name===name);
+ const data=standard?.[1];
  if((detail>=0||listing)&&image&&data){
   const css=document.createElement('style');
   css.textContent=`.ee-mobile-rate{display:none}
@@ -129,7 +121,7 @@ function trackPrices(){
   const price=panel.querySelector('strong');price.textContent=money(data.offer_price||data.regular_price);
   const caption=panel.querySelector('span');caption.textContent='3 hours';
   if(data.offer_price){const old=document.createElement('del');old.textContent=money(data.regular_price);caption.prepend(old)}
-  panel.querySelector('small').textContent=(deal?'27% off for bookings made or events held on 31 Dec 2026 or 1 Jan 2027. ':'')+'Transport and setup extra.';
+  panel.querySelector('small').textContent='Transport and setup extra.';
   const wa=panel.querySelector('a');
   wa.href='https://wa.me/919666744397?text='+encodeURIComponent('Hello Eternity Events, please confirm availability and pricing for '+name+'.');
   if(one('#wa'))wa.addEventListener('click',event=>{
@@ -140,7 +132,7 @@ function trackPrices(){
   });
   const head=one('header');
   if(head)head.after(panel);else document.body.prepend(panel);
-  if(deal){const expiry=new MutationObserver(()=>{if(one('#ee-newyear-offer')?.hidden){price.textContent=money(data.regular_price);caption.textContent='3 hours';panel.querySelector('small').textContent='Transport and setup extra.';delete data.offer_price;expiry.disconnect()}});expiry.observe(one('#ee-newyear-offer'),{attributes:true,attributeFilter:['hidden']})}
+
   packages.set(price,data);
   {
   const quick=document.createElement('details');
