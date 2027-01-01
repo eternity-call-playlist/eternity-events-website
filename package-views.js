@@ -11,6 +11,7 @@
   url.searchParams.set('utm_source','google');
   url.searchParams.set('utm_medium','cpc');
   url.searchParams.set('utm_campaign',attributed);
+  if(params.get('utm_id')===attributed)url.searchParams.set('utm_id',attributed);
  }
  for(const k of ['gclid','gbraid','wbraid']){
   const value=params.get(k);
