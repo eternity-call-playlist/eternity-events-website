@@ -74,6 +74,44 @@ function trackPrices(){
  const filenames=['instant-photo-booth','strip-photo-booth','magnet-photo-booth','360-video-booth','ai-photo-booth','polaroid-photos'];
  const detail=path.endsWith('/services/360-video-booth/')||path.endsWith('/services/360-video-booth/index.html')?3:codes[code]??filenames.findIndex(f=>path.endsWith('/'+f+'.html'));
  const listing=/\/eternity-events-website\/(?:index\.html|hyderabad\.html|mumbai\.html|photo-booths\/[a-z-]+\/(?:index\.html)?)?$/.test(path);
+ const hydPage=path.endsWith('/hyderabad.html');
+ const instantPage=code==='142';
+ const home=/\/eternity-events-website\/(?:index\.html)?$/.test(path);
+ const hydLabel='Hyderabad Sankranti offer';
+ const hydQuote='Hyderabad Sankranti offer: Instant Photo Booth ₹10,000 for 3 hours. Transport and setup extra.';
+ const hydCity=v=>/^hyderabad(?:,|$)/i.test(v.trim());
+ function hydActive(){
+  if(hydPage){const typed=one('.ee-mobile-rate input[name=town][data-edited]')?.value.trim();return !typed||hydCity(typed)}
+  if(!instantPage&&!home)return false;
+  const city=one('.ee-mobile-rate input[name=town][data-edited]')?.value.trim()||one('#area')?.value||params.get('city')||(instantPage?'':place());
+  return city?hydCity(city):instantPage;
+ }
+ const rateNodes=[];
+ if(instantPage||home){
+  const roots=instantPage?[document.body]:[...document.querySelectorAll('a[href*="instant-photo-booth-ee-142.html"]')].map(a=>a.closest('.card-body')||a);
+  for(const root of new Set(roots)){
+   const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+   for(let node;node=walk.nextNode();){
+    if(!(node.data.includes('₹13,350')||(instantPage&&node.data.includes('₹10,000')&&node.parentElement.closest('[data-hyd-instant]')))||node.parentElement.closest('script,style,noscript'))continue;
+    rateNodes.push([node,node.data.replace('₹10,000','₹13,350')]);
+   }
+  }
+ }
+ function refreshRates(){
+  const hyd=hydActive();
+  for(const [node,base] of rateNodes)node.data=hyd?base.replace('₹13,350','₹10,000'):base;
+  const note=one('.service-price .price-note');
+  if(instantPage&&note){
+   let badge=one('#ee-hyd-offer');
+   if(!badge){badge=document.createElement('b');badge.id='ee-hyd-offer';note.before(badge)}
+   badge.textContent=hyd?hydLabel+' · 3 hours':'';
+  }
+  if(home){
+   const rate=one('[data-ee-service="instant-photo-booth"]');
+   if(rate){rate.dataset.eePrice=hyd?'₹10,000':'₹13,350';const b=rate.querySelector('b');if(b&&b.textContent.includes('₹'))b.textContent=rate.dataset.eePrice}
+  }
+ }
+ refreshRates();
  const title=one('h1')?.textContent.trim();
  function values(el){return (el?.textContent.match(/₹[\d,]+/g)||[]).map(amount)}
  const regular=new Map([['Instant Photo Booth',15000],['Strip Photo Booth',18000],['Magnet Photo Booth',25000],['360 Video Booth',10000],['AI Photo Booth',20000]]);
@@ -174,7 +212,7 @@ function trackPrices(){
   syncTown();document.addEventListener('change',syncTown);
   const current=one('#ee-location-current');if(current)new MutationObserver(syncTown).observe(current,{subtree:true,childList:true,characterData:true});
   town.oninput=()=>town.dataset.edited='yes';
-  const draft=()=> 'https://wa.me/919666744397?text='+encodeURIComponent(['Hello Eternity Events, please check availability for '+name+' (3 hours).',town.value.trim()&&'Event city: '+town.value.trim(),day.value&&'Event date: '+day.value].filter(Boolean).join('\n'));
+  const draft=()=> 'https://wa.me/919666744397?text='+encodeURIComponent(['Hello Eternity Events, please check availability for '+name+' (3 hours).',name===names[0]&&hydActive()&&(!town.value.trim()||hydCity(town.value))&&hydQuote,town.value.trim()&&'Event city: '+town.value.trim(),day.value&&'Event date: '+day.value].filter(Boolean).join('\n'));
   let quickStarted=false;
   const startQuick=e=>{
    if(quickStarted||!e.isTrusted)return;
@@ -185,6 +223,29 @@ function trackPrices(){
   booking.addEventListener('input',startQuick);
   booking.addEventListener('change',startQuick);
   booking.onsubmit=e=>{e.preventDefault();emit('form_submit',{form_id:'quick_booking',method:'whatsapp_draft'});emit('whatsapp_click',{form_id:'quick_booking'});location.href=draft()};
+  if(name===names[0]&&(instantPage||home||hydPage)){
+   const updateOffer=()=>{
+    refreshRates();
+    const active=hydActive();
+    const value=active?10000:13350;
+    price.textContent=money(value);
+    panel.querySelector('small').textContent=(active?hydLabel+' · ':'')+'Transport and setup extra.';
+    for(const info of packages.values())if(info.service_name===names[0])info.offer_price=value;
+   };
+   updateOffer();
+   town.addEventListener('input',updateOffer);
+   one('#area')?.addEventListener('change',()=>{delete town.dataset.edited;syncTown();updateOffer()});
+   document.addEventListener('change',updateOffer);
+   window.addEventListener('hashchange',updateOffer);
+   if(current)new MutationObserver(updateOffer).observe(current,{childList:true,subtree:true,characterData:true});
+   document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="https://wa.me/919666744397"]');
+    if(!a||(!a.closest('.ee-mobile-rate')&&!(instantPage&&(a.id==='wa'||a.matches('.btn')))))return;
+    const u=new URL(a.href),msg=(u.searchParams.get('text')||'').replace('\n'+hydQuote,'');
+    u.searchParams.set('text',msg+(hydActive()?'\n'+hydQuote:''));
+    a.href=u.href;
+   });
+  }
   const originalContact=wa.href;wa.addEventListener('click',()=>{if(quick.open||!one('#wa'))wa.href=originalContact});
   const contact=panel.querySelector('a[href^="https://wa.me/"]');
   contact?.addEventListener('click',e=>{if(!e.defaultPrevented&&quick.open&&(town.value.trim()||day.value)){if(!booking.reportValidity())e.preventDefault();else {const clean=contact.href;contact.href=draft();setTimeout(()=>contact.href=clean,0)}}});
