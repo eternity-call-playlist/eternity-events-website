@@ -2,16 +2,30 @@
 ;(()=>{
  if(window.__eePackages)return;
  window.__eePackages=true;
- const campaign='24529935969',stream='G-VNYZL2VEH7',enabled=()=>typeof window.gtag==='function'&&!window['ga-disable-'+stream];
+ const campaign='24683225493',stream='G-VNYZL2VEH7',enabled=()=>typeof window.gtag==='function'&&!window['ga-disable-'+stream];
  const one=s=>document.querySelector(s);
  const place=()=>cityName(one(".quick[open] input[name=town][data-edited]")?.value)||cityName(one('#area')?.value)||cityName(one('#ee-location-city')?.value)||cityName(one('#ee-location-district')?.value)||cityName(one('#ee-location-current')?.textContent.replace(/^Near /,'').split(',')[0]);
- const emit=(event,data)=>{if(enabled())window.gtag('event',event,{...data,send_to:stream,page_location:location.origin+location.pathname,...(params.get('analytics_debug')==='1'?{debug_mode:true}:{})})};
+ function analyticsLanding(){
+ const url=new URL(location.origin+location.pathname);
+ if(attributed && paid){
+  url.searchParams.set('utm_source','google');
+  url.searchParams.set('utm_medium','cpc');
+  url.searchParams.set('utm_campaign',attributed);
+ }
+ for(const k of ['gclid','gbraid','wbraid']){
+  const value=params.get(k);
+  if(value&&/^[A-Za-z0-9_.~-]{8,512}$/.test(value))url.searchParams.set(k,value);
+ }
+ return url.href;
+}
+ const emit=(event,data)=>{if(enabled())window.gtag('event',event,{...data,send_to:stream,page_location:analyticsLanding(),...(params.get('analytics_debug')==='1'?{debug_mode:true}:{})})};
 // Only public, allowlisted attribution is copied. Never include query strings or message drafts.
 const params=new URLSearchParams(location.search);
 const paid=['gclid','gbraid','wbraid'].some(k=>params.get(k)) ||
  /^(google|googleads)$/i.test(params.get('utm_source')) && /^(cpc|ppc|paid_?search)$/i.test(params.get('utm_medium'));
-const attributed=['campaignid','campaign_id','utm_id','utm_campaign'].some(k=>params.get(k)===campaign);
-const attribution={landing_page:location.pathname,campaign_id:attributed?campaign:'unattributed',
+const campaignKeys=['utm_campaign','campaignid','campaign_id','utm_id'];
+const attributed=campaignKeys.map(k=>params.get(k)).find(v=>v===campaign||v==='24529935969');
+const attribution={landing_page:location.pathname,campaign_id:attributed||'unattributed',
  traffic_source:paid||attributed?'google_ads':params.has('utm_source')?'tagged':'unattributed'};
 const amount=t=>Number(t?.replace(/[^0-9]/g,''))||0;
 const money=n=>'₹'+n.toLocaleString('en-IN');
@@ -128,7 +142,7 @@ function trackPrices(){
  }
  if((detail>=0||listing)&&!window.gtag){
   window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};
-  window.gtag('js',new Date());window.gtag('config',stream,{page_location:location.origin+path});
+  window.gtag('js',new Date());window.gtag('config',stream,{page_location:analyticsLanding()});
   const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+stream;document.head.append(tag);
  }
  // Include the existing click handlers in explicit diagnostic sessions only.
@@ -267,3 +281,4 @@ function trackPrices(){
  });
  trackPrices();
 })();
+
